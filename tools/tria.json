@@ -1,7 +1,18 @@
 {
 "cor/20-mil": {
 "esc": 1.25,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.04
+],
+[
+"piper",
+"ona-x_low",
+1.1
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "Vint mil.",
@@ -12,14 +23,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+0.9
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 1.08,
@@ -33,13 +44,13 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+1.1
 ],
 [
-"matxa",
-"cm",
+"piper",
+"ona-x_low",
 1.04
 ]
 ],
@@ -54,14 +65,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"pau-x_low",
+1.0
 ],
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 1.0,
@@ -73,7 +84,18 @@
 },
 "cor/60-mil": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"ona-x_low",
+0.93
+],
+[
+"piper",
+"ona-medium",
+1.06
+]
+],
 "motor": "cant",
 "pat": 2,
 "text": "Seixanta mil.",
@@ -82,7 +104,18 @@
 },
 "cor/70-mil": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.07
+],
+[
+"piper",
+"ona-x_low",
+0.94
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Setanta mil.",
@@ -91,7 +124,18 @@
 },
 "cor/a-treballar-dilluns": {
 "esc": 1.25,
-"gent": 2,
+"fons": [
+[
+"piper",
+"ona-x_low",
+1.05
+],
+[
+"piper",
+"ona-medium",
+0.9
+]
+],
 "motor": "cant",
 "pat": 2,
 "text": "A treballar dilluns!",
@@ -110,7 +154,18 @@
 },
 "cor/agafa-un-cagarro-i-esmorza": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.9
+],
+[
+"piper",
+"ona-x_low",
+1.0
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Agafa un cagarro i esmorza.",
@@ -121,14 +176,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+0.93
 ],
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"ona-x_low",
+1.06
 ]
 ],
 "fs": 1.0,
@@ -142,14 +197,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+1.0
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 0.96,
@@ -163,14 +218,14 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+1.1
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.04
 ]
 ],
 "fs": 0.96,
@@ -184,13 +239,13 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+1.0
 ],
 [
-"matxa",
-"f13",
+"piper",
+"ona-x_low",
 1.0
 ]
 ],
@@ -203,7 +258,18 @@
 },
 "cor/aquest-no-el-tinc": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.93
+],
+[
+"piper",
+"ona-x_low",
+1.06
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Aquest no el tinc!",
@@ -233,14 +299,14 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"pau-x_low",
+1.07
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+0.94
 ]
 ],
 "fs": 1.05,
@@ -254,14 +320,14 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"pau-x_low",
+0.96
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+0.92
 ]
 ],
 "fs": 1.05,
@@ -276,14 +342,14 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+1.04
 ],
 [
-"matxa",
-"f13",
-1.0
+"piper",
+"ona-x_low",
+1.1
 ]
 ],
 "fs": 1.05,
@@ -317,14 +383,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+0.9
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 0.94,
@@ -337,7 +403,18 @@
 },
 "cor/cua-cua": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.0
+],
+[
+"piper",
+"ona-x_low",
+1.0
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Quà, quà!",
@@ -346,7 +423,18 @@
 },
 "cor/cuac-cuac": {
 "esc": 1.25,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.1
+],
+[
+"piper",
+"ona-x_low",
+1.04
+]
+],
 "motor": "cant",
 "pat": 2,
 "text": "Quac, quac!",
@@ -357,14 +445,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+1.07
 ],
 [
-"matxa",
-"grau",
-1.0
+"piper",
+"ona-x_low",
+0.94
 ]
 ],
 "fs": 1.06,
@@ -378,14 +466,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"f13",
-1.0
+"piper",
+"pau-x_low",
+0.96
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+0.92
 ]
 ],
 "fs": 0.94,
@@ -418,7 +506,18 @@
 },
 "cor/de-grisos": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.96
+],
+[
+"piper",
+"ona-x_low",
+0.92
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "De grisos!",
@@ -429,14 +528,14 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+0.93
 ],
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"ona-x_low",
+1.06
 ]
 ],
 "fs": 1.0,
@@ -448,7 +547,18 @@
 },
 "cor/de-nadal": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.07
+],
+[
+"piper",
+"ona-x_low",
+0.94
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "De Nadal!",
@@ -459,14 +569,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"pau-x_low",
+1.04
 ],
 [
-"matxa",
-"f13",
-1.0
+"piper",
+"ona-x_low",
+1.1
 ]
 ],
 "fs": 1.08,
@@ -480,14 +590,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"pau-x_low",
+1.04
 ],
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"ona-x_low",
+1.1
 ]
 ],
 "fs": 1.06,
@@ -501,13 +611,13 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+0.9
 ],
 [
-"matxa",
-"grau",
+"piper",
+"ona-x_low",
 1.0
 ]
 ],
@@ -522,14 +632,14 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+1.1
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.04
 ]
 ],
 "fs": 0.92,
@@ -561,13 +671,13 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+1.0
 ],
 [
-"matxa",
-"grau",
+"piper",
+"ona-x_low",
 1.0
 ]
 ],
@@ -627,14 +737,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+0.93
 ],
 [
-"matxa",
-"grau",
-1.0
+"piper",
+"ona-x_low",
+1.06
 ]
 ],
 "fs": 1.06,
@@ -648,14 +758,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+1.07
 ],
 [
-"matxa",
-"grau",
-1.0
+"piper",
+"ona-x_low",
+0.94
 ]
 ],
 "fs": 0.92,
@@ -685,7 +795,18 @@
 },
 "cor/els-innocents": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.96
+],
+[
+"piper",
+"ona-x_low",
+0.92
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Els Innocents!",
@@ -714,14 +835,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+1.04
 ],
 [
-"matxa",
-"grau",
-1.0
+"piper",
+"ona-x_low",
+1.1
 ]
 ],
 "fs": 1.06,
@@ -735,13 +856,13 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+0.9
 ],
 [
-"matxa",
-"grau",
+"piper",
+"ona-x_low",
 1.0
 ]
 ],
@@ -756,13 +877,13 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"pau-x_low",
+0.9
 ],
 [
-"matxa",
-"grau",
+"piper",
+"ona-x_low",
 1.0
 ]
 ],
@@ -778,14 +899,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+1.1
 ],
 [
-"matxa",
-"f13",
-1.0
+"piper",
+"ona-x_low",
+1.04
 ]
 ],
 "fs": 0.92,
@@ -799,14 +920,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+1.0
 ],
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 1.0,
@@ -839,14 +960,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+0.93
 ],
 [
-"matxa",
-"grau",
-1.0
+"piper",
+"ona-x_low",
+1.06
 ]
 ],
 "fs": 0.95,
@@ -860,14 +981,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+1.07
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+0.94
 ]
 ],
 "fs": 1.05,
@@ -881,14 +1002,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+0.96
 ],
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"ona-x_low",
+0.92
 ]
 ],
 "fs": 1.06,
@@ -900,7 +1021,18 @@
 },
 "cor/ie-ie": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.04
+],
+[
+"piper",
+"ona-x_low",
+1.1
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "Ié, ié!",
@@ -911,14 +1043,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+0.9
 ],
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 0.92,
@@ -930,7 +1062,18 @@
 },
 "cor/jo": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.1
+],
+[
+"piper",
+"ona-x_low",
+1.04
+]
+],
 "motor": "cant",
 "pat": 0,
 "portadora": "I la sala diu, ",
@@ -940,7 +1083,18 @@
 },
 "cor/l-edat-de-crist": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.1
+],
+[
+"piper",
+"ona-x_low",
+1.04
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "L'edat de Crist!",
@@ -949,7 +1103,18 @@
 },
 "cor/la-fava-et-canta": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.0
+],
+[
+"piper",
+"ona-x_low",
+1.0
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "La fava et canta!",
@@ -969,14 +1134,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+0.93
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.06
 ]
 ],
 "fs": 0.96,
@@ -990,14 +1155,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+1.07
 ],
 [
-"matxa",
-"grau",
-1.0
+"piper",
+"ona-x_low",
+0.94
 ]
 ],
 "fs": 1.05,
@@ -1018,7 +1183,18 @@
 },
 "cor/llepa-llepa": {
 "esc": 1.25,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.96
+],
+[
+"piper",
+"ona-x_low",
+0.92
+]
+],
 "motor": "cant",
 "pat": 2,
 "text": "Llepa, llepa!",
@@ -1027,7 +1203,18 @@
 },
 "cor/malament": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.04
+],
+[
+"piper",
+"ona-x_low",
+1.1
+]
+],
 "motor": "cant",
 "pat": 0,
 "portadora": "I la sala diu, ",
@@ -1039,14 +1226,14 @@
 "esc": 1.25,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+0.9
 ],
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 0.95,
@@ -1061,14 +1248,14 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"grau",
-1.0
+"piper",
+"pau-x_low",
+1.1
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.04
 ]
 ],
 "fs": 0.96,
@@ -1081,7 +1268,18 @@
 },
 "cor/miau": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.0
+],
+[
+"piper",
+"ona-x_low",
+1.0
+]
+],
 "motor": "cant",
 "pat": 2,
 "portadora": "I la sala diu, ",
@@ -1093,14 +1291,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
+"piper",
+"pau-x_low",
 1.04
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.1
 ]
 ],
 "fs": 0.92,
@@ -1112,7 +1310,18 @@
 },
 "cor/mil-3": {
 "esc": 1.25,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.9
+],
+[
+"piper",
+"ona-x_low",
+1.0
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Mil tres!",
@@ -1121,7 +1330,18 @@
 },
 "cor/mil-5": {
 "esc": 1.25,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.1
+],
+[
+"piper",
+"ona-x_low",
+1.04
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "Mil cinc!",
@@ -1132,13 +1352,13 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+1.0
 ],
 [
-"matxa",
-"f13",
+"piper",
+"ona-x_low",
 1.0
 ]
 ],
@@ -1151,7 +1371,18 @@
 },
 "cor/mil-7": {
 "esc": 1.25,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.93
+],
+[
+"piper",
+"ona-x_low",
+1.06
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "Mil set.",
@@ -1160,7 +1391,18 @@
 },
 "cor/mil-8": {
 "esc": 1.0,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.07
+],
+[
+"piper",
+"ona-x_low",
+0.94
+]
+],
 "motor": "cant",
 "pat": 2,
 "text": "Mil vúit!",
@@ -1169,7 +1411,18 @@
 },
 "cor/mil-9": {
 "esc": 1.25,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.96
+],
+[
+"piper",
+"ona-x_low",
+0.92
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Mil nou.",
@@ -1178,7 +1431,18 @@
 },
 "cor/moca-t": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.0
+],
+[
+"piper",
+"ona-x_low",
+1.0
+]
+],
 "motor": "cant",
 "pat": 2,
 "portadora": "I la sala diu, ",
@@ -1198,7 +1462,18 @@
 },
 "cor/nadal": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.93
+],
+[
+"piper",
+"ona-x_low",
+1.06
+]
+],
 "motor": "cant",
 "pat": 1,
 "portadora": "I la sala diu, ",
@@ -1210,14 +1485,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"grau",
-1.0
+"piper",
+"pau-x_low",
+1.07
 ],
 [
-"matxa",
-"f13",
-1.0
+"piper",
+"ona-x_low",
+0.94
 ]
 ],
 "fs": 1.06,
@@ -1231,14 +1506,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+0.96
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+0.92
 ]
 ],
 "fs": 0.96,
@@ -1298,14 +1573,14 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+1.04
 ],
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"ona-x_low",
+1.1
 ]
 ],
 "fs": 1.0,
@@ -1319,14 +1594,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+0.9
 ],
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 1.0,
@@ -1340,13 +1615,13 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"pau-x_low",
+1.1
 ],
 [
-"matxa",
-"cm",
+"piper",
+"ona-x_low",
 1.04
 ]
 ],
@@ -1362,14 +1637,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+1.0
 ],
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 1.05,
@@ -1385,14 +1660,14 @@
 "fonemes": "kə bˈɛɣɡi.",
 "fons": [
 [
-"matxa",
-"f13",
-1.0
+"piper",
+"pau-x_low",
+1.07
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+0.94
 ]
 ],
 "fs": 1.0,
@@ -1408,14 +1683,14 @@
 "fonemes": "kə bˈɛɡi ə ɡəlˈɛt.",
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+0.93
 ],
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"ona-x_low",
+1.06
 ]
 ],
 "fs": 1.0,
@@ -1443,7 +1718,18 @@
 },
 "cor/que-disse": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.9
+],
+[
+"piper",
+"ona-x_low",
+1.0
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Què disse?",
@@ -1463,14 +1749,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+0.96
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+0.92
 ]
 ],
 "fs": 0.96,
@@ -1482,7 +1768,18 @@
 },
 "cor/que-n-ets-de-gos": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.93
+],
+[
+"piper",
+"ona-x_low",
+1.06
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "Que n'ets, de gos!",
@@ -1493,14 +1790,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"f13",
-1.0
+"piper",
+"pau-x_low",
+1.04
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.1
 ]
 ],
 "fs": 1.0,
@@ -1514,14 +1811,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"cm",
-1.04
+"piper",
+"pau-x_low",
+1.1
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.04
 ]
 ],
 "fs": 1.06,
@@ -1535,14 +1832,14 @@
 "esc": 1.08,
 "fons": [
 [
-"matxa",
-"elia",
-1.03
+"piper",
+"pau-x_low",
+1.07
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+0.94
 ]
 ],
 "fs": 1.05,
@@ -1557,13 +1854,13 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"grau",
+"piper",
+"pau-x_low",
 1.0
 ],
 [
-"matxa",
-"f13",
+"piper",
+"ona-x_low",
 1.0
 ]
 ],
@@ -1576,7 +1873,18 @@
 },
 "cor/sants-innocents": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.93
+],
+[
+"piper",
+"ona-x_low",
+1.06
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Sants Innocents!",
@@ -1585,7 +1893,18 @@
 },
 "cor/sense-folre": {
 "esc": 1.25,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.07
+],
+[
+"piper",
+"ona-x_low",
+0.94
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "Sense folre!",
@@ -1596,14 +1915,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+0.96
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+0.92
 ]
 ],
 "fs": 0.95,
@@ -1616,7 +1935,18 @@
 },
 "cor/tira-t-un-pet": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.96
+],
+[
+"piper",
+"ona-x_low",
+0.92
+]
+],
 "motor": "cant",
 "pat": 0,
 "text": "Tira't un pet.",
@@ -1654,14 +1984,14 @@
 "esc": 1.2,
 "fons": [
 [
-"matxa",
-"f13",
-1.0
+"piper",
+"pau-x_low",
+1.04
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.1
 ]
 ],
 "fs": 1.0,
@@ -1675,14 +2005,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+0.9
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.0
 ]
 ],
 "fs": 0.94,
@@ -1696,14 +2026,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"pere",
-0.97
+"piper",
+"pau-x_low",
+1.1
 ],
 [
-"matxa",
-"m15",
-0.96
+"piper",
+"ona-x_low",
+1.04
 ]
 ],
 "fs": 1.05,
@@ -1724,7 +2054,18 @@
 },
 "cor/ves-per-on": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.0
+],
+[
+"piper",
+"ona-x_low",
+1.0
+]
+],
 "motor": "cant",
 "pat": 1,
 "text": "Ves per on!",
@@ -1754,14 +2095,14 @@
 "esc": 1.15,
 "fons": [
 [
-"matxa",
-"emma",
-0.97
+"piper",
+"pau-x_low",
+0.93
 ],
 [
-"matxa",
-"grau",
-1.0
+"piper",
+"ona-x_low",
+1.06
 ]
 ],
 "fs": 0.94,
@@ -1773,7 +2114,18 @@
 },
 "cor/volem-xocolata": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+1.07
+],
+[
+"piper",
+"ona-x_low",
+0.94
+]
+],
 "motor": "cant",
 "pat": 2,
 "text": "Volem xocolata.",
@@ -3139,7 +3491,18 @@
 },
 "public/afaiteu": {
 "esc": 1.08,
-"gent": 2,
+"fons": [
+[
+"piper",
+"pau-x_low",
+0.96
+],
+[
+"piper",
+"ona-x_low",
+0.92
+]
+],
 "motor": "cant",
 "pat": 2,
 "text": "Afaiteu-lo!",

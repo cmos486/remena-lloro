@@ -109,7 +109,7 @@
   "recepta": {
    "motor": "matxa",
    "veu": "greu",
-   "esc": 1.05,
+   "esc": 1.15,
    "to": 1.0,
    "eco": 0.06,
    "micro": false

@@ -42,12 +42,9 @@
 | La portada prometia dites de Terrassa per als 90 números, i 40 no en tenen | «de Terrassa i d'altres llocs» |
 | Barreja de «tu» i «vosaltres», i concordances | Corregit |
 | «Ningú no treu les guixes» no ho sosté la font | Reescrit |
+| 87 respostes de la sala sumaven veus de dos motors amb llicències diferents | Refetes: cada àudio, d'un sol motor |
 | La lletra era una versió retallada amb el nom reservat | Se serveix sencera |
 | Faltaven alVoCat, Hi-Fi TTS i detalls d'atribució | Afegits a Crèdits i a `LICENSES.md` |
-
-## Oberta
-
-- **Barreja de veus de la sala.** 87 respostes sumen veus de Piper (corpus CC BY-SA) i de Matxa (no comercial). Si l'àudio heretés la llicència del corpus, les dues condicions no serien compatibles. No està clar que l'hereti. Es diu a Crèdits i a `LICENSES.md`.
 
 ## Lleus arreglades després
 

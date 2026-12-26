@@ -18,6 +18,15 @@ def retalla(x):
     return x / abs(x).max() * .8
 
 
+def inici(x, sr=SR):
+    """segon on comenca la veu: de vegades Matxa deixa anar un buf i calla fins a un segon abans de parlar, i el lloro entraria tard"""
+    n = int(.02 * sr); r = np.sqrt((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1)); v = np.where(r > r.max() * .03)[0]; i = v[0]
+    for a, b in zip(v, v[1:]):
+        if a - i > 4: break                 # ja n'ha sonat mes de 0,1 s: es la veu
+        if b - a > 14: i = b                # un buf curt i gairebe 0,3 s de silenci: encara no era la veu
+    return i * n / sr
+
+
 def puja(x, k):
     """to i formants k vegades amunt (com una cinta mes rapida): cap artefacte de vocoder"""
     return x if k == 1 else resample_poly(x, 200, round(200 * k))

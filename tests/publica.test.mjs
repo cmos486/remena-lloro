@@ -65,6 +65,17 @@ test('les pagines i els audios de review/ no van al repo ni a dist/', () => {
   assert.ok(!fitxers.some(f => /^(review|veus|sala)(\/|\.)/.test(f)));
 });
 
+test('la sala: cada audio es d\'un sol motor, i nomes son sense recepta els dos efectes', () => {
+  const T = JSON.parse(readFileSync(R + 'tools/tria.json')), m = JSON.parse(readFileSync(R + 'audio/manifest.json')).audios.filter(k => /^(cor|public)\//.test(k));
+  const familia = { cant: 'piper', piper: 'piper', es: 'piper', matxa: 'matxa' };
+  for (const k of m) {
+    if (['cor/iu', 'cor/fiufiu'].includes(k)) continue;
+    const r = T[k], f = new Set([r.motor, ...(r.fons ?? []).map(v => v[0])].map(x => familia[x] ?? x));
+    if (r.gent && r.motor === 'cant') f.add('matxa');      // les receptes antigues duien dues veus de Matxa al darrere
+    assert.equal(f.size, 1, `${k}: ${[...f]}`); assert.ok(f.has('piper') || f.has('matxa'), k);
+  }
+});
+
 test('sitemap, robots i imatge social', () => {
   const s = readFileSync(D + 'sitemap.xml', 'utf8'); assert.deepEqual([...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), pagines.map(p => `${ARREL}/${p}`));
   assert.ok(readFileSync(D + 'robots.txt', 'utf8').includes(`Sitemap: ${ARREL}/sitemap.xml`));

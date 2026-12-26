@@ -16,7 +16,6 @@ Fuera de alcance: cartillas digitales para jugar en pantalla (si se imprimen), j
 | `tools/gen_audio.py` | Genera todos los audios. Sin `--tot` solo crea los que falten. Usa `matxa.py` (TTS), `cadena.py` (microfono, eco, nivel) y `efectes.py` (murmullo y efectos). |
 | `tools/sala.py` | Las voces de la sala: gritos (`public/`) y respuestas (`cor/`). |
 | `tools/compara.py` | Comparativa a ciegas de voces de los lloros: escribe `review/veus.html` y `review/veus/`. |
-| `tools/un_motor.py` | Respuestas de la sala que mezclan Piper y Matxa: las rehace con un solo motor en `review/`, sin tocar `audio/`. |
 | `tools/check_audio.py` | Mide con Whisper como se entiende cada audio; `--millora` regenera los que fallan. Escribe `review/`. |
 | `review/` | Para escuchar en local. **Solo las notas (`.md`, `.txt`) van al repo**; paginas y audios, ni al repo ni a `dist/`. `frases.md`: lo dudoso de las frases y su fuente. `index.html`: escuchar y marcar lo pendiente de la sala (`pendents.json`). `resultat-sala*.txt`: lo ya escuchado. |
 | `tests/` | `node --test tests/*.test.mjs` y `.venv/bin/python tests/navegador.py`. |
@@ -40,6 +39,7 @@ Audios (la ruta sale de `slug(veu ?? cantada)` y `slug(respostaVeu ?? resposta)`
   - `num-NN`: el numero. `llarg-NN`: el numero arrastrando la decena. `petit-NN` (1-9) y `pelat-NN` (decenas).
   - `dita-<slug>`: la cantada. `frase-<clave>`: las frases de `lloro` del JSON.
 - Frases en castellano o andaluz (`idioma`, `respostaIdioma`): voz espanola, `tools/castella.py`; la Remei, con la suya.
+- **Cada audio de la sala, de un solo motor** (Piper o Matxa): sus licencias no se pueden cumplir a la vez. Un test lo vigila.
 - `cor/`: la sala respondiendo. `cor/<slug>`, `cor/mil-U`, `cor/D0-mil`. `@iu` = `cor/iu`, `@fiufiu` = `cor/fiufiu`.
 - `public/<clave>`: gritos sueltos (claves de `public` del JSON).
 - `fx/`: garrafa, garrafa-curta, garrafa-llarga, fitxa, cop-taula, pluja-guixes, aplaudiments,

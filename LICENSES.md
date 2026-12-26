@@ -7,7 +7,8 @@ La [llicència MIT](LICENSE) val **només** per al codi i els dibuixos del proje
 | Codi i dibuixos | tot el que no surt més avall | MIT | Sí |
 | Àudios de Matxa-TTS | `audio/lloros/{neus,ramon,biel,remei}` | Condicions de Matxa-TTS v2 | **No** |
 | Àudios de Piper en català | `audio/lloros/{montse,cisco}`, `audio/fx/xivarri-bucle.mp3` | CC BY-SA 3.0 ES | Vegeu la nota |
-| La sala | `audio/cor`, `audio/public` | Mescla de les dues anteriors; onze crits són només de Piper (CC BY-SA 3.0 ES), i les respostes en castellà, de davefx i sharvard | **No** els que porten Matxa |
+| La sala feta amb Piper (103 àudios) | `audio/cor` i `audio/public`, els que a `tools/tria.json` tenen `motor` `cant` o `es` | CC BY-SA 3.0 ES; cinc respostes en castellà, CC0 (davefx) i CC BY 3.0 (sharvard) | Vegeu la nota |
+| La sala feta amb Matxa-TTS (36 àudios) | els que hi tenen `motor` `matxa` | Condicions de Matxa-TTS v2 | **No** |
 | Frases en castellà | repartides entre els lloros i la sala | CC0 (davefx) i CC BY 3.0 (sharvard) | La del grup on són |
 | Efectes | la resta d'`audio/fx` | Fets per ordinador amb `tools/efectes.py`, sense gravacions: MIT | Sí |
 | Lletra Alfa Slab One | `fonts/` | [SIL OFL 1.1](fonts/OFL.txt) | Sí, no per separat |
@@ -25,7 +26,7 @@ Totes són sintètiques. Els personatges són inventats i no imiten cap persona 
 - **Piper, `sharvard`**: Vincent Aubanel, María Luisa García Lecumberri i Martin Cooke, *The Sharvard Corpus*, [Edinburgh DataShare](https://datashare.ed.ac.uk/handle/10283/574), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.ca). Canvis: to, ritme i nivell.
 - **Model de partida** d'`upc_ona` (medium) i `sharvard`: entrenat amb [Hi-Fi TTS](https://www.openslr.org/109/) (Bakhturina i altres, 2021; veu de Cori Samuel), CC BY 4.0.
 
-Nota: CC BY-SA és la llicència dels corpus, i no està clar que l'àudio que fa un model entrenat amb aquests corpus n'hereti les condicions. Per prudència, citem sempre l'origen i els de la Montse, l'avi Cisco i el xivarri es comparteixen igual. Els de la sala barregen veus dels dos grups: si n'heretessin les condicions, les de CC BY-SA i les de Matxa no es podrien complir alhora. És un dubte obert, i per això no se'n permet l'ús comercial.
+Nota: CC BY-SA és la llicència dels corpus, i no està clar que l'àudio que fa un model entrenat amb aquests corpus n'hereti les condicions. Per prudència, citem sempre l'origen i els de la Montse, l'avi Cisco i el xivarri es comparteixen igual. A la sala cada àudio és fet amb un sol motor, i una prova ho vigila.
 
 ## Dites
 

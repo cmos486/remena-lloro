@@ -58,7 +58,7 @@ def lloro(text, r, llarg=False, pat=0, estira=('last', 1.35)):
     if r['motor'] == 'original':
         import efectes
         return efectes.lloro_original(r['veu'], text, pat, *(('first', 2.6) if llarg else estira), **{q: r[q] for q in ('fonemes', 'lent') if q in r})
-    x = parla(r['motor'], r['veu'], text, r['esc'])
+    x = parla(r['motor'], r['veu'], text, r['esc']); x = x[int(max(0, C.inici(x) - .04) * SR):]
     if r.get('cant'):               # cantarella: {to: nota de recitat en Hz, amt: quant s'hi acosta, k: quant allarga l'ultima vocal}
         import efectes
         q = r['cant']; x = C.retalla(efectes.sing(x, q['to'], pat, q['amt'], *(('first', 2.4) if llarg else ('last', q['k']))))

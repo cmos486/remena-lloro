@@ -116,8 +116,10 @@ Formato: que, por que, como cambiarlo.
   salida a cero pero la partida sigue al mismo ritmo; solo vale dentro de la partida, porque en el inicio no hay boton y las muestras se tienen que oir.
 - **"Juga" lleva a la configuracion** (o a la partida a medias), no empieza sola: hay que decir cuantos juegan antes de cantar "En juguen N!".
 - **Cartillas durante la partida**: el lloro acaba la frase y espera; al volver sigue solo. Esta en Ajustos, que es el menu de la partida.
-- **Voces elegidas a ciegas por el usuario** (`tools/compara.py`, ya borrada de `review/`): Neus se queda como estaba (A); Ramon y Biel, sin ralentizar y sin filtro de
-  microfono ni compresor (B). Cambiar: `recepta` en `data/lloros.json` y regenerar los audios de ese lloro.
+- **Voces elegidas a ciegas por el usuario** (`tools/compara.py`, ya borrada de `review/`): Neus se queda como estaba; Ramon, sin ralentizar y sin filtro de
+  microfono ni compresor. En una segunda comparativa, con el murmullo de fondo: la Remei se queda como estaba, y Biel, igual pero algo mas lento (`esc` 1,15) para que vocalice. Cambiar: `recepta` en `data/lloros.json` y regenerar los audios de ese lloro.
+- **Silencio antes de la voz**: Matxa a veces suelta un chasquido de 20 ms y calla hasta un segundo antes de hablar, y el lloro entra tarde. En Biel se ha quitado al generar
+  (`inici` en `tools/cadena.py`), y por eso sus `llarg-NN` ahora si arrastran la decena; los finales no se tocan. La Neus, la Remei y Ramon aun lo llevan en parte de sus audios (sobre 0,4, 0,2 y 0 s de mediana): estan cerradas.
 - **El castellano de la Remei**: "Er cinco!", "La nina bonita!" y "El gato negro!" con su propia voz (`castella.propia`); las otras cinco, con la
   espanola (sharvard-d), porque con la suya sonaban a robot. Los demas usan siempre la voz espanola: lo ha elegido el usuario.
 - **Audios a 96 kb/s**, no a 48: emborronaba las consonantes (medido en la sala, la nota sube de 0,37 a 0,45). Siempre desde el sonido original,
@@ -185,4 +187,5 @@ Formato: que, por que, como cambiarlo.
 - **Sin red la partida no se para**: sale un aviso en una franja y los numeros siguen saliendo.
 - **La fuente se sirve entera** (35 kB): recortada seria una version modificada, y la OFL no deja llamarla igual.
 - **Se sube en tres pasadas** (`DEPLOY.md`): primero lo que lleva huella, luego las paginas, y lo viejo se borra al final.
-- **Mezcla de voces de la sala** (Piper, corpus CC BY-SA, con Matxa, no comercial): se deja y se avisa. Rehacerla solo con Piper la resolveria, pero la sala esta cerrada.
+- **Cada audio de la sala, de un solo motor**: Piper (corpus CC BY-SA) y Matxa (no comercial) no se mezclan. Habia 87 con lider de Piper y Matxa detras; rehechas con el mismo
+  lider y receta, y dos voces de Piper detras (`FONS` en `tools/sala.py`). El usuario las ha escuchado y aprobado (`review/resultat-veus.txt`). Un test lo vigila.
