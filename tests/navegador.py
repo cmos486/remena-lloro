@@ -572,7 +572,8 @@ def enrere(p):
     a.pg.click('#btnAjustos'); a.pg.click('#btnCartillesJoc'); assert (on(), n()) == ('cartilles', 2); torna(); assert (on(), n()) == ('joc', 1) and not a.js(dial)
     a.pg.keyboard.press('h'); torna(); assert a.js('prova.P.fase') == 'joc' and not a.js(dial), 'de la comprovacio, a la partida'
     a.pg.keyboard.press('h'); time.sleep(.2); a.pg.click('#btnBona'); torna(); assert a.js('prova.P.fase') == 'comprova', 'del premi, a la comprovacio'
-    torna(); k = a.js('prova.P.pos'); torna(); a.pg.click('#confirma [value=si]'); time.sleep(.3); assert (on(), n()) == ('inici', 0) and f'{k} bol' in a.pg.inner_text('#continuaText')
+    torna(); k0 = a.js('prova.P.pos'); torna(); a.pg.click('#confirma [value=si]'); time.sleep(.3); k = a.js('prova.P.pos')      # fins que no se surt, poden anar sortint boles
+    assert k >= k0 and (on(), n()) == ('inici', 0) and f'{k} bol' in a.pg.inner_text('#continuaText')
     m = len(a.reg()); time.sleep(1.5); assert len(a.reg()) == m and a.js('prova.P.pos') == k, 'fora de la partida no surt res'
     a.pg.click('#btnContinua'); assert a.js('prova.P.ordre') == o; a.espera(f'prova.P.pos > {k}')
     a.pg.reload(); a.pg.wait_for_selector('body[data-llest]'); time.sleep(.3); assert (on(), n()) == ('inici', 0), 'recarregar amb la partida oberta'
