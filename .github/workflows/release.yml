@@ -1,0 +1,46 @@
+name: Release
+# En pujar un tag vX.Y.Z: passa les proves, fa el zip, hi juga una partida i el publica. Si res falla, no hi ha release.
+on:
+  push: { tags: ["v*"] }
+permissions:
+  contents: read
+concurrency: { group: "release-${{ github.ref }}", cancel-in-progress: false }
+jobs:
+  proves:
+    uses: ./.github/workflows/proves.yml
+  paquet:
+    needs: proves
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: El tag ha de ser d'un commit de main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12" }
+      - run: node tools/publica.mjs && python tools/paquet.py "$GITHUB_REF_NAME"
+      - run: pip install -r tests/requirements.txt && playwright install --with-deps chromium
+        env: { PLAYWRIGHT_BROWSERS_PATH: "${{ github.workspace }}/.cache/ms-playwright" }
+      - name: Descomprimeix el zip, el serveix i hi juga
+        run: python tests/navegador.py paquet
+        env: { JA_PUBLICAT: "1" }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: paquet, path: paquet/, if-no-files-found: error, retention-days: 5 }
+  publica:
+    needs: paquet
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write        # nomes aqui: aquest job no executa res del repositori
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: paquet, path: paquet }
+      - run: |
+          cd paquet
+          sha256sum -c "remena-lloro-$GITHUB_REF_NAME.zip.sha256"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Remena, lloro! $GITHUB_REF_NAME" --notes-file notes.md \
+            "remena-lloro-$GITHUB_REF_NAME.zip" "remena-lloro-$GITHUB_REF_NAME.zip.sha256"
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }

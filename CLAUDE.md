@@ -22,6 +22,8 @@ Fuera de alcance: cartillas digitales para jugar en pantalla (si se imprimen), j
 | `web/` | Las paginas: `index.html` (la app), `com-es-juga`, `dites`, `cartilles`, `credits`, `404`, y lo comun en `parcials/`. |
 | `tools/publica.mjs` | Genera `dist/`, **lo unico que se publica**, con lista de permitidos. `--prova` hace `dist-prova/`, con el reloj acelerable. |
 | `deploy/plesk-nginx.conf`, `DEPLOY.md` | Directivas de nginx para Plesk y como se sube. `tools/serveix.py` aplica las mismas cabeceras en local. |
+| `tools/paquet.py`, `NOVETATS.md`, `deploy/LLEGIU-ME.txt` | El zip de la release (`paquet/`) y sus notas. Lo publica `.github/workflows/release.yml` al subir un tag `vX.Y.Z`; ver `DEPLOY.md`. |
+| `tools/talla_inici.py` | Quita el silencio de antes de la voz de un mp3 por tramas, sin recodificar. |
 | `tools/imatges.py` | Imagen social y capturas del README. |
 | `audio/` | Audios ya generados y `manifest.json`: `{versions, audios}`, lo rehace `arrenca.sh`. |
 | `css/`, `js/`, `sw.js` | La app. `motor.js` logica pura, `so.js` Web Audio, `escena.js` animacion, `frases.js` filtro, `desat.js` valida localStorage, `generador.js` cartillas en pantalla, `lloc.js` el dominio (solo ahi), `historia.js` el boton Atras, `cerca.js` el buscador de dites (app y `/dites/`), `app.js` el resto. |

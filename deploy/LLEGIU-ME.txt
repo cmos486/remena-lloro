@@ -1,0 +1,55 @@
+REMENA, LLORO! El lloro del quinto de Terrassa
+==============================================
+
+[CATALÀ]
+
+QUÈ HI HA
+  dist/                 la web, a punt per servir. No cal res més: ni PHP, ni base de dades
+  nginx-exemple.conf    capçaleres i memòria cau per a nginx (opcional, recomanat)
+  LICENSE, LICENSES.md  llicències
+
+POSAR-LA AL VOSTRE SERVIDOR
+  1. Copieu el contingut de dist/ a l'arrel d'un domini o subdomini
+     (https://quinto.exemple.cat/). En una subcarpeta (exemple.cat/quinto/)
+     no funciona.
+  2. Activeu HTTPS. Sense HTTPS s'hi pot jugar, però no es pot desar per jugar
+     sense internet, i la pantalla es pot apagar sola.
+  3. Si feu servir nginx, mireu nginx-exemple.conf.
+
+PROVAR-LA A L'ORDINADOR
+  Obrir index.html amb doble clic no funciona. Amb Python 3 instal·lat, obriu un
+  terminal dins de la carpeta dist/ i feu:
+      python3 -m http.server 8099        (a Windows: py -m http.server 8099)
+  i aneu a http://localhost:8099
+
+LLICÈNCIES
+  El codi és MIT. ELS ÀUDIOS NO: no es poden fer servir amb finalitats
+  comercials. Llegiu LICENSES.md abans de publicar-la.
+
+
+[CASTELLANO]
+
+QUÉ HAY
+  dist/                 la web, lista para servir. No hace falta nada más: ni PHP, ni base de datos
+  nginx-exemple.conf    cabeceras y caché para nginx (opcional, recomendado)
+  LICENSE, LICENSES.md  licencias (en catalán)
+
+PONERLA EN TU SERVIDOR
+  1. Copia el contenido de dist/ en la raíz de un dominio o subdominio
+     (https://quinto.ejemplo.es/). En una subcarpeta (ejemplo.es/quinto/)
+     no funciona.
+  2. Activa HTTPS. Sin HTTPS se puede jugar, pero no se puede guardar para jugar
+     sin internet, y la pantalla se puede apagar sola.
+  3. Si usas nginx, mira nginx-exemple.conf.
+
+PROBARLA EN EL ORDENADOR
+  Abrir index.html con doble clic no funciona. Con Python 3 instalado, abre un
+  terminal dentro de la carpeta dist/ y ejecuta:
+      python3 -m http.server 8099        (en Windows: py -m http.server 8099)
+  y ve a http://localhost:8099
+
+LICENCIAS
+  El código es MIT. LOS AUDIOS NO: no se pueden usar con fines comerciales.
+  Lee LICENSES.md antes de publicarla.
+
+Codi i ajuda / Código y ayuda: https://github.com/cmos486/remena-lloro

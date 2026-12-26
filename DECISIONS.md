@@ -119,7 +119,8 @@ Formato: que, por que, como cambiarlo.
 - **Voces elegidas a ciegas por el usuario** (`tools/compara.py`, ya borrada de `review/`): Neus se queda como estaba; Ramon, sin ralentizar y sin filtro de
   microfono ni compresor. En una segunda comparativa, con el murmullo de fondo: la Remei se queda como estaba, y Biel, igual pero algo mas lento (`esc` 1,15) para que vocalice. Cambiar: `recepta` en `data/lloros.json` y regenerar los audios de ese lloro.
 - **Silencio antes de la voz**: Matxa a veces suelta un chasquido de 20 ms y calla hasta un segundo antes de hablar, y el lloro entra tarde. En Biel se ha quitado al generar
-  (`inici` en `tools/cadena.py`), y por eso sus `llarg-NN` ahora si arrastran la decena; los finales no se tocan. La Neus, la Remei y Ramon aun lo llevan en parte de sus audios (sobre 0,4, 0,2 y 0 s de mediana): estan cerradas.
+  (`inici` en `tools/cadena.py`), y por eso sus `llarg-NN` ahora si arrastran la decena; los finales no se tocan. En la Neus, la Remei y Ramon se ha cortado el mp3 ya hecho, por tramas y sin
+  recodificar (`tools/talla_inici.py`): lo que queda es identico, muestra a muestra. Quedan unos 30 ms antes de la primera consonante.
 - **El castellano de la Remei**: "Er cinco!", "La nina bonita!" y "El gato negro!" con su propia voz (`castella.propia`); las otras cinco, con la
   espanola (sharvard-d), porque con la suya sonaban a robot. Los demas usan siempre la voz espanola: lo ha elegido el usuario.
 - **Audios a 96 kb/s**, no a 48: emborronaba las consonantes (medido en la sala, la nota sube de 0,37 a 0,45). Siempre desde el sonido original,
@@ -189,3 +190,5 @@ Formato: que, por que, como cambiarlo.
 - **Se sube en tres pasadas** (`DEPLOY.md`): primero lo que lleva huella, luego las paginas, y lo viejo se borra al final.
 - **Cada audio de la sala, de un solo motor**: Piper (corpus CC BY-SA) y Matxa (no comercial) no se mezclan. Habia 87 con lider de Piper y Matxa detras; rehechas con el mismo
   lider y receta, y dos voces de Piper detras (`FONS` en `tools/sala.py`). El usuario las ha escuchado y aprobado (`review/resultat-veus.txt`). Un test lo vigila.
+- **La release lleva el dominio original** en `canonical`, sitemap y pie de las cartillas, a proposito: quien la ponga en otro dominio es una copia. Para cambiarlo, `DOMINI` en `js/lloc.js` y regenerar.
+- **Sin Pillow en las pruebas**: las capturas las descodifica el propio navegador y los PDF van directos a numpy.

@@ -52,3 +52,15 @@ curl -sI http://remena-lloro.cmos486.es/ | grep -i location   # cap a https
 ## Actualitzar
 
 Torneu a fer els passos 1 i 3. HSTS surt a les pàgines, però no a `/v/`, `/audio/` i `/app.webmanifest`, que tenen capçaleres pròpies; n'hi ha prou, perquè val per a tot el domini. El codi i els àudios porten empremta a la ruta, així que no cal buidar cap memòria cau. Si algú té oberta una versió que ja heu esborrat, la pàgina li demana que la torni a carregar. La partida no es perd.
+
+## Fer una release
+
+1. Afegiu a `NOVETATS.md` un apartat `## vX.Y.Z`: són les notes.
+2. Amb `main` en verd, pugeu el tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+`.github/workflows/release.yml` passa les proves, genera `dist/`, fa `remena-lloro-vX.Y.Z.zip` amb el seu SHA256, el descomprimeix, hi juga una partida i, si tot va bé, el publica. Si res falla, no hi ha release. Per provar-ho abans en local:
+
+```sh
+node tools/publica.mjs && python3 tools/paquet.py vX.Y.Z     # escriu a paquet/
+python tests/navegador.py paquet
+```

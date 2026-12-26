@@ -18,6 +18,22 @@ El lloro del quinto de Terrassa, al navegador: canta els 90 números amb dites, 
 - Fa cartilles en A4 de primera veu, de segona veu o a l'atzar.
 - Funciona sense internet si deseu els àudios. Sense comptes, galetes, analítica ni tercers.
 
+## Posa-la al teu servidor
+
+1. Baixeu el zip de l'**[última release](https://github.com/cmos486/remena-lloro/releases/latest)** i descomprimiu-lo.
+2. Copieu el contingut de `dist/` a l'arrel d'un domini o subdomini. No va dins d'una subcarpeta. No cal PHP ni base de dades.
+3. Activeu HTTPS: cal per desar-la i jugar sense internet.
+
+Al zip hi ha un `LLEGIU-ME.txt`, en català i en castellà, i un exemple de configuració per a nginx. **Els àudios no es poden fer servir amb finalitats comercials.**
+
+**Amb el vostre domini.** El zip funciona tal com és a qualsevol domini, però el `canonical`, el `sitemap.xml` i el peu de les cartilles diuen `remena-lloro.cmos486.es`. És expressament: els cercadors entenen que la vostra és una còpia i envien la gent a l'original. Si voleu que hi surti el vostre, canvieu `DOMINI` a `js/lloc.js`, que és l'únic lloc on és escrit, i torneu a generar `dist/` (cal Node 22 o més):
+
+```sh
+git clone https://github.com/cmos486/remena-lloro && cd remena-lloro
+# a js/lloc.js:  export const DOMINI = 'quinto.exemple.cat';
+node tools/publica.mjs      # deixa la web a dist/
+```
+
 ## Arrencar-lo en local
 
 Calen Node 22 o més i Python 3. No hi ha dependències ni compilació.
@@ -35,7 +51,7 @@ python tests/navegador.py
 
 ## Com està fet
 
-HTML, CSS i JavaScript sense cap framework. `tools/publica.mjs` genera `dist/`, que és l'únic que es publica. [DEPLOY.md](DEPLOY.md) explica com es puja, [DECISIONS.md](DECISIONS.md) per què és com és i [AUDITORIA.md](AUDITORIA.md) què s'ha revisat.
+HTML, CSS i JavaScript sense cap framework. `tools/publica.mjs` genera `dist/`, que és l'únic que es publica. [DEPLOY.md](DEPLOY.md) explica com es puja i com es fa una release, [NOVETATS.md](NOVETATS.md) què canvia a cada versió, [DECISIONS.md](DECISIONS.md) per què és com és i [AUDITORIA.md](AUDITORIA.md) què s'ha revisat.
 
 **Hi falta una dita o n'hi ha una de malament?** Obriu una incidència amb la pàgina o el lloc on la canten. Si voleu posar-hi veus de debò, qualsevol gravació a `audio/propi/<mateixa ruta>.mp3` passa davant de la sintètica.
 
@@ -49,4 +65,4 @@ Projecte personal i no comercial, sense vinculació amb cap entitat que organitz
 
 ## En castellano
 
-*Remena, lloro!* hace de «lloro», el cantador del Quinto de Terrassa, un juego navideño parecido al bingo. Canta por los altavoces los 90 números con sus dichos en catalán y la sala responde, mientras la gente juega con cartillas de papel, que también se pueden imprimir desde la web. Funciona en el navegador, sin cuentas, sin cookies y, si se quiere, sin internet. No es un sitio de apuestas: no hay dinero real. El código es MIT; los audios tienen sus propias licencias, y los hechos con Matxa-TTS no permiten uso comercial.
+*Remena, lloro!* hace de «lloro», el cantador del Quinto de Terrassa, un juego navideño parecido al bingo. Canta por los altavoces los 90 números con sus dichos en catalán y la sala responde, mientras la gente juega con cartillas de papel, que también se pueden imprimir desde la web. Funciona en el navegador, sin cuentas, sin cookies y, si se quiere, sin internet. Para ponerla en tu servidor, baja el zip de la [última release](https://github.com/cmos486/remena-lloro/releases/latest): trae las instrucciones en castellano. No es un sitio de apuestas: no hay dinero real. El código es MIT; los audios tienen sus propias licencias, y los hechos con Matxa-TTS no permiten uso comercial.

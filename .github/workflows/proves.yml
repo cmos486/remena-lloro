@@ -2,6 +2,7 @@ name: Proves
 on:
   push: { branches: [main] }
   pull_request:
+  workflow_call:        # release.yml les passa abans de publicar
 permissions:
   contents: read
 concurrency: { group: "proves-${{ github.ref }}", cancel-in-progress: true }
