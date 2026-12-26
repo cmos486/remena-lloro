@@ -59,6 +59,12 @@ test('cada pagina: titol i descripcio unics, un h1, catala, canonical i dades es
   assert.match(readFileSync(D + '404.html', 'utf8'), /noindex/);
 });
 
+test('les pagines i els audios de review/ no van al repo ni a dist/', () => {
+  const r = execFileSync('git', ['ls-files', 'review'], { cwd: R, encoding: 'utf8' }).split('\n').filter(Boolean);
+  assert.deepEqual(r.filter(f => !/\.(md|txt)$/.test(f)), []);
+  assert.ok(!fitxers.some(f => /^(review|veus|sala)(\/|\.)/.test(f)));
+});
+
 test('sitemap, robots i imatge social', () => {
   const s = readFileSync(D + 'sitemap.xml', 'utf8'); assert.deepEqual([...s.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]), pagines.map(p => `${ARREL}/${p}`));
   assert.ok(readFileSync(D + 'robots.txt', 'utf8').includes(`Sitemap: ${ARREL}/sitemap.xml`));

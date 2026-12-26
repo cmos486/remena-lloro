@@ -15,9 +15,10 @@ Fuera de alcance: cartillas digitales para jugar en pantalla (si se imprimen), j
 | `data/dites.json` | Los 90 numeros con sus variantes, respuestas de la sala, respuestas por terminacion y frases. Unica fuente de datos. |
 | `tools/gen_audio.py` | Genera todos los audios. Sin `--tot` solo crea los que falten. Usa `matxa.py` (TTS), `cadena.py` (microfono, eco, nivel) y `efectes.py` (murmullo y efectos). |
 | `tools/sala.py` | Las voces de la sala: gritos (`public/`) y respuestas (`cor/`). |
-| `tools/compara.py` | Comparativa a ciegas de voces de los lloros: escribe `review/veus.html` y `review/veus/` (ya decidida; no se guarda). |
+| `tools/compara.py` | Comparativa a ciegas de voces de los lloros: escribe `review/veus.html` y `review/veus/`. |
+| `tools/un_motor.py` | Respuestas de la sala que mezclan Piper y Matxa: las rehace con un solo motor en `review/`, sin tocar `audio/`. |
 | `tools/check_audio.py` | Mide con Whisper como se entiende cada audio; `--millora` regenera los que fallan. Escribe `review/`. |
-| `review/` | `frases.md`: lo dudoso de las frases y su fuente. `index.html`: escuchar y marcar lo pendiente de la sala (`pendents.json`). `resultat-sala*.txt`: lo ya escuchado. |
+| `review/` | Para escuchar en local. **Solo las notas (`.md`, `.txt`) van al repo**; paginas y audios, ni al repo ni a `dist/`. `frases.md`: lo dudoso de las frases y su fuente. `index.html`: escuchar y marcar lo pendiente de la sala (`pendents.json`). `resultat-sala*.txt`: lo ya escuchado. |
 | `tests/` | `node --test tests/*.test.mjs` y `.venv/bin/python tests/navegador.py`. |
 | `web/` | Las paginas: `index.html` (la app), `com-es-juga`, `dites`, `cartilles`, `credits`, `404`, y lo comun en `parcials/`. |
 | `tools/publica.mjs` | Genera `dist/`, **lo unico que se publica**, con lista de permitidos. `--prova` hace `dist-prova/`, con el reloj acelerable. |

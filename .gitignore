@@ -10,3 +10,7 @@ test-results/
 quinto-lloro.zip
 demo-lloro.mp3
 RESUMEN.md
+# review/ es per escoltar en local: nomes en van al repo les notes (.md i .txt)
+review/*
+!review/*.md
+!review/*.txt
