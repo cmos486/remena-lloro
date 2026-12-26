@@ -253,6 +253,11 @@ def canvi(p):
 COMBIS = [(f, n, e) for f, n in (('sencera', 1), ('sencera', 2), ('retallar', 6), ('retallar', 12)) for e in ('net', 'nadal', 'quinto', 'festa')]
 
 
+def gris(pg, escala):
+    """una pagina de PDF en grisos, files per columnes"""
+    m = pg.render(scale=escala, grayscale=True).to_numpy(); return m[..., 0] if m.ndim == 3 else m
+
+
 def revisa_pdf(f, fulls, nx, caixes_full):
     """Rasteritza el PDF: tantes pagines com fulls, res tocant la vora i cada casella amb els quatre costats, a 1x i ampliat."""
     import numpy as np, pypdfium2 as pdfium
@@ -260,7 +265,7 @@ def revisa_pdf(f, fulls, nx, caixes_full):
     for pg in (d[0], d[len(d) - 1]):
         w, h = pg.get_size(); assert abs(w - 595) < 2 and abs(h - 842) < 2, (f, w, h)
         for dpi in (110, 300):
-            m = np.asarray(pg.render(scale=dpi / 72).to_pil().convert('L')) < 150; k = dpi / 25.4
+            m = gris(pg, dpi / 72) < 150; k = dpi / 25.4
             ys, xs = np.where(m); x0, x1, y0, y1 = xs.min() / k, xs.max() / k, ys.min() / k, ys.max() / k
             assert x0 > 4 and x1 < 206 and y0 > 4 and y1 < 293, (f, 'massa a prop de la vora', x0, x1, y0, y1)
         yield m, k, (x0, x1, y0, y1)
@@ -286,21 +291,32 @@ TRIA_JS = """(() => { const c = (n, v) => document.querySelector(`[name=${n}][va
 
 def adorns(p):
     """Cap dibuix de cap estil no toca un rotul, una caixa ni el marc: es pinten per separat i es mesura la distancia en mm."""
-    import io, numpy as np; from PIL import Image, ImageFilter
+    import base64, numpy as np
     a = App(p, 1, (1000, 1400), 'dist'); a.pg.goto(a.url + 'cartilles/'); a.pg.wait_for_selector('body[data-llest]'); a.js('document.fonts.ready'); K = 5; MARGE = .3
     a.js("""void (async () => { const k = await import(document.querySelector('script[type=module]').src.replace('pagina-cartilles', 'cartilles')); window.pinta = (tipus, format, perFull, estil) => {
       document.body.innerHTML = k.fulls(k.fesCartilles(tipus, 2), { tipus, format, perFull, estil }, 1)[0]; document.body.className = ''; const s = document.querySelector('svg');
       s.setAttribute('width', 950); s.setAttribute('height', 1350); return document.querySelectorAll('.adorn').length } })()""")
     a.espera("typeof window.pinta === 'function'"); a.js("(() => { const s = new CSSStyleSheet(); document.adoptedStyleSheets = [s]; window.regla = t => s.replaceSync('html, body { background: #fff !important; margin: 0; padding: 0 } svg { position: fixed; inset: 0; width: 950px !important; height: 1350px !important; max-width: none } ' + t); return true })()")
+    ulls = a.b.new_page()
+
     def tinta(regla):
-        a.pg.evaluate('t => regla(t)', regla); im = Image.open(io.BytesIO(a.pg.screenshot(clip=dict(x=0, y=0, width=950, height=1350)))).convert('L'); return im.point(lambda v: 255 if v < 215 else 0)
+        a.pg.evaluate('t => regla(t)', regla); png = base64.b64encode(a.pg.screenshot(clip=dict(x=0, y=0, width=950, height=1350))).decode()
+        # el mateix navegador descodifica la captura: un bit per punt, 1 on hi ha tinta
+        b = ulls.evaluate('''async t => { const i = await createImageBitmap(new Blob([Uint8Array.from(atob(t), c => c.charCodeAt(0))])), c = new OffscreenCanvas(i.width, i.height).getContext('2d'); c.drawImage(i, 0, 0);
+          const d = c.getImageData(0, 0, i.width, i.height).data, o = new Uint8Array(Math.ceil(d.length / 32)); for (let j = 0; j < d.length / 4; j++) if (.299 * d[4 * j] + .587 * d[4 * j + 1] + .114 * d[4 * j + 2] < 215) o[j >> 3] |= 128 >> (j & 7);
+          let s = ''; for (let j = 0; j < o.length; j += 8192) s += String.fromCharCode(...o.subarray(j, j + 8192)); return btoa(s) }''', png)
+        return np.unpackbits(np.frombuffer(base64.b64decode(b), np.uint8))[:950 * 1350].reshape(1350, 950).astype(bool)
+
+    def engreixa(m, r):
+        for eix in (0, 1): m = np.logical_or.reduce([np.roll(m, q, eix) for q in range(-r, r + 1)])      # hi ha marge blanc: la volta no toca res
+        return m
     dolents, n = [], 0
     for estil in ('nadal', 'quinto', 'festa'):
         for f, q in (('sencera', 1), ('sencera', 2), ('retallar', 6), ('retallar', 12)):
             for tipus in ('primera', 'segona', 'aleatoria'):
                 assert a.pg.evaluate('x => pinta(...x)', [tipus, f, q, estil]) >= 8; n += 1
-                dib = tinta('svg > :not(.adorn) { visibility: hidden }'); rot = tinta('.adorn { visibility: hidden }'); assert dib.getbbox() and rot.getbbox()
-                gros = dib.filter(ImageFilter.MaxFilter(2 * round(MARGE * K) + 1)); xoc = (np.asarray(gros) > 0) & (np.asarray(rot) > 0)
+                dib = tinta('svg > :not(.adorn) { visibility: hidden }'); rot = tinta('.adorn { visibility: hidden }'); assert dib.any() and rot.any()
+                xoc = engreixa(dib, round(MARGE * K)) & rot
                 if xoc.any(): ys, xs = np.where(xoc); dolents.append((estil, f, q, tipus, 'px', int(xoc.sum()), 'mm', round(xs.min() / K), round(ys.min() / K)))
     assert not dolents, '\n'.join(map(str, dolents)); a.net()
     return f'{n} fulls de 3 estils: cap dibuix a menys de {MARGE} mm d\'un rotul, una caixa o el marc'
@@ -637,9 +653,9 @@ def web(p):
             os.makedirs(OUT, exist_ok=True); a.pg.screenshot(path=f"{OUT}/web-{w}-{f.strip('/') or 'inici'}.png", full_page=f != 'dites/')
     assert a.pg.locator('h1').count() == 1; a.pg.goto(a.url + 'cartilles/'); a.pg.wait_for_selector('#mostraCartilla .caixa'); a.js('void (window.print = () => { window.impres = 1 })'); a.pg.click('#btnImprimeix'); a.pg.wait_for_function('() => window.impres === 1')
     assert a.pg.locator('#impressio svg').count() == 10
-    import numpy as np, pypdfium2 as pdfium      # Ctrl+P: les cartilles que es veuen ara, o el text de la pagina
+    import pypdfium2 as pdfium      # Ctrl+P: les cartilles que es veuen ara, o el text de la pagina
     a.pg.fill('#nCartilles', '40'); f = OUT + '/ctrl-p.pdf'; a.pg.pdf(path=f, format='A4'); assert len(pdfium.PdfDocument(f)) == 20
-    for q in ('dites/', 'com-es-juga/'): a.pg.goto(a.url + q); a.pg.pdf(path=f, format='A4'); assert (np.asarray(pdfium.PdfDocument(f)[0].render(scale=1).to_pil().convert('L')) < 150).mean() > .03, q
+    for q in ('dites/', 'com-es-juga/'): a.pg.goto(a.url + q); a.pg.pdf(path=f, format='A4'); assert (gris(pdfium.PdfDocument(f)[0], 1) < 150).mean() > .03, q
     a.net(); assert all(u.startswith(a.url) for u in a.demanats), 'res de tercers'
     r = a.pg.goto(a.url + 'no-hi-es/'); assert r.status == 404 and 'no ha sortit' in a.pg.inner_text('h1')
     return f'{len(q)} audios un cop comencada, tots de la Montse o la sala; 5 pagines en 4 mides sense errors ni desbordar'
@@ -652,6 +668,38 @@ def neta(p):
         g.goto(a.url + f); assert t in g.inner_text('main'), (f, t); assert g.locator('h1:visible').count() == 1 and len(g.inner_text('main')) > 700, f
     g.goto(a.url + 'dites/'); assert g.locator('.numero[id^=n-]').count() == 90
     return '5 pagines llegibles sense JavaScript, amb els 90 numeros'
+
+
+def paquet(p):
+    """El zip de la release: es descomprimeix, se serveix amb el servidor de Python en un altre port i un altre domini, i s'hi juga una partida sencera."""
+    import glob, hashlib, tempfile, zipfile
+    z = glob.glob(R + '/paquet/*.zip')          # a la release, el mateix zip que es publica; en local es refa sempre
+    if not z or not os.environ.get('GITHUB_ACTIONS'): subprocess.run([sys.executable, R + '/tools/paquet.py', re.search(r'^## (v[\d.]+)', open(R + '/NOVETATS.md', encoding='utf-8').read(), re.M)[1]], check=True, stdout=subprocess.DEVNULL); z = glob.glob(R + '/paquet/*.zip')
+    z, = z; suma, nom = open(z + '.sha256').read().split(); assert nom == os.path.basename(z) and hashlib.sha256(open(z, 'rb').read()).hexdigest() == suma
+    with tempfile.TemporaryDirectory() as t:
+        zipfile.ZipFile(z).extractall(t); arrel, = os.listdir(t); C = f'{t}/{arrel}'; assert nom == arrel + '.zip'
+        assert sorted(os.listdir(C)) == ['LICENSE', 'LICENSES.md', 'LLEGIU-ME.txt', 'dist', 'nginx-exemple.conf']
+        srv = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Mut, directory=C + '/dist')); threading.Thread(target=srv.serve_forever, daemon=True).start()
+        b = p.chromium.launch(args=['--host-resolver-rules=MAP quinto.exemple.test 127.0.0.1']); fets = []
+        for host in ('localhost', 'quinto.exemple.test'):          # el segon, sense HTTPS: ni service worker ni desar-la, pero s'hi juga
+            u = f'http://{host}:{srv.server_port}/'; g = b.new_context(viewport=dict(width=1366, height=768)).new_page(); g.set_default_timeout(15000); err, dem = [], []
+            g.on('pageerror', lambda e: err.append(str(e))); g.on('console', lambda m: err.append(m.text) if m.type == 'error' else None); g.on('request', lambda r: dem.append(r.url)); g.on('response', lambda r: err.append(f'{r.status} {r.url}') if r.status >= 400 else None)
+            for f in PAGINES: g.goto(u + f); assert g.get_attribute('link[rel=canonical]', 'href') == f'https://{DOMINI}/{f}'
+            g.goto(u + 'cartilles/'); g.wait_for_selector('#mostraCartilla .caixa')
+            # robots i sitemap parlen de l'original i no tanquen la porta a ningu; el manifest es relatiu al domini on es
+            baixa = lambda f: g.evaluate('f => fetch(f).then(r => r.ok ? r.text() : null)', f); ro = baixa('/robots.txt'); assert 'Allow: /' in ro and 'Disallow' not in ro and baixa('/sitemap.xml').count(f'<loc>https://{DOMINI}/') == len(PAGINES)
+            m = json.loads(baixa('/app.webmanifest')); assert m['start_url'] == m['scope'] == '/' and all(baixa(i['src']) for i in m['icons'])
+            g.goto(u); g.wait_for_selector('body[data-llest]'); assert g.evaluate('isSecureContext') == (host == 'localhost')
+            if host == 'localhost': g.evaluate('navigator.serviceWorker.ready.then(() => 1)')
+            g.click('#btnComenca'); boles = 15 if host == 'localhost' else 3; surten = '#tauler button.surt, #tauler button.ultima'
+            g.wait_for_function(f"document.querySelectorAll('{surten}').length >= {boles}", timeout=240000); g.keyboard.press('h'); time.sleep(1)
+            if boles == 15:
+                for n in g.evaluate(f"[...document.querySelectorAll('{surten}')].map(b => b.dataset.n)")[:15]: g.click(f'#tauler [data-n="{n}"]')
+                assert g.inner_text('#comptaCaixa') == '15/15' and 'tots' in g.inner_text('#avisCaixa')
+            g.click('#btnBona'); g.wait_for_selector('#festa:visible'); assert '20,00' in g.inner_text('#festaImport'), g.inner_text('#festaImport')
+            assert not err, err[:5]; assert all(x.startswith((u, 'blob:', 'data:')) for x in dem); fets.append(f'{host}: {boles} boles i premi'); g.context.close()
+        srv.shutdown(); b.close()
+    return f'{nom}, {os.path.getsize(z) / 1e6:.0f} MB; ' + '; '.join(fets)
 
 
 def bruta(p):
@@ -684,7 +732,7 @@ def captures(p):
     return f'{len(MIDES)} mides sense desbordar; moviment reduit respectat'
 
 
-TOTS = [nodiu, defecte, silenci, accessos, pantalles, errades, enrere, cercador, sortida, auto, manual, modes, picada, valles, recarrega, frases, dites, lloros, canvi, propi, revisio, cartilles, adorns, impressio, murmuri, offline, xarxa, web, neta, bruta, captures]
+TOTS = [nodiu, defecte, silenci, accessos, pantalles, errades, enrere, cercador, sortida, auto, manual, modes, picada, valles, recarrega, frases, dites, lloros, canvi, propi, revisio, cartilles, adorns, impressio, murmuri, offline, xarxa, web, paquet, neta, bruta, captures]
 if __name__ == '__main__':
     if not os.environ.get('JA_PUBLICAT'):
         subprocess.run([sys.executable, R + '/tools/manifest.py'], check=True, stdout=subprocess.DEVNULL)
@@ -697,7 +745,7 @@ if __name__ == '__main__':
         noms = sys.argv[1:] or [f.__name__ for f in TOTS]
         # com a molt un per nucli: el so va a temps real i, amb la CPU plena, es talla. Primer els llargs.
         from concurrent.futures import ThreadPoolExecutor
-        LLARGS = ['murmuri', 'sortida', 'auto', 'manual', 'nodiu', 'frases', 'silenci', 'impressio']
+        LLARGS = ['paquet', 'murmuri', 'sortida', 'auto', 'manual', 'nodiu', 'frases', 'silenci', 'impressio']
         noms.sort(key=lambda n: LLARGS.index(n) if n in LLARGS else 99)
         fil = ThreadPoolExecutor(os.cpu_count() or 4)
         P = {n: fil.submit(subprocess.run, [sys.executable, __file__, n], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for n in noms}
