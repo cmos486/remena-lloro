@@ -58,7 +58,7 @@ Torneu a fer els passos 1 i 3. HSTS surt a les pàgines, però no a `/v/`, `/aud
 1. Afegiu a `NOVETATS.md` un apartat `## vX.Y.Z`: són les notes.
 2. Amb `main` en verd, pugeu el tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
-`.github/workflows/release.yml` passa les proves, genera `dist/`, fa `remena-lloro-vX.Y.Z.zip` amb el seu SHA256, el descomprimeix, hi juga una partida i, si tot va bé, el publica. Si res falla, no hi ha release. Per provar-ho abans en local:
+`.github/workflows/release.yml` passa les proves, genera `dist/`, fa `remena-lloro-web-vX.Y.Z.zip` amb el seu SHA256, el descomprimeix, hi juga una partida i, si tot va bé, el publica. Si res falla, no hi ha release. Per provar-ho abans en local:
 
 ```sh
 node tools/publica.mjs && python3 tools/paquet.py vX.Y.Z     # escriu a paquet/

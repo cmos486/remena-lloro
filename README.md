@@ -20,7 +20,7 @@ El lloro del quinto de Terrassa, al navegador: canta els 90 números amb dites, 
 
 ## Posa-la al teu servidor
 
-1. Baixeu el zip de l'**[última release](https://github.com/cmos486/remena-lloro/releases/latest)** i descomprimiu-lo.
+1. De l'**[última release](https://github.com/cmos486/remena-lloro/releases/latest)**, baixeu `remena-lloro-web-vX.Y.Z.zip` (a la v1.0.0 es diu `remena-lloro-v1.0.0.zip`) i descomprimiu-lo. **Els «Source code» són el repositori sencer: no us calen.**
 2. Copieu el contingut de `dist/` a l'arrel d'un domini o subdomini. No va dins d'una subcarpeta. No cal PHP ni base de dades.
 3. Activeu HTTPS: cal per desar-la i jugar sense internet.
 
@@ -65,4 +65,4 @@ Projecte personal i no comercial, sense vinculació amb cap entitat que organitz
 
 ## En castellano
 
-*Remena, lloro!* hace de «lloro», el cantador del Quinto de Terrassa, un juego navideño parecido al bingo. Canta por los altavoces los 90 números con sus dichos en catalán y la sala responde, mientras la gente juega con cartillas de papel, que también se pueden imprimir desde la web. Funciona en el navegador, sin cuentas, sin cookies y, si se quiere, sin internet. Para ponerla en tu servidor, baja el zip de la [última release](https://github.com/cmos486/remena-lloro/releases/latest): trae las instrucciones en castellano. No es un sitio de apuestas: no hay dinero real. El código es MIT; los audios tienen sus propias licencias, y los hechos con Matxa-TTS no permiten uso comercial.
+*Remena, lloro!* hace de «lloro», el cantador del Quinto de Terrassa, un juego navideño parecido al bingo. Canta por los altavoces los 90 números con sus dichos en catalán y la sala responde, mientras la gente juega con cartillas de papel, que también se pueden imprimir desde la web. Funciona en el navegador, sin cuentas, sin cookies y, si se quiere, sin internet. Para ponerla en tu servidor, baja `remena-lloro-web-vX.Y.Z.zip` de la [última release](https://github.com/cmos486/remena-lloro/releases/latest) (en la v1.0.0, `remena-lloro-v1.0.0.zip`): trae las instrucciones en castellano. Los «Source code» son el repositorio entero: no hacen falta. No es un sitio de apuestas: no hay dinero real. El código es MIT; los audios tienen sus propias licencias, y los hechos con Matxa-TTS no permiten uso comercial.

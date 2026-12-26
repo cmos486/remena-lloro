@@ -9,6 +9,8 @@ NGINX = """# Exemple per a nginx: tot aixo va dins del "server { }" del vostre d
 # Si feu servir Plesk, enganxeu-ho a les "Directives addicionals de nginx", com diu mes avall.
 #
 """
+# la primera linea de les notes: GitHub hi afegeix sempre els "Source code" i la gent els confon amb la web
+PRIMER = '**Per posar-la al vostre servidor, baixeu {zip}. Els «Source code» són el repositori sencer: no us calen.**\n\n'
 AVIS = """
 ## Llicències
 
@@ -23,13 +25,13 @@ Baixeu `{zip}`, descomprimiu-lo i copieu el contingut de `dist/` a l'arrel d'un 
 def notes(v, nom):
     t = open(R + '/NOVETATS.md', encoding='utf-8').read(); m = re.search(rf'^## {re.escape(v)}\n(.*?)(?=^## |\Z)', t, re.S | re.M)
     if not m or not m[1].strip(): sys.exit(f'NOVETATS.md no te cap apartat "## {v}"')
-    return m[1].strip() + '\n' + AVIS.format(zip=nom)
+    return PRIMER.format(zip=nom) + m[1].strip() + '\n' + AVIS.format(zip=nom)
 
 
 def fes(v):
     if not re.fullmatch(r'v\d+\.\d+\.\d+', v): sys.exit(f'versio no valida: {v} (ha de ser vX.Y.Z)')
     if not os.path.exists(R + '/dist/index.html'): sys.exit('falta dist/: node tools/publica.mjs')
-    arrel = f'remena-lloro-{v}'; nom = arrel + '.zip'; text = notes(v, nom); shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
+    arrel = f'remena-lloro-web-{v}'; nom = arrel + '.zip'; text = notes(v, nom); shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
     F = {f'dist/{os.path.relpath(os.path.join(d, f), R + "/dist").replace(os.sep, "/")}': os.path.join(d, f) for d, _, q in os.walk(R + '/dist') for f in q if f != '.DS_Store'}
     F |= {'LICENSE': R + '/LICENSE', 'LICENSES.md': R + '/LICENSES.md', 'LLEGIU-ME.txt': R + '/deploy/LLEGIU-ME.txt'}
     C = {k: open(p, 'rb').read() for k, p in F.items()}; C['nginx-exemple.conf'] = (NGINX + open(R + '/deploy/plesk-nginx.conf', encoding='utf-8').read()).encode()
