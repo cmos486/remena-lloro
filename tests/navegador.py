@@ -480,11 +480,12 @@ def pantalles(p):
     a = App(p, 20); a.pg.click('#btnComenca'); a.espera('prova.P.pos >= 4'); a.pg.click('#joc [data-mode] label:has([value=manual])'); a.espera('!prova.cantant'); fet = []
     dins = "q => [...document.querySelectorAll(q)].filter(b => b.offsetParent && !b.getAnimations().length).every(b => { const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth && b.scrollWidth <= b.clientWidth + 1 })"
     alt = lambda q: a.js(f"document.querySelector('{q}').getBoundingClientRect().height")
-    for fase in ('joc', 'comprova'):
-        if fase == 'comprova': a.pg.keyboard.press('h')
+    for fase, lletra in (('joc', ''), ('joc', 'Verdana, DejaVu Sans'), ('comprova', ''), ('comprova', 'Verdana, DejaVu Sans')):      # tambe amb una lletra de sistema ampla
+        a.js(f"document.documentElement.style.setProperty('--cos', '{lletra}')")
+        if fase == 'comprova' and not lletra: a.pg.keyboard.press('h'); time.sleep(.2); a.espera("!document.querySelector('#joc').getAnimations().length")      # que acabi la tremolor
         for w, h in ((390, 844), (412, 732), (390, 664), (360, 640), (844, 390), (667, 375), (683, 384), (932, 430), (1024, 768), (1920, 1080)):
             a.pg.set_viewport_size(dict(width=w, height=h)); assert alt('#tauler button') >= (24 if w != 667 else 22), (fase, w, h, alt('#tauler button'))
-            assert alt('#fitxa') >= (120 if fase == 'joc' else 50), (fase, w, h, alt('#fitxa')); assert a.pg.evaluate(dins, '#joc button'), (fase, w, h)
+            assert alt('#fitxa') >= (120 if fase == 'joc' else 50), (fase, w, h, alt('#fitxa')); assert a.pg.evaluate(dins, '#joc button'), (fase, w, h, lletra, a.js("[...document.querySelectorAll('#joc button')].filter(b => b.offsetParent && (b.getBoundingClientRect().right > innerWidth || b.getBoundingClientRect().bottom > innerHeight || b.scrollWidth > b.clientWidth + 1)).map(b => [b.id || b.className, b.scrollWidth, b.clientWidth])"))
         a.pg.set_viewport_size(dict(width=320, height=256)); assert a.js('document.documentElement.scrollWidth <= innerWidth') and alt('#fitxa') > 60; a.pg.locator('#btnPicat, #btnBona').locator('visible=true').scroll_into_view_if_needed()
     a.js('prova.P.jugadors = 9999; prova.P.aportacio = 200'); a.pg.click('#btnBona')
     for w, h in ((360, 640), (390, 844), (844, 390), (1366, 768)):
