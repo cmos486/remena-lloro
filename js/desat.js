@@ -14,12 +14,13 @@ const bool = (v, d) => typeof v === 'boolean' ? v : d;
 const interruptors = (x, claus) => Object.fromEntries(Object.entries(objecte(x)).filter(([k, v]) => claus.has(k) && typeof v === 'boolean'));
 
 export const MAX_JUGADORS = 9999, MAX_APORTACIO = 99900;
-export const CARTILLES = { tipus: ['primera', 'segona', 'aleatoria'], sencera: [1, 2], retallar: [6, 12], estil: ['net', 'nadal', 'quinto', 'festa'] };
+export const CARTILLES = { tipus: ['primera', 'segona', 'aleatoria'], sencera: [1, 2], retallar: [6, 12], estil: ['quinto', 'nadal', 'festa', 'net'] };
 
 export function cartillesBones(x) {
   x = objecte(x); const p = objecte(x.perFull);
   return {
-    tipus: una(x.tipus, CARTILLES.tipus, 'primera'), format: una(x.format, ['sencera', 'retallar'], 'sencera'), estil: una(x.estil, CARTILLES.estil, 'net'),
+    tipus: una(x.tipus, CARTILLES.tipus, 'primera'), format: una(x.format, ['sencera', 'retallar'], 'sencera'), // Blanc i negre era el de per defecte i es desava encara que ningu no l'hagues triat: qui el te passa un sol cop a Quinto (marca `quinto`).
+    estil: x.quinto === true || x.estil !== 'net' ? una(x.estil, CARTILLES.estil, 'quinto') : 'quinto', quinto: true,
     perFull: { sencera: una(p.sencera, CARTILLES.sencera, 2), retallar: una(p.retallar, CARTILLES.retallar, 6) }, n: enter(x.n, 1, 100, 20),
   };
 }

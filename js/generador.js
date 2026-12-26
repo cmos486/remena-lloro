@@ -15,9 +15,10 @@ export function muntaGenerador({ tria, desa }) {
   function pinta(noves = false) {
     if (noves || !cartilles) cartilles = C.fesCartilles(tria.tipus, tria.n);
     const mini = mes => C.fulls(cartilles.slice(0, 2), opcions(mes), 1)[0].replace('role="img"', 'aria-hidden="true"');
-    $('#formatCartilla').innerHTML = Object.entries(C.FORMATS).map(([k, f]) => radio('format', k, `${mini({ format: k, perFull: tria.perFull[k], estil: 'net' })}<span><b>${f.nom}</b>${f.text}</span>`, 'opcio')).join('');
+    $('#formatCartilla').innerHTML = Object.entries(C.FORMATS).map(([k, f]) => radio('format', k, `${mini({ format: k, perFull: tria.perFull[k] })}<span><b>${f.nom}</b>${f.text}</span>`, 'opcio')).join('');
     $('#perFullCartilla').innerHTML = Object.entries(C.FORMATS[tria.format].perFull).map(([k, t]) => radio('perFull', k, `<span>${t}</span>`)).join('');
-    $('#estilCartilla').innerHTML = Object.entries(ESTILS).map(([k, e]) => radio('estil', k, `${mini({ estil: k, format: 'sencera', perFull: 2 }).replace(/viewBox="[^"]*"/, 'viewBox="-2 -2 86 62"')}<span><b>${e.nom}</b>${e.text}</span>`, 'opcio')).join('');
+    // la cantonada de dalt a la dreta: el dibuix i la xapa del numero
+    $('#estilCartilla').innerHTML = Object.entries(ESTILS).map(([k, e]) => radio('estil', k, `${mini({ estil: k, format: 'sencera', perFull: 2 }).replace(/viewBox="[^"]*"/, 'viewBox="120 -2 72 52"')}<span><b>${e.nom}</b>${e.text}</span>`, 'opcio')).join('');
     $('#mostraCartilla').innerHTML = C.fulls(cartilles, opcions(), 1)[0].replace(/aria-label="[^"]*"/, 'aria-label="Vista prèvia del primer full"');
     const f = C.quantsFulls(tria.n, opcions());
     $('#fullsCartilles').textContent = f === 1 ? 'Cal 1 full A4.' : `Calen ${f} fulls A4.`;

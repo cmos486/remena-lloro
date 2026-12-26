@@ -1,5 +1,5 @@
 import { DOMINI } from './lloc.js';
-import { dibuix, marc, garlanda, ESTILS } from './dibuixos.js';
+import { dibuix, marc, garlanda, xapa, ESTILS } from './dibuixos.js';
 
 // Generador de cartilles: 90 numeros, un cop cadascun, en 6 caixes de 3 files x 5 columnes.
 // Com al cartro de debo: 10 columnes de 9 numeros que baixen per tres caixes; cinc a cada costat.
@@ -96,6 +96,13 @@ function graella(columnes, x, y, w, h) {
 
 const capcalera = (caps, x, y, w, h) => caps ? caps.map((c, i) => text(c, x + w / 5 * (i + .5), y + h * .78, Math.min(h * .92, w / 5 * .27), { pes: 600 })).join('') : '';
 
+/** La xapa amb el numero de la cartilla. L'amplada del text es la de l'Helvetica Neue negreta: 0,56 per xifra i 0,33 el guio. */
+function numero(estil, num, x, y, w, h, mida) {
+  const { forma, cy } = xapa(estil, x, y, w, h);
+  return forma + text(num, x, cy + mida * .36, mida, { mes: 'class="num"' });
+}
+const ETIQUETA = 'Cartilla';            // sempre al costat del numero: que no sembli una bola del joc
+
 const nomTipus = tipus => TIPUS[tipus].nom.replace(/ \(.*/, '');
 
 /** Cartilla sencera dins de w x h. */
@@ -107,15 +114,18 @@ function dibuixaSencera(caixes, num, tipus, estil, x, y, w, h) {
   const yt = y + m, tit = gran ? 9 : 6, dib = Math.min(alt - 1.5, gran ? 24 : 13);
   if (net) {
     s += text('Remena, lloro!', px, yt + alt * .72, tit, { fam: CARTELL, pes: 400, on: 'start' }) + text(nomTipus(tipus), x + w / 2 + 12, yt + alt * .7, tit * .55, { pes: 500 })
-      + text(`Cartilla ${num}`, px + pw, yt + alt * .7, tit * .65, { on: 'end' });
+      + text(`${ETIQUETA} <tspan class="num">${num}</tspan>`, px + pw, yt + alt * .7, tit * .65, { on: 'end' });
   } else {
-    const [a, b, c, d] = E.dalt, dy = yt + alt / 2 + .3, fora = dib / 2 + 1.5;
+    const [a, b, c] = E.dalt, dy = yt + alt / 2 + .3, fora = dib / 2 + 1.5, llarg = String(num).length > 2;
+    const D = gran ? 19.5 : 12.4, nx = x + w - m - 1.8 - D / 2, ny = gran ? yt + 1.2 + D / 2 : dy, et = gran ? 4.2 : 3.4;      // gran: l'etiqueta va a sota; si no, al costat
     s += dibuix(a, x + m + fora, dy, dib) + dibuix(b, x + m + fora + dib * .98, dy + dib * .06, dib * .78)
-      + dibuix(c, x + w - m - fora - dib * .98, dy + dib * .06, dib * .78) + dibuix(d, x + w - m - fora, dy, dib);
+      + dibuix(c, gran ? nx - D / 2 - 2 - dib * .39 : nx - D / 2 - 14.6 - dib * .39, dy + dib * .06, dib * .78)
+      + numero(estil, num, nx, ny, D, D, D * (llarg ? .4 : .5) * (estil === 'quinto' ? 1 : .92))
+      + (gran ? text(ETIQUETA, nx, ny + D / 2 + et * .98, et) : text(ETIQUETA, nx - D / 2 - 1.2, dy + et * .36, et, { on: 'end' }));
     if (estil === 'festa' && gran) s += garlanda(x + w * .27, x + w * .73, yt + 1.6, 5.5);
     const o = estil === 'festa' && gran ? 3 : 0;
     s += text('Remena, lloro!', x + w / 2, yt + alt * .5 + o, tit * (gran ? 1.05 : 1), { fam: CARTELL, pes: 400 })
-      + text(`${nomTipus(tipus)} · Cartilla ${num}`, x + w / 2, yt + alt * .82 + o * .7, tit * .56);
+      + text(nomTipus(tipus), x + w / 2, yt + alt * .82 + o * .7, tit * .56);
   }
   const y0 = yt + alt, yb = y + h - m - peu, cw = (pw - sep) / 2, ch = (yb - y0 - cap - 2 * sv) / 3;
   caixes.forEach((c, i) => {
@@ -138,9 +148,13 @@ function dibuixaCaixa(c, id, tipus, estil, x, y, w, h) {
   const alt = net ? (gran ? 9 : 7) : gran ? 14 : 10.5, peu = gran ? 7 : 5.5, cap = GRUP[tipus] ? (gran ? 4 : 3.2) : 1, px = x + m + 1.6, pw = w - 2 * (m + 1.6);
   let s = marc(estil, x, y, w, h, m);
   const yt = y + m, dib = alt - 2, tit = gran ? 5.6 : 3.9;
-  if (net) s += text('Remena, lloro!', px, yt + alt * .7, tit, { fam: CARTELL, pes: 400, on: 'start' }) + text(id, px + pw, yt + alt * .7, tit * .95, { on: 'end' });
-  else s += dibuix(E.dalt[0], x + m + dib / 2 + 1, yt + alt / 2, dib) + dibuix(E.dalt[3], x + w - m - dib / 2 - 1, yt + alt / 2, dib)
-    + text('Remena, lloro!', x + w / 2, yt + alt * .5, tit * .95, { fam: CARTELL, pes: 400 }) + text(id, x + w / 2, yt + alt * .9, tit * .82);
+  if (net) s += text('Remena, lloro!', px, yt + alt * .7, tit, { fam: CARTELL, pes: 400, on: 'start' })
+    + text(`<tspan font-size="${(tit * .52).toFixed(2)}">${ETIQUETA}</tspan> <tspan class="num">${id}</tspan>`, px + pw, yt + alt * .7, tit * .95, { on: 'end' });
+  else {
+    const mida = tit * .96, H = gran ? 9.2 : 6.7, W = mida * 2.6 + H * (gran ? .62 : .72), nx = x + w - m - 1 - W / 2, et = gran ? 2.9 : 2.2, tx = (x + m + 1 + dib + nx - W / 2) / 2;     // hi cap 100-6
+    s += dibuix(E.dalt[0], x + m + dib / 2 + 1, yt + alt / 2, dib) + numero(estil, id, nx, yt + .8 + H / 2, W, H, mida) + text(ETIQUETA, nx, yt + .8 + H + et * .95, et)
+      + text('Remena, lloro!', tx, yt + alt * .5, tit * .92, { fam: CARTELL, pes: 400 }) + text(nomTipus(tipus), tx, yt + alt * .84, tit * .62);
+  }
   const y0 = yt + alt, yb = y + h - m - peu;
   s += capcalera(nomCaps(tipus, c), px, y0, pw, cap) + graella(c, px, y0 + cap, pw, yb - y0 - cap);
   const yp = y + h - m - peu / 2;

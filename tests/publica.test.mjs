@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { DOMINI, ARREL } from '../js/lloc.js';
-import { prefsBones, partidaBona, usadesBones } from '../js/desat.js';
+import { ESTILS } from '../js/dibuixos.js';
+import { prefsBones, partidaBona, usadesBones, cartillesBones, CARTILLES } from '../js/desat.js';
 
 const R = new URL('../', import.meta.url).pathname, D = R + 'dist/';
 let fitxers = [];
@@ -109,6 +110,14 @@ test('nginx de Plesk: capcaleres repetides a cada location, sense server, locati
   for (const n of nom) for (const b of blocs) assert.equal(cap(b, n), cap(fora, n));
   for (const x of [...blocs, fora]) assert.match(x, /add_header Cache-Control/);
   assert.match(fora, /error_page 404 \/404\.html;/); assert.match(c, /frame-ancestors 'none'/);
+});
+
+test('estil de les cartilles: Quinto per defecte, i es respecta el que ja s\'havia triat', () => {
+  assert.deepEqual(Object.keys(ESTILS), ['quinto', 'nadal', 'festa', 'net']); assert.deepEqual(CARTILLES.estil, Object.keys(ESTILS));
+  assert.equal(cartillesBones(null).estil, 'quinto');
+  for (const e of ['nadal', 'festa', 'quinto']) assert.equal(cartillesBones({ estil: e }).estil, e);
+  assert.equal(cartillesBones({ estil: 'net' }).estil, 'quinto');                                    // el d'abans per defecte: canvia un sol cop
+  assert.equal(cartillesBones({ ...cartillesBones({ estil: 'net' }), estil: 'net' }).estil, 'net');      // i si despres es tria, es queda
 });
 
 test('localStorage: tot el que es llegeix es valida', () => {

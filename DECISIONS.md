@@ -157,6 +157,9 @@ Formato: que, por que, como cambiarlo.
 - **"Quantes" cuenta siempre cartillas de 6 caixas**, tambien para recortar; la 19-3 es la tercera caixa de la cartilla 19.
 - **La vista previa es la primera hoja real.** Tras imprimir se sortean otras.
 - **Estilos**: dibujos propios, solo en marco, cabecera y pie. Mucho contorno y poco relleno, para gris y para gastar poca tinta.
+- **Numero de la cartilla**: arriba a la derecha, en una chapa propia de cada estilo (`xapa` en `js/dibuixos.js`), con "Cartilla" al lado o debajo. Ningun otro dibujo lleva numero.
+- **Quinto por defecto** (antes, Blanc i negre). El estilo se guardaba aunque nadie lo hubiera elegido, asi que no se distingue: quien tenga Blanc i negre guardado pasa
+  una sola vez a Quinto; si lo vuelve a elegir, se queda. Nadal y Festa se respetan. Igual que se hizo con la Montse.
 - **WebKit se prueba con el del sistema** (`tests/webkit_pdf.swift`), porque Playwright solo hace PDF con Chromium.
 - Cambiar: `js/cartilles.js` (reglas y medidas) y `js/dibuixos.js` (estilos).
 

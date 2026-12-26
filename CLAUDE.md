@@ -161,7 +161,7 @@ Controles (con teclado):
   automatico y suena `cop-taula` + `eeeh` + `pluja-guixes`. Luego `frase-picat`.
 
 **Imprimeix cartilles** (arriba en el inicio, junto a "Juga", y en Ajustos durante la partida, que espera sin perderse): Primera veu, Segona veu (culeres) o Aleatoria; de 1 a 100. Formatos:
-cartilla sencera (1 o 2 por A4) o caixes per retallar (6 o 12). Estilos: blanc i negre, Nadal, Quinto y Festa. `js/cartilles.js`
+cartilla sencera (1 o 2 por A4) o caixes per retallar (6 o 12). Estilos: Quinto (por defecto), Nadal, Festa y Blanc i negre; el numero de la cartilla, en la chapa de arriba a la derecha. `js/cartilles.js`
 genera y maqueta (cada hoja es un SVG en mm) y `js/dibuixos.js` tiene los dibujos.
 
 **Atras** del navegador (`js/historia.js`): vuelve a la pantalla anterior (premio -> comprobacion -> partida); de la partida se sale solo tras confirmar, y queda guardada.

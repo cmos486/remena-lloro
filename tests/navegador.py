@@ -250,7 +250,7 @@ def canvi(p):
     a.net(); return f'canvis: {" > ".join(quins)}; {f} boles, cap de perduda ni cap cantada tallada'
 
 
-COMBIS = [(f, n, e) for f, n in (('sencera', 1), ('sencera', 2), ('retallar', 6), ('retallar', 12)) for e in ('net', 'nadal', 'quinto', 'festa')]
+COMBIS = [(f, n, e) for f, n in (('sencera', 1), ('sencera', 2), ('retallar', 6), ('retallar', 12)) for e in ('quinto', 'nadal', 'festa', 'net')]
 
 
 def gris(pg, escala):
@@ -293,8 +293,8 @@ def adorns(p):
     """Cap dibuix de cap estil no toca un rotul, una caixa ni el marc: es pinten per separat i es mesura la distancia en mm."""
     import base64, numpy as np
     a = App(p, 1, (1000, 1400), 'dist'); a.pg.goto(a.url + 'cartilles/'); a.pg.wait_for_selector('body[data-llest]'); a.js('document.fonts.ready'); K = 5; MARGE = .3
-    a.js("""void (async () => { const k = await import(document.querySelector('script[type=module]').src.replace('pagina-cartilles', 'cartilles')); window.pinta = (tipus, format, perFull, estil) => {
-      document.body.innerHTML = k.fulls(k.fesCartilles(tipus, 2), { tipus, format, perFull, estil }, 1)[0]; document.body.className = ''; const s = document.querySelector('svg');
+    a.js("""void (async () => { const k = await import(document.querySelector('script[type=module]').src.replace('pagina-cartilles', 'cartilles')); const totes = Object.fromEntries(Object.keys(k.TIPUS).map(t => [t, k.fesCartilles(t, 100)]));
+      window.pinta = (tipus, format, perFull, estil, full) => { document.body.innerHTML = k.fulls(totes[tipus], { tipus, format, perFull, estil }).at(full); document.body.className = ''; const s = document.querySelector('svg');
       s.setAttribute('width', 950); s.setAttribute('height', 1350); return document.querySelectorAll('.adorn').length } })()""")
     a.espera("typeof window.pinta === 'function'"); a.js("(() => { const s = new CSSStyleSheet(); document.adoptedStyleSheets = [s]; window.regla = t => s.replaceSync('html, body { background: #fff !important; margin: 0; padding: 0 } svg { position: fixed; inset: 0; width: 950px !important; height: 1350px !important; max-width: none } ' + t); return true })()")
     ulls = a.b.new_page()
@@ -314,12 +314,46 @@ def adorns(p):
     for estil in ('nadal', 'quinto', 'festa'):
         for f, q in (('sencera', 1), ('sencera', 2), ('retallar', 6), ('retallar', 12)):
             for tipus in ('primera', 'segona', 'aleatoria'):
-                assert a.pg.evaluate('x => pinta(...x)', [tipus, f, q, estil]) >= 8; n += 1
+                full = {'primera': 0, 'segona': -1, 'aleatoria': -1}[tipus]      # l'ultim: numeros de tres xifres
+                assert a.pg.evaluate('x => pinta(...x)', [tipus, f, q, estil, full]) >= 7; n += 1
                 dib = tinta('svg > :not(.adorn) { visibility: hidden }'); rot = tinta('.adorn { visibility: hidden }'); assert dib.any() and rot.any()
                 xoc = engreixa(dib, round(MARGE * K)) & rot
                 if xoc.any(): ys, xs = np.where(xoc); dolents.append((estil, f, q, tipus, 'px', int(xoc.sum()), 'mm', round(xs.min() / K), round(ys.min() / K)))
     assert not dolents, '\n'.join(map(str, dolents)); a.net()
     return f'{n} fulls de 3 estils: cap dibuix a menys de {MARGE} mm d\'un rotul, una caixa o el marc'
+
+
+def numero(p):
+    """PDF de 100 cartilles en cada estil i format: a dalt de cada una hi ha el seu numero, un sol cop, el mateix que a la vista previa, i cap mes xifra."""
+    import pypdfium2 as pdfium
+    os.makedirs(OUT + '/pdf', exist_ok=True); a = App(p, 5); K = 189.68 / 190 * 72 / 25.4; M = .4 * 72; mirades = 0; mides = {}
+    for f, n, e in COMBIS:
+        a.js(TRIA_JS % ('aleatoria', f, n, e, 100)); a.espera("document.querySelectorAll('#impressio .num').length === %d" % (100 if f == 'sencera' else 600), 10)
+        bons = [str(i) for i in range(1, 101)] if f == 'sencera' else [f'{i}-{k}' for i in range(1, 101) for k in range(1, 7)]
+        D = a.js("""[...document.querySelectorAll('#impressio svg')].map(s => {
+          return { num: [...s.querySelectorAll('.num')].map(q => [q.textContent, +(q.getAttribute('font-size') ?? q.parentNode.getAttribute('font-size'))]), dins: [...s.querySelectorAll('.caixa')].map(c => [...c.querySelectorAll('text')].map(q => q.textContent).join(' ')), caixes: [...s.querySelectorAll('.caixa')].map(c => c.dataset.caixa.split(',').map(Number)) } })""")
+        assert [q[0] for d in D for q in d['num']] == bons, (f, n, e); mides[f, n, e] = min(q[1] for d in D for q in d['num'])
+        mostra = a.js("[...document.querySelectorAll('#mostraCartilla .num')].map(q => q.textContent)"); assert mostra == [q[0] for q in D[0]['num']], 'la vista previa diu el mateix'
+        r = f'{OUT}/pdf/numero-{f}-{n}-{e}.pdf'; a.pg.pdf(path=r, format='A4', margin=dict(top='0.4in', bottom='0.4in', left='0.4in', right='0.4in'))
+        pdf = pdfium.PdfDocument(r); assert len(pdf) == len(D); cols = {6: 2, 12: 3}.get(n, 1); files = {1: 1, 2: 2, 6: 3, 12: 4}[n]; cw, ch = (190 - 6 * (cols - 1)) / cols, (270 - 6 * (files - 1)) / files; tots = []
+        for pg, d in zip(pdf, D):
+            t, H = pg.get_textpage(), pg.get_height(); lletres = []                # cada lletra, amb el seu centre en mm del full
+            for j in range(t.count_chars()):
+                c = t.get_text_range(j, 1)
+                if c.strip(): l, b, r2, d2 = t.get_charbox(j); lletres.append((c, ((l + r2) / 2 - M) / K, (H - M - (b + d2) / 2) / K))
+            per = 6 if f == 'sencera' else 1
+            for i, (num, _) in enumerate(d['num']):
+                x, y = (i % cols) * (cw + 6), (i // cols) * (ch + 6); cx = d['caixes'][i * per:(i + 1) * per]
+                zona = lambda y0, y1: ''.join(c for c, u, v in lletres if x <= u <= x + cw and y0 <= v <= y1)
+                dalt, baix = zona(y, min(c[1] for c in cx) - .3), zona(max(c[1] + c[3] for c in cx) + .3, y + ch)
+                assert re.findall(r'[\d-]*\d', dalt) == [num] and dalt.count('Cartilla') == 1 and 'Aleat' in dalt + ('Aleat' if (f, e) == ('retallar', 'net') else ''), (f, n, e, num, dalt)
+                assert baix == DOMINI, (f, n, e, num, baix)
+                xifres = lambda l: sorted(''.join(re.findall(r'\d', ' '.join(l))))           # el PDF enganxa caselles veines: es comparen les xifres
+                assert xifres([zona(min(c[1] for c in cx), max(c[1] + c[3] for c in cx))]) == xifres(d['dins'][i * per:(i + 1) * per]), (f, n, e, num)
+                tots.append(num)
+        assert tots == bons and {'1', '20', '100'} <= {q.split('-')[0] for q in tots}; mirades += len(tots)
+    for (f, n, e), m in mides.items(): assert m >= mides[f, n, 'net'], ('mes petit que a Blanc i negre', f, n, e, m)
+    a.net(); return f'{len(COMBIS)} PDF de 100 cartilles: {mirades} numeros, cada un un sol cop, al seu lloc i igual que a la vista previa'
 
 
 def impressio(p):
@@ -461,6 +495,8 @@ def accessos(p):
 def cartilles(p):
     """Pantalla de cartilles: opcions, vista previa, memoria i credits."""
     os.makedirs(OUT, exist_ok=True); a = App(p, 5); a.js('void (window.print = () => { window.impres = (window.impres ?? 0) + 1; })'); a.pg.click('#btnCartilles')
+    assert a.js("[...document.querySelectorAll('[name=estil]')].map(q => q.value + (q.checked ? '*' : '')).join()") == 'quinto*,nadal,festa,net'
+    assert a.js("[...document.querySelectorAll('.opcio svg')].every(s => s.querySelector('.num'))"), 'les miniatures ensenyen la xapa'
     assert a.pg.locator('#mostraCartilla .caixa').count() == 12 and a.pg.locator('.opcio svg').count() == 6
     for w in (390, 1366):
         a.pg.set_viewport_size(dict(width=w, height=844)); a.pg.screenshot(path=f'{OUT}/{w}-cartilles.png', full_page=True); assert a.js('document.body.scrollWidth <= innerWidth'), 'desborda'
@@ -733,7 +769,7 @@ def captures(p):
     return f'{len(MIDES)} mides sense desbordar; moviment reduit respectat'
 
 
-TOTS = [nodiu, defecte, silenci, accessos, pantalles, errades, enrere, cercador, sortida, auto, manual, modes, picada, valles, recarrega, frases, dites, lloros, canvi, propi, revisio, cartilles, adorns, impressio, murmuri, offline, xarxa, web, paquet, neta, bruta, captures]
+TOTS = [nodiu, defecte, silenci, accessos, pantalles, errades, enrere, cercador, sortida, auto, manual, modes, picada, valles, recarrega, frases, dites, lloros, canvi, propi, revisio, cartilles, adorns, numero, impressio, murmuri, offline, xarxa, web, paquet, neta, bruta, captures]
 if __name__ == '__main__':
     if not os.environ.get('JA_PUBLICAT'):
         subprocess.run([sys.executable, R + '/tools/manifest.py'], check=True, stdout=subprocess.DEVNULL)
@@ -746,7 +782,7 @@ if __name__ == '__main__':
         noms = sys.argv[1:] or [f.__name__ for f in TOTS]
         # com a molt un per nucli: el so va a temps real i, amb la CPU plena, es talla. Primer els llargs.
         from concurrent.futures import ThreadPoolExecutor
-        LLARGS = ['paquet', 'murmuri', 'sortida', 'auto', 'manual', 'nodiu', 'frases', 'silenci', 'impressio']
+        LLARGS = ['paquet', 'numero', 'murmuri', 'sortida', 'auto', 'manual', 'nodiu', 'frases', 'silenci', 'impressio']
         noms.sort(key=lambda n: LLARGS.index(n) if n in LLARGS else 99)
         fil = ThreadPoolExecutor(os.cpu_count() or 4)
         P = {n: fil.submit(subprocess.run, [sys.executable, __file__, n], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for n in noms}
