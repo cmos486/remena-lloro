@@ -65,6 +65,7 @@ def lloro(text, r, llarg=False, pat=0, estira=('last', 1.35)):
     elif llarg: x = allarga(x, r.get('k', 1.6))
     x = C.puja(x, r['to'])
     if r.get('micro', True): x = C.micro(x)
+    if r.get('presencia'): x = x + r['presencia'] * C.sosfilt(C.butter(1, [2000, 4000], 'band', fs=SR, output='sos'), x)      # consonants mes clares, sense comprimir
     return C.nivell(C.eco(x, IR_LLORO, r['eco']))
 
 
