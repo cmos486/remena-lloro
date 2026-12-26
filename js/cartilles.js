@@ -126,7 +126,7 @@ function dibuixaSencera(caixes, num, tipus, estil, x, y, w, h) {
   const yp = y + h - m - peu / 2;
   s += text(WEB, x + w / 2, yp + (gran ? 1.5 : 1.2), (gran ? 11 : 9) * PT, { pes: 600, mes: 'class="web"' });
   if (!net) {
-    const [a, b, c, d] = E.baix, q = peu - 1, v = x + m + q / 2 + 2;
+    const [a, b, c, d] = E.baix, q = peu - 2, v = x + m + q / 2 + 2;
     s += dibuix(a, v, yp, q) + dibuix(b, v + q * 1.15, yp, q * .8) + dibuix(c, 2 * x + w - v - q * 1.15, yp, q * .8) + dibuix(d, 2 * x + w - v, yp, q);
   }
   return s;
@@ -137,7 +137,7 @@ function dibuixaCaixa(c, id, tipus, estil, x, y, w, h) {
   const net = estil === 'net', E = ESTILS[estil], gran = w > 75, m = net ? .9 : gran ? 2.6 : 2.1;
   const alt = net ? (gran ? 9 : 7) : gran ? 14 : 10.5, peu = gran ? 7 : 5.5, cap = GRUP[tipus] ? (gran ? 4 : 3.2) : 1, px = x + m + 1.6, pw = w - 2 * (m + 1.6);
   let s = marc(estil, x, y, w, h, m);
-  const yt = y + m, dib = alt - (gran ? 2 : 1.4), tit = gran ? 5.6 : 3.9;
+  const yt = y + m, dib = alt - 2, tit = gran ? 5.6 : 3.9;
   if (net) s += text('Remena, lloro!', px, yt + alt * .7, tit, { fam: CARTELL, pes: 400, on: 'start' }) + text(id, px + pw, yt + alt * .7, tit * .95, { on: 'end' });
   else s += dibuix(E.dalt[0], x + m + dib / 2 + 1, yt + alt / 2, dib) + dibuix(E.dalt[3], x + w - m - dib / 2 - 1, yt + alt / 2, dib)
     + text('Remena, lloro!', x + w / 2, yt + alt * .5, tit * .95, { fam: CARTELL, pes: 400 }) + text(id, x + w / 2, yt + alt * .9, tit * .82);
@@ -145,7 +145,7 @@ function dibuixaCaixa(c, id, tipus, estil, x, y, w, h) {
   s += capcalera(nomCaps(tipus, c), px, y0, pw, cap) + graella(c, px, y0 + cap, pw, yb - y0 - cap);
   const yp = y + h - m - peu / 2;
   s += text(WEB, x + w / 2, yp + 1.05, (gran ? 9 : 8.2) * PT, { pes: 600, mes: 'class="web"' });
-  if (!net) s += dibuix(E.baix[0], x + m + peu * .5 + .6, yp, peu - .6) + dibuix(E.baix[3], x + w - m - peu * .5 - .6, yp, peu - .6);
+  if (!net) s += dibuix(E.baix[0], x + m + peu * .5 + .6, yp, peu - 2) + dibuix(E.baix[3], x + w - m - peu * .5 - .6, yp, peu - 2);
   return s;
 }
 

@@ -17,7 +17,7 @@ const majuscula = t => t[0].toUpperCase() + t.slice(1);
 
 // --- fitxers amb empremta: /v/<empremta>/ i /audio/<versio del grup>/ no canvien mai de contingut ---
 
-const JS = ['app', 'cartilles', 'desat', 'dibuixos', 'entorn', 'escena', 'frases', 'generador', 'lloc', 'lloros', 'motor', 'pagina-cartilles', 'so'];
+const JS = ['app', 'cartilles', 'cerca', 'desat', 'dibuixos', 'entorn', 'escena', 'frases', 'generador', 'historia', 'lloc', 'lloros', 'motor', 'pagina-cartilles', 'pagina-dites', 'so'];
 const fixos = new Map();        // ruta dins de /v/<empremta>/ -> contingut
 for (const f of JS) fixos.set(`js/${f}.js`, llegeix(PROVA && f === 'entorn' ? 'tests/entorn.js' : `js/${f}.js`));
 fixos.set('css/estil.css', llegeix('css/estil.css'));
@@ -66,12 +66,12 @@ const llengua = (t, es) => es ? `<span lang="es">${e(t)}</span>` : e(t);
 const dita = x => `<li><p class="parella">${x.cantada ? `<b>${llengua(x.cantada, x.idioma === 'es')}</b>` : ''}${x.resposta ? ` <span class="resposta">${llengua(x.resposta, x.respostaIdioma === 'es')}</span>` : ''}${x.text ? `<span class="resposta">${llengua(x.text, x.idioma === 'es')}</span>` : ''}</p><p class="fonts">${fontsDe(x.fonts).map(enllac).join(' ')}</p></li>`;
 const llista = l => `<ul class="llista-dites">${l.map(dita).join('')}</ul>`;
 const TRAMS = [[1, 9, 'Els petits, de l\'1 al 9'], [10, 19, 'Del 10 al 19'], ...[2, 3, 4, 5, 6, 7, 8].map(d => [d * 10, d * 10 + 9, `Del ${d * 10} al ${d * 10 + 9}`]), [90, 90, 'El 90']];
-const numeros = TRAMS.map(([a, b, t]) => `<h2 id="de-${a}">${t}</h2>\n` + Array.from({ length: b - a + 1 }, (_, i) => a + i).map(n => {
+const numeros = TRAMS.map(([a, b, t]) => `<div data-grup>\n<h2 id="de-${a}">${t}</h2>\n` + Array.from({ length: b - a + 1 }, (_, i) => a + i).map(n => {
   const x = dites.numeros[n], netes = x.variants.filter(v => !esPicant(v)), mes = x.variants.length - netes.length;
   return `<section class="numero" id="n-${n}"><h3><span class="xifra">${n}</span> ${majuscula(x.nom)}</h3>${netes.length ? llista(netes) : ''}`
     + (!x.variants.length ? '<p>No n\'hem trobat cap: es canta el número i prou.</p>' : '')
     + (mes ? `<p class="mes-picants"><a href="#p-${n}">${netes.length ? (mes === 1 ? 'Una més, de picant' : `${mes} més, de picants`) : 'Totes són de les picants'}<span class="ocult">: el ${n}</span></a></p>` : '') + '</section>';
-}).join('\n')).join('\n');
+}).join('\n') + '\n</div>').join('\n');
 const picants = Object.entries(dites.numeros).filter(([, x]) => x.variants.some(esPicant)).map(([n, x]) => `<section class="numero" id="p-${n}"><h3><span class="xifra">${n}</span> ${majuscula(x.nom)}</h3>${llista(x.variants.filter(esPicant))}</section>`).join('\n')
   + Object.entries(dites.terminacions).filter(([, l]) => l.some(esPicant)).map(([u, l]) => `<section class="numero"><h3>Acabats en ${u}</h3>${llista(l.filter(esPicant))}</section>`).join('\n');
 const terminacions = Object.entries(dites.terminacions).filter(([, l]) => l.some(x => !esPicant(x))).map(([u, l]) => `<section class="numero"><h3>Acabats en ${u}</h3>${llista(l.filter(x => !esPicant(x)))}</section>`).join('\n');
@@ -93,8 +93,8 @@ const jsonld = p => {
   else l.push({ '@type': 'BreadcrumbList', itemListElement: [PAGINES[0], p].map((q, i) => ({ '@type': 'ListItem', position: i + 1, name: q.molla, item: ARREL + q.ruta })) });
   return `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': l }).replace(/</g, '\\u003c')}</script>`;
 };
-const PRE = { index: JS.filter(f => f !== 'pagina-cartilles'), cartilles: ['pagina-cartilles', 'generador', 'cartilles', 'dibuixos', 'lloc', 'desat'] };
-const ENTRADA = { index: 'app', cartilles: 'pagina-cartilles' };
+const PRE = { index: JS.filter(f => !f.startsWith('pagina-')), cartilles: ['pagina-cartilles', 'generador', 'cartilles', 'dibuixos', 'lloc', 'desat'], dites: ['pagina-dites', 'cerca'] };
+const ENTRADA = { index: 'app', cartilles: 'pagina-cartilles', dites: 'pagina-dites' };
 
 function cap(p) {
   const u = ARREL + p.ruta, m = PRE[p.fitxer] ?? [];

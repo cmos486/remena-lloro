@@ -2,6 +2,7 @@
 // prefs.fonts; ho editen "Frases de la partida", "Origen de les frases" i la pantalla "Tria les dites".
 
 import { idVariant } from './motor.js';
+import { busca } from './cerca.js';
 
 const GRUPS = { picants: 'Picants', insults: 'Insults', drogues: 'Drogues i alcohol' };
 const id = x => x.cantada ? idVariant(x) : x.text;
@@ -144,7 +145,6 @@ export function muntaFonts({ dites, prefs, desa }) {
 /** Pantalla "Tria les dites". `sona(clau, qui)` toca un audio: clau del lloro o de la sala. */
 export function muntaDites({ dites, prefs, desa, sona, claus }) {
   const cos = document.querySelector('#llistaDites'), cerca = document.querySelector('#cercaDites'), files = [], guarda = () => canvia(desa);
-  const net = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const delicada = new Set(dites.delicades.map(f => f.text));
 
   function fila(x, parts, sec) {
@@ -164,17 +164,17 @@ export function muntaDites({ dites, prefs, desa, sona, claus }) {
     });
     i.setAttribute('aria-label', 'Fer servir «' + textos.join(' → ') + '»');
     li.append(veus, lab, enllacos(dites, x.fonts));
-    files.push({ li, i, x, k, textos, sec, text: net(textos.join(' ')) });
+    files.push({ li, i, x, k, textos, sec, text: textos.join(' ') });
     return li;
   }
-  function seccio(titol, clau, fills) {
-    const s = el('section', {}, el('h2', { textContent: titol })), sec = { s, clau: net(clau) };
+  function seccio(titol, clau, fills, n) {
+    const s = el('section', {}, el('h2', { textContent: titol })), sec = { s, clau, n };
     s.append(el('ul', {}, ...fills(sec)));
     cos.append(s);
   }
 
-  for (const [n, x] of Object.entries(dites.numeros)) seccio(n, `${n} ${x.nom}`, sec => x.variants.map(v =>
-    fila(v, [[v.cantada, 'lloro', claus.dita(v)], ...(v.resposta ? [[v.resposta, 'sala', claus.cor(v.respostaVeu ?? v.resposta)]] : [])], sec)));
+  for (const [n, x] of Object.entries(dites.numeros)) seccio(n, x.nom, sec => x.variants.map(v =>
+    fila(v, [[v.cantada, 'lloro', claus.dita(v)], ...(v.resposta ? [[v.resposta, 'sala', claus.cor(v.respostaVeu ?? v.resposta)]] : [])], sec)), n);
   for (const [u, l] of Object.entries(dites.terminacions)) seccio('Acabats en ' + u, 'acabats en ' + u, sec => l.map(t => fila(t, [[t.text, 'sala', claus.cor(t.veu ?? t.text)]], sec)));
   seccio('Crits de la sala', 'crits', sec => Object.entries(dites.public).map(([k, t]) => fila(t, [[t.text, 'sala', 'public/' + k]], sec)));
   const seves = Object.entries(dites.lloro).filter(([, t]) => !t.fonts.includes('app'));
@@ -188,9 +188,9 @@ export function muntaDites({ dites, prefs, desa, sona, claus }) {
     }
   };
   const filtra = () => {
-    const q = net(cerca.value.trim()), num = /^\d+$/.test(q), vistes = new Set();
+    const q = busca(cerca.value), vistes = new Set();
     for (const f of files) {
-      const be = !q || (num ? f.sec.clau.split(' ')[0] === q : f.sec.clau.includes(q) || f.text.includes(q));
+      const be = q.titol(f.sec.n, f.sec.clau) || q.text(f.text);
       f.li.hidden = !be; if (be) vistes.add(f.sec);
     }
     for (const sec of new Set(files.map(f => f.sec))) sec.s.hidden = !vistes.has(sec);

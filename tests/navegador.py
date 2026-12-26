@@ -1,5 +1,5 @@
 """Proves amb Playwright. Us: .venv/bin/python tests/navegador.py [escenari...]
-Sense arguments els llanca tots alhora (cada un amb el seu servidor i navegador). Captures a test-results/.
+Sense arguments els llanca tots, un per nucli alhora (cada un amb el seu servidor i navegador). Captures a test-results/.
 Van sobre dist-prova/, que es dist/ amb el rellotge accelerable, servit amb les capcaleres de deploy/plesk-nginx.conf;
 `web`, `neta` i `bruta` van sobre dist/ tal com es publica.
 """
@@ -133,7 +133,11 @@ def picada(p):
     assert '19,12' in a.pg.inner_text('#festaImport') and '0,02' in a.pg.inner_text('#festaDetall'), a.pg.inner_text('#festaDetall')
     a.espera("prova.so.registre.some(r => r.k.startsWith('public/pagui')) && prova.so.registre.some(r => r.k === 'fx/aplaudiments')")
     a.pg.click('#btnEnrere'); a.pg.fill('#guanyadors', '1'); a.pg.click('#btnBona'); assert '76,50' in a.pg.inner_text('#festaImport')
-    time.sleep(.5); a.pg.click('#btnFestaNova'); assert a.js('document.body.dataset.pantalla') == 'inici'; a.net()
+    time.sleep(.5); a.pg.click('#btnFestaNova'); assert a.js('document.body.dataset.pantalla') == 'inici'
+    # un toc sense voler no perd l'import, ni recarregant ni canviant la modalitat
+    assert '76,50' in a.pg.inner_text('#continuaText'); a.pg.click('#inici label:has([data-pref=modalitat][value=valles])'); a.obre(); assert '76,50' in a.pg.inner_text('#continuaText')
+    a.pg.click('#btnContinua'); assert a.pg.is_visible('#festa') and '76,50' in a.pg.inner_text('#festaImport'); time.sleep(.2); a.pg.click('#btnFestaNova'); time.sleep(.2); a.pg.click('#btnComenca')
+    assert a.js("prova.P.pos === 0 && prova.P.fase === 'joc'") and not a.pg.is_visible('#festa'); a.net()
     return f'lloro tallat en {max(0, tall):.0f} ms; dolenta i bona; 76,50 entre 4 = 19,12 i en sobren 0,02'
 
 
@@ -280,6 +284,28 @@ TRIA_JS = """(() => { const c = (n, v) => document.querySelector(`[name=${n}][va
   document.querySelector('#btnImprimeix').click(); return true })()"""
 
 
+def adorns(p):
+    """Cap dibuix de cap estil no toca un rotul, una caixa ni el marc: es pinten per separat i es mesura la distancia en mm."""
+    import io, numpy as np; from PIL import Image, ImageFilter
+    a = App(p, 1, (1000, 1400), 'dist'); a.pg.goto(a.url + 'cartilles/'); a.pg.wait_for_selector('body[data-llest]'); a.js('document.fonts.ready'); K = 5; MARGE = .3
+    a.js("""void (async () => { const k = await import(document.querySelector('script[type=module]').src.replace('pagina-cartilles', 'cartilles')); window.pinta = (tipus, format, perFull, estil) => {
+      document.body.innerHTML = k.fulls(k.fesCartilles(tipus, 2), { tipus, format, perFull, estil }, 1)[0]; document.body.className = ''; const s = document.querySelector('svg');
+      s.setAttribute('width', 950); s.setAttribute('height', 1350); return document.querySelectorAll('.adorn').length } })()""")
+    a.espera("typeof window.pinta === 'function'"); a.js("(() => { const s = new CSSStyleSheet(); document.adoptedStyleSheets = [s]; window.regla = t => s.replaceSync('html, body { background: #fff !important; margin: 0; padding: 0 } svg { position: fixed; inset: 0; width: 950px !important; height: 1350px !important; max-width: none } ' + t); return true })()")
+    def tinta(regla):
+        a.pg.evaluate('t => regla(t)', regla); im = Image.open(io.BytesIO(a.pg.screenshot(clip=dict(x=0, y=0, width=950, height=1350)))).convert('L'); return im.point(lambda v: 255 if v < 215 else 0)
+    dolents, n = [], 0
+    for estil in ('nadal', 'quinto', 'festa'):
+        for f, q in (('sencera', 1), ('sencera', 2), ('retallar', 6), ('retallar', 12)):
+            for tipus in ('primera', 'segona', 'aleatoria'):
+                assert a.pg.evaluate('x => pinta(...x)', [tipus, f, q, estil]) >= 8; n += 1
+                dib = tinta('svg > :not(.adorn) { visibility: hidden }'); rot = tinta('.adorn { visibility: hidden }'); assert dib.getbbox() and rot.getbbox()
+                gros = dib.filter(ImageFilter.MaxFilter(2 * round(MARGE * K) + 1)); xoc = (np.asarray(gros) > 0) & (np.asarray(rot) > 0)
+                if xoc.any(): ys, xs = np.where(xoc); dolents.append((estil, f, q, tipus, 'px', int(xoc.sum()), 'mm', round(xs.min() / K), round(ys.min() / K)))
+    assert not dolents, '\n'.join(map(str, dolents)); a.net()
+    return f'{n} fulls de 3 estils: cap dibuix a menys de {MARGE} mm d\'un rotul, una caixa o el marc'
+
+
 def impressio(p):
     """PDF de cada format i estil, amb Chromium i amb el WebKit del sistema, i revisio de cada pagina."""
     os.makedirs(OUT + '/pdf', exist_ok=True); a = App(p, 5); tipus = ('primera', 'segona', 'aleatoria'); casos, pitjor = [], 1
@@ -391,7 +417,7 @@ def silenci(p):
             assert a.js('prova.prefs.so') == e; assert a.js("[...document.querySelectorAll('#controlsJoc button')].every(b => { const r = b.getBoundingClientRect(); return r.bottom <= innerHeight && r.right <= innerWidth && b.scrollWidth <= b.clientWidth + 1 })"), (w, e)
             a.pg.screenshot(path=f'{OUT}/{w}-so-{e}.png'); a.pg.keyboard.press('m')
     a.pg.keyboard.press('h'); assert a.pg.is_visible('#controlsComprova .btnSo'); a.pg.click('#controlsComprova .btnSo'); assert a.js('prova.prefs.so') == 'tot'
-    a.pg.keyboard.press('m'); a.pg.keyboard.press('m'); a.pg.click('#btnBona'); a.pg.click('#btnFestaNova'); time.sleep(.3)
+    a.pg.keyboard.press('m'); a.pg.keyboard.press('m'); a.pg.click('#btnBona'); time.sleep(.9); a.pg.click('#btnFestaNova'); time.sleep(.3)
     assert a.js('prova.so.mestre.gain.value') > .99 and a.js('prova.so.bus.murmuri.gain.value') < 1e-3, "a l'inici les mostres se senten"
     a.net(); return f"sense xivarri: murmuri 0, cap crit en 30 boles i {sum(k.startswith('cor/') for k in ks)} respostes; en silenci no surt res i es recorda"
 
@@ -513,6 +539,47 @@ def errades(p):
 PAGINES = ['', 'com-es-juga/', 'dites/', 'cartilles/', 'credits/']
 
 
+def enrere(p):
+    """"Enrere" del navegador: torna a la pantalla d'abans i de la partida nomes se'n surt si es confirma."""
+    a = App(p, 5, (390, 844)); on = lambda: a.js('document.body.dataset.pantalla'); n = lambda: a.js('history.state?.n ?? 0'); dial = "!!document.querySelector('#confirma[open]')"
+    def torna(): a.js('history.back()'); time.sleep(.25)
+    base = a.js('history.length')
+    for b, pant, tit in (('#btnDites', 'dites', '#btnTornaDites'), ('#btnCartilles', 'cartilles', '#btnTornaCartilles')):
+        a.pg.click(b); assert (on(), n()) == (pant, 1); torna(); assert (on(), n()) == ('inici', 0) and a.js('document.activeElement.id') == b[1:]
+        a.pg.click(b); a.pg.click(tit); time.sleep(.2); assert (on(), n()) == ('inici', 0), 'el boto Torna no deixa entrades'
+        a.js('history.forward()'); time.sleep(.3); assert (on(), n()) == ('inici', 0), 'endavant no porta enlloc'
+    a.pg.click('#btnComenca'); a.espera('prova.P.pos >= 1'); o = a.js('prova.P.ordre')
+    torna(); assert a.js(dial) and (on(), n()) == ('joc', 1) and 'Sortiu' in a.pg.inner_text('#confirma'); torna(); assert not a.js(dial) and (on(), n()) == ('joc', 1), 'enrere amb la pregunta oberta es queda'
+    torna(); a.pg.click('#confirma [value=no]'); k = a.js('prova.P.pos'); a.espera(f'prova.P.pos > {k}')                # i la partida segueix
+    a.pg.click('#btnAjustos'); torna(); assert a.pg.locator('dialog[open]').count() == 0 and (on(), n()) == ('joc', 1), 'tanca Ajustos'
+    a.pg.click('#btnAjustos'); a.pg.click('#btnCartillesJoc'); assert (on(), n()) == ('cartilles', 2); torna(); assert (on(), n()) == ('joc', 1) and not a.js(dial)
+    a.pg.keyboard.press('h'); torna(); assert a.js('prova.P.fase') == 'joc' and not a.js(dial), 'de la comprovacio, a la partida'
+    a.pg.keyboard.press('h'); time.sleep(.2); a.pg.click('#btnBona'); torna(); assert a.js('prova.P.fase') == 'comprova', 'del premi, a la comprovacio'
+    torna(); k = a.js('prova.P.pos'); torna(); a.pg.click('#confirma [value=si]'); time.sleep(.3); assert (on(), n()) == ('inici', 0) and f'{k} bol' in a.pg.inner_text('#continuaText')
+    m = len(a.reg()); time.sleep(1.5); assert len(a.reg()) == m and a.js('prova.P.pos') == k, 'fora de la partida no surt res'
+    a.pg.click('#btnContinua'); assert a.js('prova.P.ordre') == o; a.espera(f'prova.P.pos > {k}')
+    a.pg.reload(); a.pg.wait_for_selector('body[data-llest]'); time.sleep(.3); assert (on(), n()) == ('inici', 0), 'recarregar amb la partida oberta'
+    a.pg.click('#btnContinua'); assert n() == 1; a.pg.click('#btnNova'); a.pg.click('#confirma [value=si]'); a.pg.click('#btnComenca'); time.sleep(.3); assert (on(), n()) == ('joc', 1), 'sortir i entrar de pressa'
+    assert a.js('history.length') <= base + 2; a.net()
+    return "dites, cartilles, ajustos, comprovacio i premi tornen; de la partida es pregunta i queda desada"
+
+
+def cercador(p):
+    """Cercador de /dites/, sobre dist/: numero o text, sense accents ni majuscules; sense JavaScript, la pagina sencera i cap cercador."""
+    a = App(p, 1, (390, 844), 'dist'); u = a.url + 'dites/'; a.pg.goto(u); a.pg.wait_for_selector('body[data-llest]'); v = lambda q: a.pg.locator(q + ':visible').count()
+    res = lambda: a.pg.inner_text('#resultatDites'); cerca = lambda t: a.pg.fill('#cercaDites', t); tot = v('.numero'); assert tot > 90 and res() == ''
+    cerca('22'); assert v('.numero') == 1 and v('#n-22') == 1 and v('.salts') == 0
+    cerca('ANEGUET COIX'); assert v('.llista-dites > li') == 1 and v('.numero') == 1 and res() == '1 dita.', res()
+    cerca('Anec'); un = v('.llista-dites > li'); cerca('\u00e0NEC'); assert un and v('.llista-dites > li') == un
+    cerca('nena, ous'); assert v('.llista-dites > li') == 1, "paraules en qualsevol ordre"
+    cerca('marrano'); assert v('.numero') == 0 and 'picant' in res() and v('.picants') == 1; a.pg.click('.picants summary'); assert v('.llista-dites > li') >= 1
+    cerca('54'); assert v('#n-54') == 1 and v('main h2') == 2 and res() == '1 dita.'; cerca('zzz'); assert v('.numero') == 0 and 'cap' in res(); os.makedirs(OUT, exist_ok=True)
+    cerca('8'); a.pg.screenshot(path=OUT + '/390-dites-cerca.png'); assert a.js('document.documentElement.scrollWidth <= innerWidth')
+    a.pg.keyboard.press('Enter'); assert a.pg.url == u; cerca(''); a.pg.click('.picants summary'); assert v('.numero') == tot and v('.salts') == 1 and res() == ''; a.net()
+    c = a.b.new_context(java_script_enabled=False); q = c.new_page(); q.goto(u); assert q.locator('.numero:visible').count() == tot and q.locator('#cercaDites:visible').count() == 0 and q.locator('.salts').is_visible()
+    return f'{tot} blocs; numero, text sense accents, picants avisades i pagina sencera sense JavaScript'
+
+
 def web(p):
     """dist/ tal com es publica: cap error de CSP, res de tercers, cap audio abans de comencar i nomes el lloro triat. ?prova no fa res."""
     a = App(p, 1, carpeta='dist'); a.pg.goto(a.url + '?prova=20'); a.pg.wait_for_selector('body[data-llest]'); assert a.js('window.prova === undefined')
@@ -572,7 +639,7 @@ def captures(p):
     return f'{len(MIDES)} mides sense desbordar; moviment reduit respectat'
 
 
-TOTS = [nodiu, defecte, silenci, accessos, pantalles, errades, auto, manual, modes, picada, valles, recarrega, frases, dites, lloros, canvi, propi, revisio, cartilles, impressio, murmuri, offline, xarxa, web, neta, bruta, captures]
+TOTS = [nodiu, defecte, silenci, accessos, pantalles, errades, enrere, cercador, auto, manual, modes, picada, valles, recarrega, frases, dites, lloros, canvi, propi, revisio, cartilles, adorns, impressio, murmuri, offline, xarxa, web, neta, bruta, captures]
 if __name__ == '__main__':
     if not os.environ.get('JA_PUBLICAT'):
         subprocess.run([sys.executable, R + '/tools/manifest.py'], check=True, stdout=subprocess.DEVNULL)
@@ -583,10 +650,14 @@ if __name__ == '__main__':
         with sync_playwright() as p: print(next(f for f in TOTS if f.__name__ == sys.argv[1])(p))
     else:
         noms = sys.argv[1:] or [f.__name__ for f in TOTS]
-        # el nivell es mesura a temps real: va sol amb els lleugers perque la CPU no el falsegi
-        P = {n: subprocess.Popen([sys.executable, __file__, n], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for n in noms}
+        # com a molt un per nucli: el so va a temps real i, amb la CPU plena, es talla. Primer els llargs.
+        from concurrent.futures import ThreadPoolExecutor
+        LLARGS = ['murmuri', 'auto', 'manual', 'nodiu', 'frases', 'silenci', 'impressio']
+        noms.sort(key=lambda n: LLARGS.index(n) if n in LLARGS else 99)
+        fil = ThreadPoolExecutor(os.cpu_count() or 4)
+        P = {n: fil.submit(subprocess.run, [sys.executable, __file__, n], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for n in noms}
         mal = 0
         for n, q in P.items():
-            s = q.communicate()[0].strip().splitlines(); mal += q.returncode != 0
+            q = q.result(); s = q.stdout.strip().splitlines(); mal += q.returncode != 0
             print(('BE ' if not q.returncode else 'MAL'), n.ljust(10), s[-1] if not q.returncode else '\n    '.join(s[-6:]), flush=True)
         sys.exit(mal)

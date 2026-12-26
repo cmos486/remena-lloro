@@ -49,15 +49,21 @@
 
 - **Barreja de veus de la sala.** 87 respostes sumen veus de Piper (corpus CC BY-SA) i de Matxa (no comercial). Si l'àudio heretés la llicència del corpus, les dues condicions no serien compatibles. No està clar que l'hereti. Es diu a Crèdits i a `LICENSES.md`.
 
+## Lleus arreglades després
+
+| Què passava | Solució |
+|---|---|
+| «Enrere» del navegador sortia de la web | Torna a la pantalla d'abans; de la partida se'n surt si es confirma, i queda desada |
+| `/dites/` era molt llarga i no tenia cercador | Cercador per número o text, sense accents ni majúscules |
+| «Nova partida» a la pantalla del premi el feia perdre | El premi es guarda fins que en comença una altra: «Torna al premi» |
+| Canviar la modalitat a l'inici canviava l'import d'un premi ja donat | El premi final ja no depèn dels ajustos |
+| La serpentina de l'estil Festa fregava un rètol, i altres dibuixos, el marc o una caixa | Dibuixos més petits; una prova mesura la distància en els tres estils |
+
 ## Lleus que s'han deixat
 
-- «Enrere» del navegador surt de la web; la partida queda desada.
-- `/dites/` és molt llarga i no té cercador; hi ha salts per desenes.
 - L'app no té un `h1` a cada pantalla.
 - `/index.html` també respon, amb la canònica ben posada.
-- La serpentina de l'estil Festa frega un rètol de la cartilla.
 - Sense so, la primera bola triga uns segons més.
-- «Nova partida» a la pantalla del premi no demana confirmació.
 
 ## Sense provar
 

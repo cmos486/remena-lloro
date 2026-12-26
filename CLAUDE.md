@@ -24,7 +24,7 @@ Fuera de alcance: cartillas digitales para jugar en pantalla (si se imprimen), j
 | `deploy/plesk-nginx.conf`, `DEPLOY.md` | Directivas de nginx para Plesk y como se sube. `tools/serveix.py` aplica las mismas cabeceras en local. |
 | `tools/imatges.py` | Imagen social y capturas del README. |
 | `audio/` | Audios ya generados y `manifest.json`: `{versions, audios}`, lo rehace `arrenca.sh`. |
-| `css/`, `js/`, `sw.js` | La app. `motor.js` logica pura, `so.js` Web Audio, `escena.js` animacion, `frases.js` filtro, `desat.js` valida localStorage, `generador.js` cartillas en pantalla, `lloc.js` el dominio (solo ahi), `app.js` el resto. |
+| `css/`, `js/`, `sw.js` | La app. `motor.js` logica pura, `so.js` Web Audio, `escena.js` animacion, `frases.js` filtro, `desat.js` valida localStorage, `generador.js` cartillas en pantalla, `lloc.js` el dominio (solo ahi), `historia.js` el boton Atras, `cerca.js` el buscador de dites (app y `/dites/`), `app.js` el resto. |
 | `data/lloros.json` | Los personajes: nombre, caracter, saludo, volumen y receta de voz. |
 | `DECISIONS.md` | Que se ha decidido, por que y como cambiarlo. |
 
@@ -103,7 +103,7 @@ Eleccion de la frase (aleatoria):
 - No repetir la misma variante de un numero hasta haber usado las demas (recordarlo entre partidas).
 - Peso triple a las que tienen alguna fuente de zona Terrassa. Fuera las variantes con alguna frase quitada (ver Frases).
 - 1 de cada 4 veces, aprox., cantar solo el numero: un lloro no hace broma siempre.
-- Los que quedan sin variante (54, 56 y 63, y los que el filtro deje vacios): 1-9 "petit",
+- Los que el filtro deja sin variante: 1-9 "petit",
   decenas "pelat", el resto solo el numero.
 - Si la variante no lleva respuesta, 50% de probabilidad de usar una de `terminacions[n % 10]`.
   La de terminacion 1 no se aplica al 11 y la de 0 solo a partir del 40.
@@ -160,13 +160,16 @@ Controles (con teclado):
 cartilla sencera (1 o 2 por A4) o caixes per retallar (6 o 12). Estilos: blanc i negre, Nadal, Quinto y Festa. `js/cartilles.js`
 genera y maqueta (cada hoja es un SVG en mm) y `js/dibuixos.js` tiene los dibujos.
 
+**Atras** del navegador (`js/historia.js`): vuelve a la pantalla anterior (premio -> comprobacion -> partida); de la partida se sale solo tras confirmar, y queda guardada.
+Con un dialogo abierto, lo cierra. En el inicio, sale de la web.
+
 Comprobacion:
 
 - **Ha estat sense voler**: vuelve a la partida sin abucheo. Al picar y al volver, los botones nuevos ignoran 0,8 s de toques (doble clic).
 - Se abre el tablero. Se tocan los 15 numeros de la caja ganadora: el lloro lee cada uno; si no ha
   salido, se marca en rojo y suena `frase-nosurt`. Contador 0/15.
 - **Es ben bona!**: `frase-bona` -> `public/pagui` -> aplausos, y aparece en grande el **importe que
-  se lleva quien ha picado**. Termina la partida.
+  se lleva quien ha picado**. Termina la partida. "Nova partida" va al inicio y el premio se guarda ("Torna al premi") hasta empezar otra.
 - **Afaiteu-lo!**: `public/afaiteu` + `buuu` + `pluja-guixes` + `frase-falsa`, y continua donde estaba.
 - Campo **Guanyadors** (1 por defecto): reparte el premio a partes iguales; los centimos que sobran se
   muestran como resto.

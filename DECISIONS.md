@@ -19,7 +19,7 @@ Formato: que, por que, como cambiarlo.
   `data/dites.json`) no se anade; si no, se remata con el. Un test lo cuenta en 200 partidas. Cambiarlo: final de `cantada()` en `js/motor.js`.
 - **Bote a la baja:** si el % da fracciones de centimo se redondea hacia abajo. El resto del reparto se muestra.
 - **"Petit" y "Pelat"** al cantar solo el numero en 1-9 y decenas: audios nuevos `petit-NN` y `pelat-NN`.
-- **54, 56 y 63** no tienen dita; la sala puede responder a la terminacion. Si un numero se queda sin
+- **Los 90 numeros tienen dita.** Si un numero se queda sin
   variantes por el filtro, se canta solo el numero y nadie responde.
 - **Modalidad Valles:** la primera picada comprueba 5 numeros; la segunda es la plena. El reparto, en "Modalidades".
 - **"Torna a la comprovacio"** en la pantalla del premio, por si se pulsa "Es ben bona!" sin querer.
@@ -154,6 +154,13 @@ Formato: que, por que, como cambiarlo.
 - **Estilos**: dibujos propios, solo en marco, cabecera y pie. Mucho contorno y poco relleno, para gris y para gastar poca tinta.
 - **WebKit se prueba con el del sistema** (`tests/webkit_pdf.swift`), porque Playwright solo hace PDF con Chromium.
 - Cambiar: `js/cartilles.js` (reglas y medidas) y `js/dibuixos.js` (estilos).
+
+## Atras, premio y buscador
+
+- **Atras nunca anade entradas para quedarse**: vuelve adelante con `history.go`. Chrome se salta las entradas anadidas sin un toque, y se saldria de la web.
+- **Al salir de la partida se guarda**, no se borra: por eso la pregunta es distinta de la de "Nova partida". Adelante no hace nada.
+- **Premio sin pregunta**: "Nova partida" lleva al inicio y el premio sigue ahi hasta que empieza otra. Deshacer molesta menos que confirmar. Los toques dobles se ignoran 0,8 s.
+- **Buscador**: una cifra busca solo ese numero; un texto, todas sus palabras en cualquier orden. En `/dites/` las picantes no se abren solas: se dice cuantas hay.
 
 ## Modalidades
 

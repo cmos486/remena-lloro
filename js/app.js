@@ -5,6 +5,7 @@ import { muntaFrases, muntaFonts, muntaDites, tretes, fontsActives, clausFrases 
 import { muntaTria, retrat } from './lloros.js';
 import { muntaGenerador } from './generador.js';
 import { llegeix, escriu, prefsBones, partidaBona, usadesBones } from './desat.js';
+import { muntaHistoria } from './historia.js';
 import { VEL, exposa } from './entorn.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -58,7 +59,7 @@ const pausa = ms => new Promise(r => setTimeout(r, ms / VEL));
 const autoMarxa = () => prefs.mode === 'auto' && !P.pausa;
 /** Canvia de pantalla i hi porta el focus: sense aixo el teclat i el lector es queden enlloc. */
 function vesA(pantalla, focus) {
-  document.body.dataset.pantalla = pantalla; window.scrollTo(0, 0);
+  document.body.dataset.pantalla = pantalla; window.scrollTo(0, 0); apunta(pantalla);
   if (focus) enfoca(focus);
 }
 function enfoca(q) {
@@ -383,7 +384,7 @@ function picat() {
 // En picar i en tornar al joc surten botons nous al mateix lloc: el segon toc d'un doble clic no n'ha de premer cap.
 let canviA = -Infinity;
 document.addEventListener('click', e => {
-  if (e.detail && ara() - canviA < 800 && e.target.closest('#joc .controls, #cartro')) { e.stopPropagation(); e.preventDefault(); }
+  if (e.detail && ara() - canviA < 800 && e.target.closest('#joc .controls, #cartro, #festa, #inici')) { e.stopPropagation(); e.preventDefault(); }
 }, true);
 
 /** S'ha premut HAN PICAT! sense voler: es torna on era, sense esbroncada. */
@@ -420,6 +421,7 @@ function toca(n) {
 
 async function bona() {
   const t = ++viu, val = () => t === viu;
+  canviA = ara();
   so.calla();
   if (esQuinto()) {
     P.quintoPagat = premi(); P.quintoFet = true; P.fase = 'quinto'; desa(); pintaPartida();
@@ -481,9 +483,11 @@ function desfes() {
   director();
 }
 
-function aInici() {
-  viu++; cantant = critCanvi = false; so.calla(); so.tensio = 0; so.atenua();
-  P = null; desa();
+/** A l'inici. `desada`: la partida o el premi s'hi queden, per si s'hi vol tornar. */
+function aInici(desada = false) {
+  viu++; cantant = critCanvi = demanaRemena = false; so.calla(); so.tensio = 0; so.atenua();
+  if (!desada) P = null;
+  desa();
   escena.neteja(); tancaFesta();
   vesA('inici', '#titolInici'); pintaSo();
   pintaInici();
@@ -496,10 +500,31 @@ async function demanaNova() {
 /** Cert si no hi ha cap partida a mitges o si es confirma que es pot perdre. El director s'espera amb el dialeg obert. */
 async function potPerdre() {
   if (!P || P.fase === 'fi' || !P.pos) return true;
+  return confirma('Nova partida?', 'Es perdran les boles que ja han sortit a la partida que teniu a mitges.', 'Nova partida');
+}
+async function confirma(titol, text, si) {
   const d = $('#confirma');
+  $('#titolConfirma').textContent = titol; $('#textConfirma').textContent = text; $('#siConfirma').textContent = si;
   d.returnValue = 'no'; d.showModal();
   await new Promise(r => d.addEventListener('close', r, { once: true }));
   return d.returnValue === 'si';
+}
+
+/** "Enrere" del navegador: cada pantalla torna a la d'abans, i de la partida nomes se'n surt si es confirma. */
+const apunta = muntaHistoria(() => {
+  const d = $('dialog[open]'), on = document.body.dataset.pantalla;
+  if (d) d.close();
+  else if (on === 'dites') tornaDites();
+  else if (on === 'cartilles') tornaCartilles();
+  else if (on !== 'joc') return;
+  else if (P.fase === 'fi') enrere();
+  else if (P.fase === 'quinto') seguim();
+  else if (P.fase === 'comprova') senseVoler();
+  else surt();
+});
+async function surt() {
+  if (await confirma('Sortiu de la partida?', "Queda desada: la podreu continuar des de l'inici.", 'Surt')) aInici(true);
+  else desperta();
 }
 
 /** El premi tapa la partida: mentre hi es, el de sota no es pot tocar ni llegir. */
@@ -525,7 +550,8 @@ function parts() {
   if (P.quintoFet) return { quinto: P.quintoPagat ?? 0, plena: pot(P) - (P.quintoPagat ?? 0) };
   return M.parteixPot(pot(P), prefs.modalitat === 'valles' ? prefs.pctQuinto : 0);
 }
-const premi = () => P.fase === 'quinto' ? P.quintoPagat : esQuinto() ? parts().quinto : parts().plena;
+// el premi final ja no depen dels ajustos: des de l'inici es poden canviar i tornar-hi
+const premi = () => P.fase === 'fi' ? pot(P) - (P.quintoFet ? P.quintoPagat ?? 0 : 0) : P.fase === 'quinto' ? P.quintoPagat : esQuinto() ? parts().quinto : parts().plena;
 
 $('#tauler').append(...Array.from({ length: 90 }, (_, i) => {
   const b = document.createElement('button');
@@ -590,7 +616,7 @@ function pintaControls() {
 function pintaInici() {
   $('#continua').hidden = !P;
   $('#btnContinua').textContent = P?.fase === 'fi' ? 'Torna al premi' : 'Continua la partida';
-  if (P?.fase === 'fi') $('#continuaText').textContent = `L'última partida es va acabar amb ${P.pos} ${P.pos === 1 ? 'bola' : 'boles'}.`;
+  if (P?.fase === 'fi') $('#continuaText').textContent = `L'última partida es va acabar amb ${P.pos} ${P.pos === 1 ? 'bola' : 'boles'} i un premi simulat de ${M.euros(M.reparteix(premi(), P.guanyadors).part)}${P.guanyadors > 1 ? ' cadascú' : ''}.`;
   else if (P) $('#continuaText').textContent = `Hi ha una partida a mitges: ${P.pos} ${P.pos === 1 ? 'bola' : 'boles'} i un pot simulat de ${M.euros(pot(P))}.`;
   $('#jugadors').value = prefs.jugadors; $('#pct').value = prefs.pct;
   const fixa = [50, 100, 200].includes(prefs.aportacio);
@@ -678,7 +704,8 @@ $('#btnDites').addEventListener('click', () => {
   for (const b of $$('#llistaDites .sona.lloro')) { b.disabled = !so.te(veu(b.dataset.clau)); b.title = b.disabled ? `${actiu.nom} no la canta` : ''; }
   vesA('dites', '#titolDites');
 });
-$('#btnTornaDites').addEventListener('click', () => { nDita++; veuDita?.atura(); vesA('inici'); $('#btnDites').focus(); });
+function tornaDites() { nDita++; veuDita?.atura(); vesA('inici'); $('#btnDites').focus(); }
+$('#btnTornaDites').addEventListener('click', tornaDites);
 
 // --- cartilles per imprimir ---
 
@@ -693,12 +720,13 @@ function obreCartilles() {
 }
 $('#btnCartilles').addEventListener('click', obreCartilles);
 $('#btnCartillesJoc').addEventListener('click', () => { $('#ajustos').close(); obreCartilles(); });
-$('#btnTornaCartilles').addEventListener('click', () => {
+function tornaCartilles() {
   vesA(cartillesDesDe); $('#impressio').replaceChildren();
   if (cartillesDesDe !== 'joc') return $('#btnCartilles').focus();
   $('#btnAjustos').focus();
   proxima = Math.max(proxima, ara() + 1500); desperta();
-});
+}
+$('#btnTornaCartilles').addEventListener('click', tornaCartilles);
 $('#btnJuga').addEventListener('click', () => {
   const d = $('#continua').hidden ? $('#formInici') : $('#continua');      // si n'hi ha una a mitges, primer aquesta
   d.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -718,7 +746,8 @@ $('#escena').addEventListener('click', () => { if (prefs.mode === 'manual') segu
 $('#btnRemena').addEventListener('click', () => { demanaRemena = true; desperta(); pintaControls(); });
 $('#btnDesfes').addEventListener('click', desfes);
 $('#btnNova').addEventListener('click', demanaNova);
-$('#btnFestaNova').addEventListener('click', aInici);
+// el premi no es perd fins que comenca una altra partida: "Torna al premi"
+$('#btnFestaNova').addEventListener('click', () => { canviA = ara(); aInici(true); });
 for (const b of $$('.btnSo')) b.addEventListener('click', canviaSo);
 $('#btnPicat').addEventListener('click', picat);
 $('#btnBona').addEventListener('click', bona);

@@ -14,8 +14,9 @@ node --test tests/*.test.mjs      # comprova que a dist/ no s'hi cola res
 1. **Certificat SSL/TLS**: Let's Encrypt. Activeu-hi la redirecció de HTTP a HTTPS i HSTS. No són a les directives expressament: se n'encarrega Plesk. Comenceu HSTS amb un termini curt i allargueu-lo quan tot vagi bé.
 2. **Configuració d'Apache i nginx**: desactiveu el **mode proxy**. Així nginx serveix els fitxers directament i manen les nostres capçaleres; amb el mode proxy actiu, les pàgines passarien per Apache.
 3. A la mateixa pantalla, enganxeu tot `deploy/plesk-nginx.conf` a **Directives addicionals de nginx**. No porta `server` ni `location /`. Plesk valida la configuració en desar: si es queixa d'una directiva `gzip`, `charset` o `server_tokens` duplicada, traieu només aquella línia.
-4. No activeu la caducitat de fitxers estàtics (`expires`) de Plesk: sortirien dues `Cache-Control` que es contradirien. I desactiveu les estadístiques web (AWStats o Webalizer): la pàgina diu que no té analítica.
-5. No toqueu els «Fitxers d'índex»: `index.html` hi ha de ser.
+4. **Configuració d'allotjament**: desmarqueu «Documents d'error personalitzats» («Documentos de error personalizados» en castellà). Si està marcat, Plesk hi posa les seves pàgines d'error i no surt la nostra 404.
+5. No activeu la caducitat de fitxers estàtics (`expires`) de Plesk: sortirien dues `Cache-Control` que es contradirien. I desactiveu les estadístiques web (AWStats o Webalizer): la pàgina diu que no té analítica.
+6. No toqueu els «Fitxers d'índex»: `index.html` hi ha de ser.
 
 ## 3. Pujar
 
@@ -38,7 +39,8 @@ La tercera, repetiu-la sense la `n` quan hàgiu mirat la llista. Si pot ser, l'e
 W=https://remena-lloro.cmos486.es
 curl -sI $W/ | grep -iE '^HTTP|content-security|nosniff|referrer|permissions|cache-control|strict'
 curl -sI $W/dites/ | head -1                       # 200
-curl -sI $W/no-hi-es | head -1                     # 404, amb la nostra pàgina
+curl -sI $W/no-hi-es | head -1                     # 404
+curl -s $W/no-hi-es | grep -c 'Remena, lloro!'     # 1 o més: és la nostra pàgina, no la de Plesk
 curl -sI $W/app.webmanifest | grep -i content-type # application/manifest+json
 A=$(cd dist && ls audio/*/fx/fitxa.mp3); curl -sI $W/$A | grep -iE 'content-type|cache-control'   # audio/mpeg, immutable
 curl -sI $W/audio/ | head -1                       # 403: sense llistat

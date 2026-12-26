@@ -370,7 +370,7 @@ dialog .boto:not(.principal) { color: var(--paper); }
   body:has(#impressio svg) > * { display: none !important; }
   body:has(#impressio svg) #impressio { display: block !important; }
   /* sense cartilles a punt, el text de la pagina en negre sobre blanc */
-  .capcalera, .peu nav, .salts, .crida, .accessos, .pantalla form, #formCartilles, #formInici, #offline, #continua, #pluja, #joc, .salta { display: none !important; }
+  .capcalera, .peu nav, .salts, .cerca-dites, .crida, .accessos, .pantalla form, #formCartilles, #formInici, #offline, #continua, #pluja, #joc, .salta { display: none !important; }
   .pagina { max-width: none; padding: 0; }
   body:not(:has(#impressio svg)) :is(h1, h2, h3, p, li, dt, dd, a, span, b, summary, section, div, details) { color: #000 !important; background: none !important; }
   .numero, .targetes li, .tipus-text section { border: 1px solid #999; padding: 6px 10px; }
@@ -456,7 +456,8 @@ a.boto { display: inline-flex; align-items: center; text-decoration: none; }
 .picants { display: block; }
 .picants .numero { padding-inline: 0; margin: 0; }
 
-@media (scripting: none) { #formCartilles, .accessos, #formInici, #offline { display: none; } }
+#resultatDites { min-height: 1.5em; margin: 8px 0 0; }
+@media (scripting: none) { #formCartilles, .cerca-dites, .accessos, #formInici, #offline { display: none; } }
 /* cartilles: les miniatures surten amb JS; l'espai ja hi es perque res no salti */
 #formatCartilla { min-height: 262px; } #perFullCartilla { min-height: 48px; } #estilCartilla { min-height: 230px; }
 #mostraCartilla { min-height: min(142vw - 100px, 772px); }
