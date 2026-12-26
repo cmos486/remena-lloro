@@ -32,4 +32,4 @@ jobs:
       - run: python tests/navegador.py web neta bruta picada
       - run: python tests/navegador.py offline xarxa cartilles recarrega
       - run: python tests/navegador.py valles dites impressio adorns
-      - run: python tests/navegador.py pantalles errades accessos enrere cercador
+      - run: python tests/navegador.py pantalles errades accessos enrere cercador sortida

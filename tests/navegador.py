@@ -580,6 +580,50 @@ def cercador(p):
     return f'{tot} blocs; numero, text sense accents, picants avisades i pagina sencera sense JavaScript'
 
 
+def sortida(p):
+    """El murmuri i els crits nomes sonen a la partida. Es mesura el que surt pels altaveus despres de sortir per cada cami."""
+    def compta(a):      # bucles vius: cada murmuri en son dos
+        a.pg.add_init_script("""(() => { const P = AudioBufferSourceNode.prototype, s = P.start, t = P.stop; window.bucles = new Set();
+          P.start = function (...x) { if (this.loop) bucles.add(this); return s.apply(this, x) }; P.stop = function (...x) { bucles.delete(this); return t.apply(this, x) } })()""")
+    a = App(p, 3, abans=compta); mal = []; pant = lambda: a.js('document.body.dataset.pantalla')
+    def munta(): a.js("""(() => { const s = prova.so, f = b => { const n = s.ctx.createAnalyser(); n.fftSize = 2048; b.connect(n); return n }, x = new Float32Array(2048);
+      const N = { surt: f(s.mestre), murmuri: f(s.bus.murmuri), lloro: f(s.bus.lloro) }; window.pic = {};
+      setInterval(() => { for (const k in N) { N[k].getFloatTimeDomainData(x); let e = 0; for (const v of x) e += v * v; pic[k] = Math.max(pic[k] ?? 0, Math.sqrt(e / 2048)) } }, 20) })()""")
+    def nivell(t=.5): a.js('void (window.pic = {})'); time.sleep(t); return a.js('({ ...pic, bucles: bucles.size })')
+    def mut(que):       # fos de 0,5 s i, despres, res de res
+        time.sleep(.75); n = nivell()
+        if n['surt'] > 1e-4 or n['bucles']: mal.append((que, pant(), n))
+    def sona(que):
+        time.sleep(1); n = nivell()
+        if n['murmuri'] < .01 or n['surt'] < .01 or n['bucles'] != 2: mal.append((que, pant(), n))
+    def entra(b='#btnContinua'): a.pg.click(b)
+    def surt(): a.js('history.back()'); a.pg.click('#confirma [value=si]')
+    a.pg.click('#btnComenca'); a.espera('prova.P.pos >= 1'); munta(); sona('primera partida')
+    a.js('history.back()'); a.pg.click('#confirma [value=no]'); sona('cancelar deixa la partida com era')
+    surt(); mut('enrere i surt'); a.pg.click('#btnDites'); mut('dites'); a.pg.click('#btnTornaDites')
+    entra(); sona('continua'); a.pg.click('#btnNova'); a.pg.click('#confirma [value=si]'); mut('nova partida')
+    a.pg.click('#btnComenca'); a.espera('prova.P.pos >= 2'); a.pg.click('#btnAjustos'); a.pg.click('#btnCartillesJoc'); time.sleep(.75); n = nivell()
+    if n['murmuri'] > 1e-4 or n['bucles']: mal.append(('cartilles des de la partida', n))
+    a.espera('!prova.cantant && !prova.so.vius.size'); mut('cartilles, acabada la frase'); a.pg.click('#btnTornaCartilles'); sona('de cartilles a la partida')
+    a.pg.click('#btnPicat'); sona('comprovacio'); a.pg.click('#btnBona'); sona('premi'); a.pg.click('#btnFestaNova'); mut('del premi, nova partida')
+    entra(); sona('torna al premi'); a.js('history.back()'); sona('del premi a la comprovacio'); a.js('history.back()'); time.sleep(.3); surt(); mut('enrere des de la comprovacio')
+    a.pg.click('#inici .escolta >> nth=1'); a.espera("[...prova.so.vius].some(v => v.bus === 'lloro')"); n = nivell(.4)
+    if n['lloro'] < .005 or n['murmuri'] > 1e-4: mal.append(("mostra de veu sense murmuri", n))
+    a.pg.click('#inici .escolta >> nth=1'); mut('mostra aturada')
+    for _ in range(5): entra(); surt()
+    mut('5 vegades i es queda a fora'); time.sleep(1.5); mut('i res no torna a comencar')
+    for _ in range(5): surt() if pant() == 'joc' else None; entra()
+    sona('5 vegades i es queda a dins'); un = nivell(1)['murmuri']; surt(); mut('i se surt')
+    a.obre(); r = []; a.pg.route('**/fx/xivarri-bucle.mp3', lambda q: r.append(q)); entra(); munta(); a.espera('prova.so.cau.has("fx/xivarri-bucle")'); surt(); entra(); surt()      # se surt abans que s'hagi baixat
+    [q.continue_() for q in r]; time.sleep(.5); mut('baixat quan ja no hi som'); entra(); sona('i en tornar hi es')
+    for so, m in (('sense', 0), ('silenci', 0), ('tot', 1)):
+        a.pg.keyboard.press('m'); assert a.js('prova.prefs.so') == so; surt(); time.sleep(.3); entra(); time.sleep(1); n = nivell()
+        if (n['murmuri'] > .01) != bool(m) or so == 'silenci' and n['surt'] > 1e-4 or n['bucles'] != 2: mal.append(('boto de so', so, n))
+        surt(); mut('surt amb ' + so); entra()
+    assert not mal, '\n'.join(map(str, mal)); a.net()
+    return f'mut a tot arreu fora de la partida (9 camins, i 5 entrades i sortides seguides); dins, un sol murmuri ({20 * math.log10(un):.0f} dB)'
+
+
 def web(p):
     """dist/ tal com es publica: cap error de CSP, res de tercers, cap audio abans de comencar i nomes el lloro triat. ?prova no fa res."""
     a = App(p, 1, carpeta='dist'); a.pg.goto(a.url + '?prova=20'); a.pg.wait_for_selector('body[data-llest]'); assert a.js('window.prova === undefined')
@@ -639,7 +683,7 @@ def captures(p):
     return f'{len(MIDES)} mides sense desbordar; moviment reduit respectat'
 
 
-TOTS = [nodiu, defecte, silenci, accessos, pantalles, errades, enrere, cercador, auto, manual, modes, picada, valles, recarrega, frases, dites, lloros, canvi, propi, revisio, cartilles, adorns, impressio, murmuri, offline, xarxa, web, neta, bruta, captures]
+TOTS = [nodiu, defecte, silenci, accessos, pantalles, errades, enrere, cercador, sortida, auto, manual, modes, picada, valles, recarrega, frases, dites, lloros, canvi, propi, revisio, cartilles, adorns, impressio, murmuri, offline, xarxa, web, neta, bruta, captures]
 if __name__ == '__main__':
     if not os.environ.get('JA_PUBLICAT'):
         subprocess.run([sys.executable, R + '/tools/manifest.py'], check=True, stdout=subprocess.DEVNULL)
@@ -652,7 +696,7 @@ if __name__ == '__main__':
         noms = sys.argv[1:] or [f.__name__ for f in TOTS]
         # com a molt un per nucli: el so va a temps real i, amb la CPU plena, es talla. Primer els llargs.
         from concurrent.futures import ThreadPoolExecutor
-        LLARGS = ['murmuri', 'auto', 'manual', 'nodiu', 'frases', 'silenci', 'impressio']
+        LLARGS = ['murmuri', 'sortida', 'auto', 'manual', 'nodiu', 'frases', 'silenci', 'impressio']
         noms.sort(key=lambda n: LLARGS.index(n) if n in LLARGS else 99)
         fil = ThreadPoolExecutor(os.cpu_count() or 4)
         P = {n: fil.submit(subprocess.run, [sys.executable, __file__, n], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for n in noms}

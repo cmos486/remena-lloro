@@ -14,6 +14,7 @@ export class So {
     this.vius = new Set();      // fonts sonant, excepte el murmuri
     this.vol = { lloro: 1, sala: 0.8 };
     this.tensio = 0;
+    this.volMurmuri = false;    // si n'hi ha d'haver on som ara
     this.mut = { murmuri: false, tot: false };
     this.registre = null;       // les proves hi posen un array
     this.falla = false;         // l'ultim audio no s'ha pogut baixar
@@ -27,7 +28,7 @@ export class So {
   }
 
   /** S'ha de cridar dins d'un gest de l'usuari (iOS). */
-  async engega({ murmuri = true } = {}) {
+  async engega() {
     if (!this.ctx) {
       if (navigator.audioSession) navigator.audioSession.type = 'playback';
       const c = this.ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -49,7 +50,7 @@ export class So {
       c.addEventListener?.('statechange', () => { if (c.state === 'interrupted') this.repren(); });
     }
     await this.repren();
-    if (murmuri) this.murmuri();
+    if (this.volMurmuri) this.murmuri(true);
   }
 
   async repren() {
@@ -114,7 +115,7 @@ export class So {
    * Toca un audio. Retorna {inici, durada, fi: Promise, atura()} o null si no s'ha pogut carregar.
    * bus: lloro | sala | fx. varia: +-3% de velocitat i volum i posicio estereo a l'atzar.
    */
-  async toca(k, { bus = 'fx', guany = 1, retard = 0, varia = false, encaraVal = () => true } = {}) {
+  async toca(k, { bus = 'fx', guany = 1, retard = 0, varia = false, solt = false, encaraVal = () => true } = {}) {
     const b = await this.carrega(k);
     if (!b || !encaraVal()) return null;
     const c = this.ctx, s = c.createBufferSource(), g = c.createGain();
@@ -139,7 +140,7 @@ export class So {
     const reg = { k, bus, t0, t1: t0 + d };
     this.registre?.push(reg);
 
-    const viu = { bus };
+    const viu = { bus, solt };
     const fi = new Promise(res => {
       const acaba = () => { clearTimeout(id); this.vius.delete(viu); if (bus === 'lloro') this.atenua(); res(); };
       // si el sistema suspen l'audio, onended no arriba mai: aquest temps es la xarxa
@@ -164,27 +165,42 @@ export class So {
     for (const v of [...this.vius]) if (busos.includes(v.bus)) v.atura();
   }
 
+  /** Talla nomes els crits i sorolls solts de la sala, no el que respon al lloro. */
+  callaSolts() { for (const v of [...this.vius]) if (v.solt) v.atura(); }
+
   // --- murmuri continu ---
 
-  async murmuri() {
-    if (this.fontMurmuri) return;
-    this.fontMurmuri = [];
+  /** L'encen o l'apaga amb un fos. N'hi ha un de sol: si encara s'apagava, el mateix torna a pujar. */
+  async murmuri(si) {
+    this.volMurmuri = si;
+    if (!this.ctx) return;                // l'encendra engega()
+    if (this.fontMurmuri) return this.fosMurmuri(si);
+    if (!si) return;
     const b = await this.carrega('fx/xivarri-bucle');
-    if (!b) { this.fontMurmuri = null; return; }
+    if (!b || !this.volMurmuri || this.fontMurmuri) return;      // mentre es baixava s'ha sortit, o ja l'ha ences una altra crida
     const c = this.ctx, bucle = this.senseCostura(b);
+    this.fontMurmuri = []; this.fos = c.createGain(); this.fos.gain.setValueAtTime(0, c.currentTime); this.fos.connect(this.duck);
     // Dues capes desfasades i a velocitats diferents: el bucle no es reconeix i ocupa l'estereo.
     for (const [r, pan, off, g0] of [[1, -0.45, 0, 0.74], [0.93, 0.45, bucle.duration * 0.43, 0.74]]) {
       const s = c.createBufferSource(), g = c.createGain();
       s.buffer = bucle; s.loop = true; s.playbackRate.value = r;
-      g.gain.setValueAtTime(0, c.currentTime);
-      g.gain.linearRampToValueAtTime(g0, c.currentTime + 1.2);
+      g.gain.value = g0;
       s.connect(g);
-      if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(this.duck); }
-      else g.connect(this.duck);
+      if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(this.fos); }
+      else g.connect(this.fos);
       s.start(0, off);
       this.fontMurmuri.push(s);
     }
-    this.atenua();
+    this.fosMurmuri(true); this.atenua();
+  }
+  /** Fos de 0,5 s des del volum que tingui ara; en acabar de baixar, s'atura del tot. */
+  fosMurmuri(si) {
+    clearTimeout(this.idFos);
+    this.fos.gain.setTargetAtTime(si ? 1 : 0, this.ctx.currentTime, 0.1);
+    if (!si) this.idFos = setTimeout(() => {
+      for (const s of this.fontMurmuri) s.stop();
+      this.fos.disconnect(); this.fontMurmuri = this.fos = null;
+    }, 600);
   }
 
   // L'mp3 pot portar silenci a les puntes segons el navegador: les retallem i fonem la cua amb el cap.

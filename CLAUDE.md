@@ -121,8 +121,9 @@ Reglas de oficio:
 
 ## La sala
 
-- `fx/xivarri-bucle` siempre sonando, unos 7 dB por debajo del lloro. Baja un poco (2-3 dB) cuando
-  canta, sube entre partidas y se dispara al picar.
+- El murmullo y los gritos sueltos solo suenan en la partida (juego, comprobacion y premio); en inicio, cartillas y dites, silencio. Lo decide `vesA`, con fundido de 0,5 s.
+- En la partida, `fx/xivarri-bucle` siempre sonando, unos 7 dB por debajo del lloro. Baja un poco (2-3 dB) cuando
+  canta y se dispara al picar.
 - Gritos sueltos al azar cada 15-40 s, sin pisar al lloro y con sentido:
   - `remena` tras 3 numeros parecidos; `pela` tras 2 decenas; `petits` si hace mucho que no sale un 1-9;
   - `dormir` tras 2 petits seguidos; `llit` tras 2 parelles;
@@ -193,6 +194,7 @@ una recarga.
 
 ## Tecnica
 
+- **Commits sin linea `Co-Authored-By`**, ninguno. Push normal a `main`, nunca forzado.
 - Estatico: HTML, CSS y JS sin framework ni build. Que funcione servido por cualquier nginx y sin internet.
 - Web Audio API: un bus para el lloro, otro para la sala y otro para efectos, con compresor suave en la
   salida. El audio arranca tras un gesto del usuario (iOS).

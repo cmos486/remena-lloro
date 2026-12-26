@@ -109,6 +109,8 @@ Formato: que, por que, como cambiarlo.
   La Remei se queda con los del commit del punto 3; lo rehecho despues se descarto.
 - **La Montse es la voz por defecto** y sale la primera. Antes lo fueron la Neus y la Remei. No se guardaba si el lloro era elegido o el de por defecto, asi que
   quien tenga la Remei pasa una sola vez a la Montse; si la vuelve a elegir, se queda. Cualquier otro lloro guardado se respeta. Cambiar: `lloro` en `prefs` (`js/app.js`).
+- **Murmullo solo en la partida.** Hay uno solo (`murmuri(si)` en `js/so.js`): si se vuelve a entrar mientras se apaga, sube el mismo; si se sale mientras se baja,
+  no llega a sonar. Al ir a cartillas a media frase, el lloro la acaba; los gritos sueltos se cortan.
 - **Silenciar** (`prefs.so`): "sense xivarri" quita el murmullo, los gritos al azar y el ruido de mesa entre bolas, y la sala no pide "Remena!".
   Quedan las respuestas, la protesta del principio, el grito de "Canvi de lloro!" y todo lo de la picada, porque contestan a algo. "Tot en silenci" baja la
   salida a cero pero la partida sigue al mismo ritmo; solo vale dentro de la partida, porque en el inicio no hay boton y las muestras se tienen que oir.

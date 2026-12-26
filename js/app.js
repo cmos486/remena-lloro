@@ -60,6 +60,7 @@ const autoMarxa = () => prefs.mode === 'auto' && !P.pausa;
 /** Canvia de pantalla i hi porta el focus: sense aixo el teclat i el lector es queden enlloc. */
 function vesA(pantalla, focus) {
   document.body.dataset.pantalla = pantalla; window.scrollTo(0, 0); apunta(pantalla);
+  so.murmuri(pantalla === 'joc'); if (pantalla !== 'joc') so.callaSolts();      // la sala nomes se sent a la partida
   if (focus) enfoca(focus);
 }
 function enfoca(q) {
@@ -222,7 +223,8 @@ async function remena(val) {
 }
 
 // Entre boles la sala no calla: crits amb sentit, dits i guixes.
-async function potserCrit(val, falta) {
+async function potserCrit(viva, falta) {
+  const val = () => viva() && document.body.dataset.pantalla === 'joc';
   if (prefs.so === 'sense') return;
   const t = ara(), quiet = !autoMarxa();
   if (t < properCrit || t < critActiu) return;
@@ -234,13 +236,13 @@ async function potserCrit(val, falta) {
 
   if (Math.random() < (quiet ? 0.45 : 0.2)) {   // soroll de taula, sense paraules
     const [k, g] = Math.random() < 0.5 ? ['fx/petar-dits', 0.7] : ['fx/pluja-guixes', 0.22];
-    so.toca(k, { bus: 'sala', guany: g, varia: true, encaraVal: val });
+    so.toca(k, { bus: 'sala', guany: g, varia: true, solt: true, encaraVal: val });
     return;
   }
   const c = M.critSolt(dites, P.ordre.slice(0, P.pos), filtre());
   if (!c) return;
-  if (c.dits) so.toca('fx/petar-dits', { bus: 'sala', guany: 0.9, varia: true, encaraVal: val });
-  const s = await respon(c.k, c.text, val, { guany: 0.75 + 0.2 * frac });
+  if (c.dits) so.toca('fx/petar-dits', { bus: 'sala', guany: 0.9, varia: true, solt: true, encaraVal: val });
+  const s = await respon(c.k, c.text, val, { guany: 0.75 + 0.2 * frac, solt: true });
   if (!s) return;
   critViu = s; s.fi.then(() => { if (critViu === s) critViu = null; });
   critActiu = ara() + s.durada * VEL * 1000;
@@ -269,7 +271,7 @@ async function escolta(id) {
   paraMostra();
   const t = nMostra, val = () => t === nMostra, l = quiEs(id);
   escoltant = id; avisa(''); pintaLloros();
-  await so.engega({ murmuri: false });
+  await so.engega();
   while (val() && (cantant || lloroSona())) await pausa(40);      // abans, que acabi la cantada
   for (const k of MOSTRA) {
     if (!val()) return;
@@ -345,6 +347,7 @@ function novaPartida() {
 }
 
 async function entraAlJoc() {
+  const t = ++viu;
   vesA('joc', P.fase === 'comprova' ? '#titolComprova' : '#titolJoc'); pintaSo();
   paraMostra(); actiu = quiEs(prefs.lloro);
   tancaFesta();
@@ -352,6 +355,7 @@ async function entraAlJoc() {
   if (P.pos) escena.mostra(P.ordre[P.pos - 1]);
   pintaPartida();
   await so.engega();
+  if (t !== viu) return;      // mentre arrencava el so s'ha sortit
   so.tensio = P.pos / M.TOTAL; so.atenua();
   pantallaDesperta();
   if (P.fase === 'joc') director();
@@ -693,7 +697,7 @@ let ditesMuntades = false, veuDita = null, nDita = 0;
 async function sonaDita(k, qui) {
   const t = ++nDita;
   veuDita?.atura();
-  await so.engega({ murmuri: false });
+  await so.engega();
   const s = await so.toca(qui === 'lloro' ? veu(k) : k, { bus: qui, guany: qui === 'lloro' ? guanyDe(actiu) : 1, encaraVal: () => t === nDita });
   if (s) veuDita = s;
 }
