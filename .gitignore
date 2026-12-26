@@ -1,0 +1,12 @@
+dist/
+dist-prova/
+models/
+referencia/
+__pycache__/
+.venv/
+.cache/
+.DS_Store
+test-results/
+quinto-lloro.zip
+demo-lloro.mp3
+RESUMEN.md

@@ -1,0 +1,24 @@
+Tercera escolta: 32 frases. El que no surt aqui esta marcat com a BE (15).
+
+VERSIONS TRIADES (8):
+cor/d-un-jutjat: 3
+public/mogui: 1
+cor/paga-nano: 3
+cor/que-begui-a-galet: 1
+cor/que-begui: 2
+cor/que-beguin: 3
+public/pagui2: 3
+cor/tocava-la-trompeta: 1
+
+BONA VEU PERO MAL PRONUNCIADES, per la g (8), cal arreglar-les, no treure-les:
+lloros/cisco/dita-l-aneguet-coix
+lloros/cisco/dita-l-any-que-es-va-acabar-la-guerra
+lloros/cisco/dita-la-gran-enganyifa
+lloros/cisco/dita-la-guerra-civil
+lloros/cisco/dita-la-nostra-guerra
+lloros/montse/dita-l-any-que-es-va-acabar-la-guerra
+lloros/montse/dita-la-guerra-civil
+lloros/montse/dita-la-nostra-guerra
+
+SONA A ROBOT (1):
+lloros/neus/saluda

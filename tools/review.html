@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisió: la sala</title>
+<style>
+body{font:1rem/1.4 system-ui,sans-serif;background:#f7ecd2;color:#221a14;max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0 0 .3em}h2{font-size:1.2rem;margin:1.4em 0 0}ul{list-style:none;padding:0;margin:0}
+li{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;padding:8px;border-bottom:1px solid #cdb581}
+li.sona{background:#ffe08a}b{font-size:1.15rem}small{display:block;color:#5e4d35}
+button{font:inherit;font-weight:650;min-height:44px;padding:0 1em;border:2px solid #12463a;border-radius:8px;background:#12463a;color:#fff;cursor:pointer}
+.nota{display:flex;gap:6px;flex-wrap:wrap}.nota button{background:#fffaf0;color:#12463a}.nota button[aria-pressed=true]{background:#12463a;color:#fff}
+.sons{display:flex;gap:6px}.toca.ara{outline:3px solid #c4301c}
+.nota button.mal[aria-pressed=true]{background:#8e1f10;border-color:#8e1f10}
+:focus-visible{outline:3px solid #c4301c;outline-offset:2px}
+.barra{position:sticky;top:0;background:#f7ecd2;padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:1}
+textarea{width:100%;box-sizing:border-box;height:9em;font:.9rem monospace}
+@media(max-width:640px){li{grid-template-columns:auto 1fr}.nota{grid-column:1/-1}}
+</style></head><body>
+<h1>Sala</h1>
+<p>Només el que s'ha refet. Escolteu-ho i marqueu què tal; on hi ha més d'una versió, trieu-ne una o «Cap». Es desa sol.</p>
+<div class="barra"><button id="tots">Escolta-ho tot seguit</button><button id="copia">Copia el resultat</button><span id="n" role="status"></span></div>
+<main id="l"></main>
+<h2>Resultat</h2><textarea id="t" readonly aria-label="Resultat"></textarea>
+<script>
+const D = /*DADES*/[], CLAU = 'remena.sala./*VERSIO*/', V = { be: 'Bé', no: "No s'entén", robot: 'Sona a robot' };
+const nom = v => V[v] ?? (v === 'cap' ? 'Cap' : 'Versió ' + v);
+const M = JSON.parse(localStorage.getItem(CLAU) || '{}'), a = new Audio(), $ = s => document.querySelector(s), files = [];
+const resultat = () => {
+  const L = v => D.filter(d => M[d.k] === v).map(d => `${d.k}  (${d.text})`), sense = D.filter(d => !M[d.k]).length;
+  const tria = D.filter(d => d.v.length > 1).map(d => `${d.k}: ${M[d.k] ?? 'sense triar'}  (${d.text})`);
+  return `SALA: ${D.length} frases, ${L('be').length} be, ${sense} sense marcar\n\nVERSIONS TRIADES (${tria.length}):\n${tria.join('\n')}\n\nNO S'ENTEN (${L('no').length}):\n${L('no').join('\n')}\n\nSONA A ROBOT (${L('robot').length}):\n${L('robot').join('\n')}\n`;
+};
+const pinta = () => {
+  localStorage.setItem(CLAU, JSON.stringify(M));
+  files.forEach((e, i) => e.querySelectorAll('.nota button').forEach(b => b.setAttribute('aria-pressed', M[D[i].k] === b.dataset.v)));
+  $('#n').textContent = `${Object.keys(M).length} de ${D.length} marcats`; $('#t').value = resultat();
+};
+let seguits = false, i = 0;
+let versio = 0;
+const toca = (n, v = 0) => { i = n; versio = v; files.forEach((e, j) => e.classList.toggle('sona', j === n)); files[n].querySelectorAll('.toca').forEach((b, j) => b.classList.toggle('ara', D[n].v.length > 1 && j === v)); a.src = D[n].v[v]; return a.play(); };
+const para = () => { seguits = false; a.pause(); $('#tots').textContent = 'Continua seguit'; };
+let seccio, ul;
+D.forEach((d, n) => {
+  if (d.seccio !== seccio) { seccio = d.seccio; const h = document.createElement('h2'); h.textContent = seccio; ul = document.createElement('ul'); $('#l').append(h, ul); }
+  const e = document.createElement('li'); e.dataset.k = d.k;
+  e.innerHTML = '<div class="sons"></div><div><b></b><small></small></div><div class="nota" role="group"></div>'; const una = d.v.length < 2;
+  e.querySelector('b').textContent = d.text; e.querySelector('small').textContent = d.k;
+  d.v.forEach((_, v) => {
+    const b = document.createElement('button'); b.className = 'toca'; b.textContent = una ? 'Escolta' : `▶ ${v + 1}`; b.setAttribute('aria-label', `Escolta: ${d.text}${una ? '' : ', versió ' + (v + 1)}`);
+    b.onclick = () => { if (seguits) para(); toca(n, v); }; e.querySelector('.sons').append(b);
+  });
+  for (const v of una ? Object.keys(V) : [...d.v.map((_, j) => String(j + 1)), 'cap']) {
+    const b = document.createElement('button'); b.dataset.v = v; b.textContent = nom(v); if (['no', 'robot', 'cap'].includes(v)) b.classList.add('mal');
+    b.onclick = () => { if (M[d.k] === v) delete M[d.k]; else M[d.k] = v; pinta(); }; e.querySelector('.nota').append(b);
+  }
+  files.push(e); ul.append(e);
+});
+const vista = () => files[i].scrollIntoView({ block: 'center' });
+a.onended = () => setTimeout(() => { if (!seguits) return; if (versio + 1 < D[i].v.length) return toca(i, versio + 1); if (i + 1 >= D.length) { para(); i = 0; return; } toca(i + 1); vista(); }, 900);
+$('#tots').onclick = () => { if (seguits) return para(); seguits = true; $('#tots').textContent = 'Atura'; toca(i); vista(); };
+$('#copia').onclick = async () => { $('#t').select(); try { await navigator.clipboard.writeText($('#t').value); } catch { document.execCommand('copy'); } $('#n').textContent = 'Copiat'; };
+pinta();
+</script></body></html>

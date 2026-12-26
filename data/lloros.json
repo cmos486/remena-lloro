@@ -1,0 +1,122 @@
+[
+ {
+  "id": "montse",
+  "nom": "La Montse",
+  "caracter": "Arrossega les vocals fins que arriba el ressopó.",
+  "salutacio": "Soc la Montse! Qui pica, convida!",
+  "guany": -1.5,
+  "recepta": {
+   "motor": "original",
+   "veu": "O"
+  },
+  "castella": {
+   "veu": "sharvard-d",
+   "to": 1.06
+  },
+  "fixat": true,
+  "noDiu": [
+   "dita-la-guerra-civil",
+   "dita-la-nostra-guerra"
+  ]
+ },
+ {
+  "id": "remei",
+  "nom": "La Remei",
+  "caracter": "Mana a la cuina, a la sala i a la garrafa.",
+  "salutacio": "Soc la Remei! Seieu i calleu, que comencem!",
+  "guany": -0.6,
+  "recepta": {
+   "motor": "matxa",
+   "veu": "emma",
+   "esc": 1.25,
+   "to": 1.0,
+   "eco": 0.06
+  },
+  "castella": {
+   "veu": "sharvard-d",
+   "to": 0.94,
+   "propia": [
+    "dita-er-cinco",
+    "dita-la-ninya-bonita",
+    "dita-el-gato-negro"
+   ]
+  },
+  "fixat": true
+ },
+ {
+  "id": "neus",
+  "nom": "La Neus",
+  "caracter": "Clara i alegre: no se li escapa ni un número.",
+  "salutacio": "Soc la Neus. Guixes a punt!",
+  "guany": 0.0,
+  "recepta": {
+   "motor": "matxa",
+   "veu": "elia",
+   "esc": 1.25,
+   "to": 1.0,
+   "eco": 0.06
+  },
+  "castella": {
+   "veu": "sharvard-d"
+  },
+  "fixat": true
+ },
+ {
+  "id": "ramon",
+  "nom": "En Ramon",
+  "caracter": "Calma de pagès i bigoti de festa. Ningú no l'ha vist córrer mai.",
+  "salutacio": "Bon dia! Soc en Ramon, i jo no tinc pressa!",
+  "guany": 0.9,
+  "recepta": {
+   "motor": "matxa",
+   "veu": "grau",
+   "esc": 1.05,
+   "to": 1.0,
+   "eco": 0.06,
+   "micro": false
+  },
+  "castella": {
+   "veu": "davefx"
+  },
+  "fixat": true
+ },
+ {
+  "id": "cisco",
+  "nom": "L'avi Cisco",
+  "caracter": "Canta cantant, com es feia abans. I el sonotone, al calaix.",
+  "salutacio": "Soc l'avi Cisco! Això ja ho cantava el meu pare!",
+  "guany": -0.9,
+  "recepta": {
+   "motor": "original",
+   "veu": "P"
+  },
+  "castella": {
+   "veu": "davefx",
+   "to": 0.94
+  },
+  "fixat": true,
+  "noDiu": [
+   "dita-la-gran-enganyifa",
+   "dita-la-guerra-civil"
+  ]
+ },
+ {
+  "id": "biel",
+  "nom": "En Biel",
+  "caracter": "Veu de celler: quan canta, tremolen les garrafes.",
+  "salutacio": "Soc en Biel! Agafeu-vos bé a la cadira!",
+  "guany": 1.1,
+  "recepta": {
+   "motor": "matxa",
+   "veu": "greu",
+   "esc": 1.05,
+   "to": 1.0,
+   "eco": 0.06,
+   "micro": false
+  },
+  "castella": {
+   "veu": "sharvard-h"
+  },
+  "fixat": true
+ }
+]

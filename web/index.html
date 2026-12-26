@@ -1,0 +1,260 @@
+<body data-pantalla="inici">
+<main>
+<div class="pantalla" id="inici">
+  <header class="portada">
+    <div class="portada-garrafa" data-garrafa></div>
+    <div>
+      <h1 id="titolInici" tabindex="-1">Remena, lloro!</h1>
+      <p>El quinto de Terrassa, cantat com toca. Vosaltres hi poseu les cartilles i les guixes.</p>
+    </div>
+  </header>
+  <noscript><p class="full">Per jugar cal JavaScript. Les regles, les dites i les cartilles sí que es poden llegir sense: són als enllaços de sota.</p></noscript>
+  <div class="accessos">
+    <button class="boto principal" id="btnJuga">Juga</button>
+    <button class="boto" id="btnCartilles">Imprimeix cartilles</button>
+  </div>
+
+  <section id="continua" class="full" hidden>
+    <p id="continuaText"></p>
+    <button class="boto principal" id="btnContinua">Continua la partida</button>
+  </section>
+
+  <form id="formInici" class="full">
+    <div class="camps">
+      <label class="camp">Jugadors
+        <input id="jugadors" type="number" inputmode="numeric" min="1" max="9999" step="1" value="20" required>
+      </label>
+      <fieldset class="camp">
+        <legend>Aportació per jugador</legend>
+        <div class="tries" id="aportacions">
+          <label><input type="radio" name="aportacio" value="50"><span>0,50 €</span></label>
+          <label><input type="radio" name="aportacio" value="100" checked><span>1 €</span></label>
+          <label><input type="radio" name="aportacio" value="200"><span>2 €</span></label>
+          <label><input type="radio" name="aportacio" value="altra"><span>Altra</span></label>
+          <input id="aportacioAltra" type="number" inputmode="decimal" min="0" max="999" step="0.01" aria-label="Aportació en euros" hidden>
+        </div>
+      </fieldset>
+      <label class="camp">% per a l'entitat
+        <input id="pct" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0" required>
+      </label>
+    </div>
+    <p class="pot"><span>Pot simulat</span> <output id="potInici">20,00 €</output> <span id="potParts"></span>
+      <small>No s'hi mouen diners: només fa el compte.</small></p>
+
+    <label class="commuta"><input type="checkbox" id="familiar"><span><b>Partida familiar</b><small>Sense dites picants, insults ni drogues</small></span></label>
+    <button class="boto principal enorme" id="btnComenca">Comença la partida</button>
+
+    <fieldset class="camp">
+      <legend>Qui fa de lloro?</legend>
+      <div data-tria class="lloros">{{tria}}</div>
+      <p class="avisLloro" role="status"></p>
+      <p class="nota">Són personatges inventats amb veu sintètica, no de persones reals.</p>
+    </fieldset>
+
+    <fieldset class="camp" data-modalitat>{{modalitat}}</fieldset>
+
+    <fieldset class="camp">
+      <legend>Com surten els números</legend>
+      <div class="tries grans" data-mode>
+        <label><input type="radio" name="mode" value="auto"><span><b>Automàtic</b><small>Surten sols</small></span></label>
+        <label><input type="radio" name="mode" value="manual"><span><b>Manual</b><small>Un cada cop que premeu «Següent»</small></span></label>
+      </div>
+    </fieldset>
+    <label class="camp llisca" data-nomes-auto>Una bola cada <output data-valor="interval"></output>
+      <input type="range" data-pref="interval" min="4" max="15" step="1">
+    </label>
+
+    <details class="camp" id="detallFrases">
+      <summary>Frases de la partida <span id="resumFrases"></span></summary>
+      <div data-frases></div>
+    </details>
+
+    <button type="button" class="boto" id="btnDites">Escolta i tria les dites una a una</button>
+
+    <details class="camp" id="detallFonts">
+      <summary>Origen de les frases <span id="resumFonts"></span></summary>
+      <div data-fonts></div>
+    </details>
+
+    <details class="camp">
+      <summary>Volum i altres</summary>
+      <div data-ajustos></div>
+    </details>
+
+  </form>
+
+
+  <section class="full" id="offline" aria-labelledby="titolOffline">
+    <h2 id="titolOffline">Sense internet</h2>
+    <p id="estatOffline" role="status">El so es baixa a mesura que es canta.</p>
+    <button class="boto" id="btnDesa" hidden></button>
+  </section>
+
+  <section class="intro">
+    <h2>Un lloro per al quinto de Nadal</h2>
+    <p>El quinto és el joc de Nadal de Terrassa i d'altres municipis del Vallès: cartilles de paper, guixes per tapar els números i un <b>lloro</b> que els canta amb dites mentre la sala li respon. «Un que és buit!» «El teu cap!»</p>
+    <p>Aquesta pàgina fa de lloro. Poseu el mòbil, l'ordinador o la tele amb el so ben alt, repartiu les cartilles i jugueu: remena la garrafa, canta els 90 números amb dites del quinto de Terrassa i d'altres llocs i, quan algú pica, repassa la caixa. Hi ha sis lloros amb veu sintètica; cap no és una persona real. És gratuït i no cal cap compte.</p>
+    <ul class="targetes">
+      <li><a href="/com-es-juga/">Com es juga al quinto</a> Regles, paraules i com fer servir el lloro.</li>
+      <li><a href="/dites/">Dites del quinto</a> Els 90 números, què respon la sala i d'on ho hem tret.</li>
+      <li><a href="/cartilles/">Cartilles per imprimir</a> De primera veu, de segona o a l'atzar, en A4.</li>
+      <li><a href="/credits/">Crèdits i llicències</a> Veus, lletra i fonts.</li>
+    </ul>
+  </section>
+{{peu}}</div>
+
+<div class="pantalla pagina" id="cartilles">
+  <header>
+    <button class="boto" id="btnTornaCartilles">Torna</button>
+    <h2 class="titol" id="titolCartilles" tabindex="-1">Imprimeix cartilles</h2>
+    <p>Cada cartilla té els números de l'1 al 90, un sol cop, en 6 caixes de 15. Guanya qui omple una caixa sencera.</p>
+  </header>
+{{generador}}
+</div>
+
+<div class="pantalla pagina" id="dites">
+  <header>
+    <button class="boto" id="btnTornaDites">Torna</button>
+    <h2 class="titol" id="titolDites" tabindex="-1">Tria les dites</h2>
+    <label class="cerca">Busca per número o text <input id="cercaDites" type="search" autocomplete="off"></label>
+    <p>El que surt apagat no sonarà: o l'heu tret aquí o a «Frases de la partida», que és la mateixa llista, o no té cap font activa.</p>
+  </header>
+  <p id="capDita" role="status" hidden>No hi ha cap dita amb aquest text.</p>
+  <div id="llistaDites"></div>
+</div>
+
+<div class="pantalla" id="joc">
+  <h2 class="ocult" id="titolJoc" tabindex="-1">La partida</h2>
+  <p class="ocult" id="anunci" role="status"></p>
+  <header class="barra">
+    <span class="dada"><small id="potNom">Pot simulat</small> <b id="potJoc"></b></span>
+    <span class="dada"><small>Boles</small> <b id="comptador">0/90</b></span>
+    <div class="tries compacte" data-mode role="group" aria-label="Mode">
+      <label><input type="radio" name="modeJoc" value="auto"><span>Automàtic</span></label>
+      <label><input type="radio" name="modeJoc" value="manual"><span>Manual</span></label>
+    </div>
+    <button class="boto pla" id="btnAjustos">Ajustos</button>
+  </header>
+
+  <p id="avisSo" role="status" hidden>No es pot baixar el so. La partida segueix: mireu el número a la pantalla.</p>
+
+  <section id="escena" aria-label="Número actual">
+    <ol id="ultimes" aria-label="Últimes boles"></ol>
+    <div id="quiCanta" hidden><img alt=""><span></span></div>
+    <div id="garrafa" data-garrafa></div>
+    <div id="fitxa" class="fitxa" hidden><span id="numero"></span></div>
+    <p id="text" aria-live="polite"></p>
+    <div id="bafarades" aria-hidden="true"></div>
+  </section>
+
+  <section id="cartro">
+    <div id="capComprova">
+      <h2 id="titolComprova" tabindex="-1">Toqueu els números de la caixa</h2> <output id="comptaCaixa">0/15</output>
+      <p id="avisCaixa" role="status"></p>
+      <button class="boto" id="btnSenseVoler">Ha estat sense voler</button>
+    </div>
+    <div id="tauler" role="group" aria-label="Tauler de l'1 al 90"></div>
+  </section>
+
+  <footer class="controls" id="controlsJoc">
+    <button class="boto principal" id="btnSeguent"><span id="txtSeguent">Següent</span><kbd>espai</kbd></button>
+    <button class="boto" id="btnRemena">Remena <kbd>R</kbd></button>
+    <button class="boto" id="btnCanvi"><img alt=""><span>Canvi de lloro! <kbd>L</kbd></span></button>
+    <button class="boto" id="btnDesfes">Desfés <kbd>Z</kbd></button>
+    <button class="boto" id="btnNova">Nova</button>
+    <button class="boto btnSo" title="Canvia el so (M)"></button>
+    <button class="boto picat" id="btnPicat">HAN PICAT! <kbd>H</kbd></button>
+  </footer>
+
+  <footer class="controls" id="controlsComprova">
+    <label class="guanyadors">Guanyadors <input id="guanyadors" type="number" inputmode="numeric" min="1" max="99" value="1"></label>
+    <p id="premiPrevi"></p>
+    <button class="boto btnSo" title="Canvia el so (M)"></button>
+    <button class="boto dolenta" id="btnFalsa">Afaiteu-lo!</button>
+    <button class="boto bona" id="btnBona">És ben bona!</button>
+  </footer>
+</div>
+</main>
+<div id="impressio" aria-hidden="true"></div>
+
+<div id="festa" role="dialog" aria-modal="true" aria-labelledby="festaTitol" aria-describedby="festaImport festaDetall" hidden>
+  <div class="festa-dins">
+    <h2 id="festaTitol" tabindex="-1">És ben bona!</h2>
+    <p id="festaImport"></p>
+    <p id="festaDetall"></p>
+    <button class="boto principal" id="btnSeguim">Seguim, per la plena!</button>
+    <div class="festa-botons">
+      <button class="boto" id="btnEnrere">Torna a la comprovació</button>
+      <button class="boto principal" id="btnFestaNova">Nova partida</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="ajustos" aria-labelledby="titolAjustos">
+  <form method="dialog">
+    <h2 id="titolAjustos">Ajustos</h2>
+    <button type="button" class="boto" id="btnCartillesJoc">Imprimeix cartilles <small>La partida us espera</small></button>
+    <label class="camp llisca" data-nomes-auto>Una bola cada <output data-valor="interval"></output>
+      <input type="range" data-pref="interval" min="4" max="15" step="1">
+    </label>
+    <fieldset class="camp">
+      <legend>Qui fa de lloro?</legend>
+      <div data-tria></div>
+      <p class="avisLloro" role="status"></p>
+    </fieldset>
+    <fieldset class="camp" data-modalitat></fieldset>
+    <div data-ajustos></div>
+    <details class="camp"><summary>Frases de la partida</summary><div data-frases></div></details>
+    <details class="camp"><summary>Origen de les frases</summary><div data-fonts></div></details>
+    <button class="boto principal">Fet</button>
+  </form>
+</dialog>
+
+<dialog id="canvi" aria-labelledby="titolCanvi">
+  <form method="dialog">
+    <h2 id="titolCanvi">Canvi de lloro!</h2>
+    <p>La partida s'espera i després segueix on era.</p>
+    <button type="button" class="boto principal" id="btnAtzar">A l'atzar</button>
+    <div data-tria></div>
+    <p class="avisLloro" role="status"></p>
+    <button class="boto" id="btnMateix"></button>
+  </form>
+</dialog>
+
+<dialog id="confirma" aria-labelledby="titolConfirma">
+  <form method="dialog">
+    <h2 id="titolConfirma">Nova partida?</h2>
+    <p>Es perdran les boles que ja han sortit a la partida que teniu a mitges.</p>
+    <div class="fila">
+      <button class="boto" value="no" autofocus>Segueix jugant</button>
+      <button class="boto dolenta" value="si">Nova partida</button>
+    </div>
+  </form>
+</dialog>
+
+<canvas id="pluja" aria-hidden="true"></canvas>
+
+<template id="tplModalitat">
+  <legend>Modalitat</legend>
+  <div class="tries">
+    <label><input type="radio" data-pref="modalitat" value="terrassa"><span>Terrassa</span></label>
+    <label><input type="radio" data-pref="modalitat" value="valles"><span>Vallès</span></label>
+  </div>
+  <p data-si-modalitat="terrassa">Només es juga a plena: guanya qui omple una caixa sencera de 15 números. És com es juga a Terrassa.</p>
+  <div data-si-modalitat="valles">
+    <p>Primer es canta el quinto, una fila de 5 números de la caixa. Després se segueix, sense treure cap guixa, fins a la plena.</p>
+    <label class="llisca">Per al quinto, <output data-valor="pctQuinto"></output> del pot <input type="range" data-pref="pctQuinto" min="0" max="50" step="5"></label>
+    <p><output data-repartiment></output></p>
+    <p class="nota">El repartiment és cosa nostra: no hem trobat enlloc com es reparteix. Poseu-hi el que feu a casa.</p>
+  </div>
+</template>
+
+<template id="tplAjustos">
+  <label class="camp llisca">Volum del lloro <input type="range" data-pref="volLloro" min="0" max="1.4" step="0.05"></label>
+  <label class="camp llisca">Volum de la sala <input type="range" data-pref="volSala" min="0" max="1.4" step="0.05"></label>
+  <label class="commuta"><input type="checkbox" data-pref="dirNumero"><span>Dir sempre el número després de la dita</span></label>
+  <label class="commuta"><input type="checkbox" data-pref="diuJuguen"><span>Anunciar quants en juguen en començar</span></label>
+  <label class="commuta"><input type="checkbox" data-pref="dreceres"><span>Dreceres de teclat (H, R, L, Z, M i P)</span></label>
+</template>
+
+</body>

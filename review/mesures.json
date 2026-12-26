@@ -1,0 +1,1115 @@
+{
+"lloros/ramon/num-43": {
+"sent": "43",
+"sem": 1.0,
+"prob": 0.577,
+"nota": 0.788,
+"id": "a195f30e20f9"
+},
+"lloros/ramon/dita-parella-de-dosos": {
+"sent": "Pareixen dadosos.",
+"sem": 0.69,
+"prob": 0.244,
+"nota": 0.467,
+"id": "92044eb75e25"
+},
+"lloros/ramon/frase-bona": {
+"sent": "és Ben Holman.",
+"sem": 0.7,
+"prob": 0.037,
+"nota": 0.368,
+"id": "da523586e703"
+},
+"lloros/neus/num-43": {
+"sent": "43",
+"sem": 1.0,
+"prob": 0.53,
+"nota": 0.765,
+"id": "72a221442a51"
+},
+"lloros/neus/dita-parella-de-dosos": {
+"sent": "Marella de Adosos.",
+"sem": 0.897,
+"prob": 0.159,
+"nota": 0.528,
+"id": "b60c0fe87c75"
+},
+"lloros/neus/frase-bona": {
+"sent": "És ben bona.",
+"sem": 1.0,
+"prob": 0.897,
+"nota": 0.949,
+"id": "2f56ee89a121"
+},
+"cor/a-treballar-dilluns": {
+"sent": "a treballar dins.",
+"sem": 0.903,
+"prob": 0.431,
+"nota": 0.667,
+"id": "fc00bcd7e5f7"
+},
+"cor/agafa-l": {
+"sent": "Agafal.",
+"sem": 1.0,
+"prob": 0.557,
+"nota": 0.778,
+"id": "aa8790f48675"
+},
+"cor/alci-s-voste": {
+"sent": "Alsis vostè.",
+"sem": 0.9,
+"prob": 0.268,
+"nota": 0.584,
+"id": "1becc816fb06"
+},
+"cor/alca-t-tu": {
+"sent": "Palsat tu.",
+"sem": 0.8,
+"prob": 0.067,
+"nota": 0.434,
+"id": "130beec12559"
+},
+"cor/amb-cacaolat": {
+"sent": "I'm Cacao Light.",
+"sem": 0.696,
+"prob": 0.053,
+"nota": 0.374,
+"id": "1a14eadbe3f0"
+},
+"cor/amb-folre-i-manilles": {
+"sent": "a full-right màninges,",
+"sem": 0.629,
+"prob": 0.024,
+"nota": 0.326,
+"id": "abd80c383aaf"
+},
+"cor/aquesta-la-tinc": {
+"sent": "Aquesta la tinc.",
+"sem": 1.0,
+"prob": 0.947,
+"nota": 0.974,
+"id": "e93b51569bdb"
+},
+"cor/brut": {
+"sent": "Brut.",
+"sem": 1.0,
+"prob": 0.463,
+"nota": 0.731,
+"id": "c33afef98ccc"
+},
+"cor/bruts-i-fastigosos": {
+"sent": "bogaruts i fastigosos.",
+"sem": 0.914,
+"prob": 0.26,
+"nota": 0.587,
+"id": "6f71b6a5d90d"
+},
+"cor/bum": {
+"sent": "Boom, no és.",
+"sem": 0.364,
+"prob": 0.108,
+"nota": 0.236,
+"id": "0edd86690724"
+},
+"cor/canvia-el-casset": {
+"sent": "Canvia el Q7.",
+"sem": 0.846,
+"prob": 0.199,
+"nota": 0.523,
+"id": "b212ef79a265"
+},
+"cor/cirerer": {
+"sent": "Sirere.",
+"sem": 0.769,
+"prob": 0.012,
+"nota": 0.391,
+"id": "337ece462938"
+},
+"cor/cu": {
+"sent": "Good.",
+"sem": 0.0,
+"prob": 0.001,
+"nota": 0.001,
+"id": "3d12cc10bb4e"
+},
+"cor/cuac-cuac": {
+"sent": "Quack, quack.",
+"sem": 0.667,
+"prob": 0.303,
+"nota": 0.485,
+"id": "d4602404f78f"
+},
+"cor/cua-cua": {
+"sent": "Qua, qua.",
+"sem": 0.667,
+"prob": 0.279,
+"nota": 0.473,
+"id": "1ca665f6e6eb"
+},
+"cor/d-ous-per-la-nena": {
+"sent": "d'aigua el parlamento.",
+"sem": 0.516,
+"prob": 0.065,
+"nota": 0.291,
+"id": "53fc6b96e766"
+},
+"cor/d-un-jutjat": {
+"sent": "Donjutjat.",
+"sem": 0.889,
+"prob": 0.424,
+"nota": 0.656,
+"id": "38b0cd6fca4b"
+},
+"cor/de-mossos": {
+"sent": "de mosos.",
+"sem": 0.933,
+"prob": 0.192,
+"nota": 0.563,
+"id": "caf71e6b295b"
+},
+"cor/de-nadal": {
+"sent": "de Nadal.",
+"sem": 1.0,
+"prob": 0.533,
+"nota": 0.767,
+"id": "befe2ed6a5e3"
+},
+"cor/de-grisos": {
+"sent": "de grisos",
+"sem": 1.0,
+"prob": 0.459,
+"nota": 0.729,
+"id": "4b796da305fe"
+},
+"cor/de-pals-a-l-esquena": {
+"sent": "de pals a l'esquern.",
+"sem": 0.933,
+"prob": 0.509,
+"nota": 0.721,
+"id": "5df95ad03642"
+},
+"cor/de-polvos-a-la-nena": {
+"sent": "de pombo, salenéme.",
+"sem": 0.667,
+"prob": 0.19,
+"nota": 0.428,
+"id": "0c92356cfd74"
+},
+"cor/el-barca": {
+"sent": "al Barça",
+"sem": 0.857,
+"prob": 0.559,
+"nota": 0.708,
+"id": "44e6af62a0d9"
+},
+"cor/el-deu-que-t-aguanta": {
+"sent": "El Déu quita aguanta.",
+"sem": 0.909,
+"prob": 0.598,
+"nota": 0.753,
+"id": "f45e5d8ea429"
+},
+"cor/el-naranjito": {
+"sent": "el naranjito",
+"sem": 1.0,
+"prob": 0.686,
+"nota": 0.843,
+"id": "2a29fbb883b2"
+},
+"cor/el-reial-madrid": {
+"sent": "El Real Madrid.",
+"sem": 0.96,
+"prob": 0.232,
+"nota": 0.596,
+"id": "e82ad4112eb0"
+},
+"cor/el-licor": {
+"sent": "El licor.",
+"sem": 1.0,
+"prob": 0.883,
+"nota": 0.942,
+"id": "5256c1b86c8d"
+},
+"cor/el-meu-cotxe": {
+"sent": "el meu cotxe.",
+"sem": 1.0,
+"prob": 0.726,
+"nota": 0.863,
+"id": "04fca86ee717"
+},
+"cor/el-que-t-aguanta": {
+"sent": "El que te aguanta.",
+"sem": 0.963,
+"prob": 0.581,
+"nota": 0.772,
+"id": "53012d0d2a6a"
+},
+"cor/el-quinto": {
+"sent": "El quinto.",
+"sem": 1.0,
+"prob": 0.682,
+"nota": 0.841,
+"id": "60a03c12ca88"
+},
+"cor/el-teu-cap": {
+"sent": "al teu cap.",
+"sem": 0.875,
+"prob": 0.513,
+"nota": 0.694,
+"id": "15c0d29a375d"
+},
+"cor/el-teu-llit": {
+"sent": "El teu llibre.",
+"sem": 0.8,
+"prob": 0.71,
+"nota": 0.755,
+"id": "fb2a4c1fc66f"
+},
+"cor/els-collons-dels-pagesos": {
+"sent": "Els collons dels pagesos.",
+"sem": 1.0,
+"prob": 0.847,
+"nota": 0.924,
+"id": "78271a183f64"
+},
+"cor/els-musics": {
+"sent": "els múixics",
+"sem": 0.842,
+"prob": 0.218,
+"nota": 0.53,
+"id": "e8548337a95b"
+},
+"cor/els-teus-calcotets": {
+"sent": "Els teus calçotets.",
+"sem": 1.0,
+"prob": 0.871,
+"nota": 0.936,
+"id": "ab447333aef3"
+},
+"cor/els-teus-cataplins": {
+"sent": "els teus catablirs.",
+"sem": 0.875,
+"prob": 0.623,
+"nota": 0.749,
+"id": "a177609c68c3"
+},
+"cor/encara-no-s-ha-acabat": {
+"sent": "encara no s'ha acabar.",
+"sem": 0.941,
+"prob": 0.691,
+"nota": 0.816,
+"id": "40f8622b0c3f"
+},
+"cor/esmorza": {
+"sent": "Esmorza.",
+"sem": 1.0,
+"prob": 0.75,
+"nota": 0.875,
+"id": "6705d22c686a"
+},
+"cor/ets-un-pes": {
+"sent": "Ets un peix.",
+"sem": 0.824,
+"prob": 0.683,
+"nota": 0.753,
+"id": "f900d7a7fa6a"
+},
+"cor/guapa": {
+"sent": "Guapa.",
+"sem": 1.0,
+"prob": 0.579,
+"nota": 0.79,
+"id": "21a2b21de902"
+},
+"cor/has-fet-tard": {
+"sent": "has fet tard.",
+"sem": 1.0,
+"prob": 0.537,
+"nota": 0.768,
+"id": "00a3a29b351c"
+},
+"cor/i-la-mare-de-deu-de-togores": {
+"sent": "i la mare de deudit obores.",
+"sem": 0.905,
+"prob": 0.306,
+"nota": 0.605,
+"id": "d11cd19d0ac9"
+},
+"cor/i-seu": {
+"sent": "i seu.",
+"sem": 1.0,
+"prob": 0.453,
+"nota": 0.726,
+"id": "5a38ce5f6f41"
+},
+"cor/i-una-gamba": {
+"sent": "i una ganda.",
+"sem": 0.778,
+"prob": 0.459,
+"nota": 0.618,
+"id": "cb5fd1c2a0ca"
+},
+"cor/ie-ie": {
+"sent": "Ie, ie.",
+"sem": 1.0,
+"prob": 0.467,
+"nota": 0.733,
+"id": "4ee0068c4771"
+},
+"cor/ja-era-hora": {
+"sent": "Jaida Ola.",
+"sem": 0.588,
+"prob": 0.296,
+"nota": 0.442,
+"id": "a082d85d781f"
+},
+"cor/l-edat-de-crist": {
+"sent": "L'edat de Cris.",
+"sem": 0.957,
+"prob": 0.556,
+"nota": 0.756,
+"id": "699ec6bd724e"
+},
+"cor/la-fava-et-canta": {
+"sent": "La fava canta.",
+"sem": 0.917,
+"prob": 0.452,
+"nota": 0.684,
+"id": "fdcaedd95e67"
+},
+"cor/la-ninya-bonita": {
+"sent": "La niña bonita.",
+"sem": 1.0,
+"prob": 0.769,
+"nota": 0.884,
+"id": "07d7954eb627"
+},
+"cor/la-teva": {
+"sent": "La teiba.",
+"sem": 0.769,
+"prob": 0.378,
+"nota": 0.574,
+"id": "e0a000705986"
+},
+"cor/les-mamelles-de-la-paula": {
+"sent": "Les Mamelles de la Paula.",
+"sem": 1.0,
+"prob": 0.685,
+"nota": 0.842,
+"id": "fd9897a3995a"
+},
+"cor/llepa-llepa": {
+"sent": "Lepa, llepa.",
+"sem": 0.947,
+"prob": 0.563,
+"nota": 0.755,
+"id": "fbfd68ff4877"
+},
+"cor/malament": {
+"sent": "Malament.",
+"sem": 1.0,
+"prob": 0.707,
+"nota": 0.854,
+"id": "6b51ba9b1211"
+},
+"cor/marrano": {
+"sent": "Marjanos",
+"sem": 0.8,
+"prob": 0.133,
+"nota": 0.467,
+"id": "536416ba3ddc"
+},
+"cor/mentider": {
+"sent": "Mantide.",
+"sem": 0.8,
+"prob": 0.048,
+"nota": 0.424,
+"id": "d432fda489ba"
+},
+"cor/miau": {
+"sent": "Miau!",
+"sem": 1.0,
+"prob": 0.194,
+"nota": 0.597,
+"id": "4fbf6e7cf41e"
+},
+"cor/moca-t": {
+"sent": "Mokat",
+"sem": 0.8,
+"prob": 0.034,
+"nota": 0.417,
+"id": "d936151f43f7"
+},
+"cor/montilla": {
+"sent": "Montilla",
+"sem": 1.0,
+"prob": 0.479,
+"nota": 0.74,
+"id": "93ae3a1ffb2d"
+},
+"cor/nadal": {
+"sent": "Nadal.",
+"sem": 1.0,
+"prob": 0.667,
+"nota": 0.833,
+"id": "f89a8d349bcb"
+},
+"cor/nadal-nadal-nadal": {
+"sent": "Nadal, Nadal, Nadal.",
+"sem": 1.0,
+"prob": 0.855,
+"nota": 0.928,
+"id": "6323629afae5"
+},
+"cor/no-venta": {
+"sent": "90.",
+"sem": 0.714,
+"prob": 0.242,
+"nota": 0.478,
+"id": "668f1bb0e2bb"
+},
+"cor/notxe-buena": {
+"sent": "Nochebuena.",
+"sem": 1.0,
+"prob": 0.424,
+"nota": 0.712,
+"id": "a2ff5ea4b048"
+},
+"cor/omple-l": {
+"sent": "on pleu.",
+"sem": 0.667,
+"prob": 0.051,
+"nota": 0.359,
+"id": "e5169669a64b"
+},
+"cor/paga-nano": {
+"sent": "Paga un año.",
+"sem": 0.941,
+"prob": 0.103,
+"nota": 0.522,
+"id": "df4aa605fa6e"
+},
+"cor/pelada-la-tinc": {
+"sent": "Balada Latina",
+"sem": 0.75,
+"prob": 0.034,
+"nota": 0.392,
+"id": "09aa3a3e68e2"
+},
+"cor/picare": {
+"sent": "Picaré.",
+"sem": 1.0,
+"prob": 0.675,
+"nota": 0.838,
+"id": "db031f8c2cfd"
+},
+"cor/que-begui": {
+"sent": "Cabequins!",
+"sem": 0.471,
+"prob": 0.09,
+"nota": 0.28,
+"id": "1668bbf6efbc"
+},
+"cor/que-beguin": {
+"sent": "que veïn.",
+"sem": 0.75,
+"prob": 0.067,
+"nota": 0.409,
+"id": "8af18b8440c9"
+},
+"cor/que-maca-la-tinc": {
+"sent": "Camaca Latín",
+"sem": 0.75,
+"prob": 0.081,
+"nota": 0.416,
+"id": "43082c57a0e1"
+},
+"cor/que-n-ets-de-gos": {
+"sent": "que nets de gos.",
+"sem": 1.0,
+"prob": 0.322,
+"nota": 0.661,
+"id": "341a0d406a85"
+},
+"cor/quina-pudor": {
+"sent": "Quina pudo?",
+"sem": 0.947,
+"prob": 0.242,
+"nota": 0.595,
+"id": "6177c65544bf"
+},
+"cor/que-disse": {
+"sent": "Què dixa?",
+"sem": 0.667,
+"prob": 0.246,
+"nota": 0.457,
+"id": "c63342933206"
+},
+"cor/que-diuuus": {
+"sent": "Que dius?",
+"sem": 0.875,
+"prob": 0.035,
+"nota": 0.455,
+"id": "b27467fc18a2"
+},
+"cor/remena-be": {
+"sent": "Remena bé.",
+"sem": 1.0,
+"prob": 0.683,
+"nota": 0.841,
+"id": "3dc2fbb6d560"
+},
+"cor/s-assenta": {
+"sent": "60",
+"sem": 0.625,
+"prob": 0.078,
+"nota": 0.352,
+"id": "841077684ae5"
+},
+"cor/sant-esteve": {
+"sent": "Santa Esteva",
+"sem": 0.857,
+"prob": 0.328,
+"nota": 0.593,
+"id": "48cd6e8ec348"
+},
+"cor/sants-innocents": {
+"sent": "Sans innocents.",
+"sem": 0.963,
+"prob": 0.389,
+"nota": 0.676,
+"id": "da5a83c573e6"
+},
+"cor/sense-folre": {
+"sent": "Sense fulvra.",
+"sem": 0.762,
+"prob": 0.265,
+"nota": 0.514,
+"id": "7f5d088d5cdd"
+},
+"cor/tarugo": {
+"sent": "¿Tarú?",
+"sem": 0.8,
+"prob": 0.026,
+"nota": 0.413,
+"id": "809f682eee76"
+},
+"cor/tira-t-un-pet": {
+"sent": "Tira't un pet.",
+"sem": 1.0,
+"prob": 0.74,
+"nota": 0.87,
+"id": "c76e55fbd754"
+},
+"cor/toca-el-dos": {
+"sent": "Toca el dos.",
+"sem": 1.0,
+"prob": 0.522,
+"nota": 0.761,
+"id": "0d1c629dff59"
+},
+"cor/toca-m-un-ou": {
+"sent": "Toca'm nou.",
+"sem": 0.941,
+"prob": 0.141,
+"nota": 0.541,
+"id": "b20142280680"
+},
+"cor/tocava-la-trompeta": {
+"sent": "tocava la trompeta.",
+"sem": 1.0,
+"prob": 0.656,
+"nota": 0.828,
+"id": "9ed0753c1f44"
+},
+"cor/todo-el-mundo-al-suelo": {
+"sent": "todo alrededor del suelo",
+"sem": 0.667,
+"prob": 0.289,
+"nota": 0.478,
+"id": "3e9372316c74"
+},
+"cor/tres-quatre": {
+"sent": "3, 4...",
+"sem": 1.0,
+"prob": 0.495,
+"nota": 0.748,
+"id": "e6c8354f71c9"
+},
+"cor/tu-me-las-ves": {
+"sent": "Tú me las ves",
+"sem": 1.0,
+"prob": 0.543,
+"nota": 0.771,
+"id": "1ae9e607728e"
+},
+"cor/tocame-el-txotxo": {
+"sent": "Tócame el chocho.",
+"sem": 1.0,
+"prob": 0.874,
+"nota": 0.937,
+"id": "1a25f950f458"
+},
+"cor/ves-per-on": {
+"sent": "Vesparon.",
+"sem": 0.875,
+"prob": 0.149,
+"nota": 0.512,
+"id": "623b7fbc9d59"
+},
+"cor/ves-que-vinc": {
+"sent": "Nes que vinca.",
+"sem": 0.857,
+"prob": 0.387,
+"nota": 0.622,
+"id": "8adc26ad3a22"
+},
+"cor/vicentet": {
+"sent": "Vicentet",
+"sem": 1.0,
+"prob": 0.662,
+"nota": 0.831,
+"id": "6424fce7a645"
+},
+"cor/volem-un-cubata": {
+"sent": "Bulemon cubaca.",
+"sem": 0.692,
+"prob": 0.528,
+"nota": 0.61,
+"id": "45399ddf1526"
+},
+"cor/volem-xocolata": {
+"sent": "Volem xocolata.",
+"sem": 1.0,
+"prob": 0.584,
+"nota": 0.792,
+"id": "5a5972508a73"
+},
+"public/pagui": {
+"sent": "Que se li paga?",
+"sem": 0.87,
+"prob": 0.314,
+"nota": 0.592,
+"id": "15fdefae59df"
+},
+"public/afaiteu": {
+"sent": "Afaiteu-lo.",
+"sem": 1.0,
+"prob": 0.516,
+"nota": 0.758,
+"id": "a4d1c3b1fb73"
+},
+"public/remena": {
+"sent": "Tremena.",
+"sem": 0.923,
+"prob": 0.115,
+"nota": 0.519,
+"id": "7785283ba9e0"
+},
+"public/tirame": {
+"sent": "dirà mala.",
+"sem": 0.75,
+"prob": 0.097,
+"nota": 0.423,
+"id": "9aeb5f86ca66"
+},
+"public/digame": {
+"sent": "Dígamela.",
+"sem": 1.0,
+"prob": 0.206,
+"nota": 0.603,
+"id": "59475c63a94b"
+},
+"public/pela": {
+"sent": "Pela, pela.",
+"sem": 1.0,
+"prob": 0.516,
+"nota": 0.758,
+"id": "6be362df9d5a"
+},
+"public/petits": {
+"sent": "i els petits.",
+"sem": 1.0,
+"prob": 0.433,
+"nota": 0.716,
+"id": "3e4b3f868d3c"
+},
+"public/dormir": {
+"sent": "petits, a dormir.",
+"sem": 1.0,
+"prob": 0.521,
+"nota": 0.761,
+"id": "b01d0104c47f"
+},
+"public/llit": {
+"sent": "Parellers al llit.",
+"sem": 0.966,
+"prob": 0.604,
+"nota": 0.785,
+"id": "b708d0d5dc9a"
+},
+"public/canvi": {
+"sent": "Camí de lloro.",
+"sem": 0.87,
+"prob": 0.292,
+"nota": 0.581,
+"id": "fa9cedcc381c"
+},
+"public/adormo": {
+"sent": "Camadorm.",
+"sem": 0.667,
+"prob": 0.223,
+"nota": 0.445,
+"id": "662838cbe9dd"
+},
+"public/canya": {
+"sent": "Fodni camí.",
+"sem": 0.526,
+"prob": 0.016,
+"nota": 0.271,
+"id": "8dfe157ea4a4"
+},
+"public/mogui": {
+"sent": "Not martyrs.",
+"sem": 0.5,
+"prob": 0.016,
+"nota": 0.258,
+"id": "4fc04b188290"
+},
+"public/pico": {
+"sent": "Pico.",
+"sem": 1.0,
+"prob": 0.486,
+"nota": 0.743,
+"id": "e62270e59d8c"
+},
+"public/busca": {
+"sent": "Búscamela.",
+"sem": 1.0,
+"prob": 0.298,
+"nota": 0.649,
+"id": "13d53053dbd9"
+},
+"public/unapetita": {
+"sent": "una d'apatita.",
+"sem": 0.818,
+"prob": 0.234,
+"nota": 0.526,
+"id": "2fbb019ab1b3"
+},
+"cor/mil-2": {
+"sent": "Min dos.",
+"sem": 0.833,
+"prob": 0.232,
+"nota": 0.532,
+"id": "919254382eb2"
+},
+"cor/mil-3": {
+"sent": "1.003",
+"sem": 0.0,
+"prob": 0.362,
+"nota": 0.181,
+"id": "bb308074fef7"
+},
+"cor/mil-5": {
+"sent": "Miu ensina.",
+"sem": 0.5,
+"prob": 0.128,
+"nota": 0.314,
+"id": "1cfac4b03a8e"
+},
+"cor/mil-6": {
+"sent": "Mil sis.",
+"sem": 1.0,
+"prob": 0.366,
+"nota": 0.683,
+"id": "2f46725a0989"
+},
+"cor/mil-7": {
+"sent": "1.100",
+"sem": 0.0,
+"prob": 0.253,
+"nota": 0.127,
+"id": "ddf1c315d572"
+},
+"cor/mil-8": {
+"sent": "Mil boit.",
+"sem": 0.714,
+"prob": 0.177,
+"nota": 0.446,
+"id": "1a2b4da4b3f2"
+},
+"cor/mil-9": {
+"sent": "Milno.",
+"sem": 0.909,
+"prob": 0.204,
+"nota": 0.557,
+"id": "63f9fcfa7c41"
+},
+"cor/20-mil": {
+"sent": "Binc mil.",
+"sem": 0.714,
+"prob": 0.11,
+"nota": 0.412,
+"id": "54e477ee64ff"
+},
+"cor/30-mil": {
+"sent": "30.000",
+"sem": 0.667,
+"prob": 0.261,
+"nota": 0.464,
+"id": "f7d093313679"
+},
+"cor/40-mil": {
+"sent": "40.000.",
+"sem": 0.727,
+"prob": 0.446,
+"nota": 0.587,
+"id": "91106413a38b"
+},
+"cor/50-mil": {
+"sent": "50.000",
+"sem": 0.75,
+"prob": 0.411,
+"nota": 0.58,
+"id": "f388c0cd2a31"
+},
+"cor/60-mil": {
+"sent": "60.000",
+"sem": 0.727,
+"prob": 0.587,
+"nota": 0.657,
+"id": "e417dc2e0857"
+},
+"cor/70-mil": {
+"sent": "70.000",
+"sem": 0.7,
+"prob": 0.49,
+"nota": 0.595,
+"id": "5356ec55bfaf"
+},
+"lloros/ramon/dita-les-ulleres-de-la-paula": {
+"sent": "Les ulleres de la pauma.",
+"sem": 0.947,
+"prob": 0.474,
+"nota": 0.711,
+"id": "0fb2e318f9c6"
+},
+"lloros/neus/dita-les-ulleres-de-la-paula": {
+"sent": "Les ulleres de la Paula.",
+"sem": 1.0,
+"prob": 0.917,
+"nota": 0.958,
+"id": "207e8f024b56"
+},
+"cor/agafa-un-cagarro-i-esmorza": {
+"sent": "Agafa un kagaro i esmorja.",
+"sem": 0.884,
+"prob": 0.522,
+"nota": 0.703,
+"id": "8db7f6f20e05"
+},
+"cor/aquest-no-el-tinc": {
+"sent": "Aquest no el tinc.",
+"sem": 1.0,
+"prob": 0.826,
+"nota": 0.913,
+"id": "b47b44061917"
+},
+"cor/co": {
+"sent": "Ko.",
+"sem": 0.5,
+"prob": 0.081,
+"nota": 0.291,
+"id": "25c46b512718"
+},
+"cor/d-ous-a-l-esquena": {
+"sent": "Dos a l'esquena.",
+"sem": 0.96,
+"prob": 0.466,
+"nota": 0.713,
+"id": "2d5a4d730972"
+},
+"cor/de-polvets-a-la-nena": {
+"sent": "de polvets a l'anema.",
+"sem": 0.938,
+"prob": 0.552,
+"nota": 0.745,
+"id": "315acfcdcd7e"
+},
+"cor/el-teu-canut": {
+"sent": "el teu canut",
+"sem": 1.0,
+"prob": 0.407,
+"nota": 0.704,
+"id": "2f3c04012389"
+},
+"cor/el-teu-i-el-meu": {
+"sent": "el teu i el vent.",
+"sem": 0.783,
+"prob": 0.496,
+"nota": 0.639,
+"id": "e310c6462155"
+},
+"cor/els-innocents": {
+"sent": "Els innocents.",
+"sem": 1.0,
+"prob": 0.48,
+"nota": 0.74,
+"id": "d25df8631dc4"
+},
+"cor/i-la-mare-que-el-va-parir": {
+"sent": "i la mare que el va parir.",
+"sem": 1.0,
+"prob": 0.813,
+"nota": 0.906,
+"id": "ef1803d4d6e0"
+},
+"cor/jo": {
+"sent": "Jo.",
+"sem": 1.0,
+"prob": 0.437,
+"nota": 0.719,
+"id": "ab3762f96713"
+},
+"cor/la-revetlla": {
+"sent": "La Ravegne.",
+"sem": 0.526,
+"prob": 0.043,
+"nota": 0.284,
+"id": "75cc839691dd"
+},
+"cor/per-estrenar": {
+"sent": "Parastrana.",
+"sem": 0.667,
+"prob": 0.05,
+"nota": 0.358,
+"id": "97322f676399"
+},
+"cor/quaranta-tres": {
+"sent": "43",
+"sem": 1.0,
+"prob": 0.436,
+"nota": 0.718,
+"id": "bbedb081c134"
+},
+"cor/que-begui-a-galet": {
+"sent": "Cà veig i a calent.",
+"sem": 0.571,
+"prob": 0.158,
+"nota": 0.365,
+"id": "57411b7df374"
+},
+"public/pagui2": {
+"sent": "Que li paguin?",
+"sem": 1.0,
+"prob": 0.397,
+"nota": 0.699,
+"id": "03f0906afa8d"
+},
+"public/maneja": {
+"sent": "Maneja, maneja.",
+"sem": 0.667,
+"prob": 0.517,
+"nota": 0.592,
+"id": "d113f51f1ae0"
+},
+"public/mesgent": {
+"sent": "Som més.",
+"sem": 1.0,
+"prob": 0.647,
+"nota": 0.823,
+"id": "0e8fefdb7cf2"
+},
+"public/tornahi": {
+"sent": "Torna i acunta.",
+"sem": 0.741,
+"prob": 0.197,
+"nota": 0.469,
+"id": "3b2ab36c1276"
+},
+"lloros/neus/saluda": {
+"sent": "Sopla neus. Guixes a punt.",
+"sem": 0.95,
+"prob": 0.401,
+"nota": 0.676,
+"id": "c41d790c8249"
+},
+"lloros/ramon/saluda": {
+"sent": "Bon dia, soc en Ramon i jo no tinc pressa.",
+"sem": 1.0,
+"prob": 0.678,
+"nota": 0.839,
+"id": "f04560505e10"
+},
+"lloros/cisco/dita-un-aneguet": {
+"sent": "Ohne una gas",
+"sem": 0.421,
+"prob": 0.037,
+"nota": 0.229,
+"id": "b837c6b9637e"
+},
+"lloros/cisco/dita-l-aneguet-coix": {
+"sent": "Ho emiget corx.",
+"sem": 0.583,
+"prob": 0.026,
+"nota": 0.305,
+"id": "b0434e841015"
+},
+"lloros/cisco/dita-la-nostra-guerra": {
+"sent": "la nostra ja vorrà.",
+"sem": 0.759,
+"prob": 0.074,
+"nota": 0.416,
+"id": "00f8e16c8f84"
+},
+"lloros/cisco/dita-l-any-que-es-va-acabar-la-guerra": {
+"sent": "l'any que es va acabar la gent.",
+"sem": 0.875,
+"prob": 0.314,
+"nota": 0.595,
+"id": "930dadf830ec"
+},
+"lloros/montse/dita-l-any-que-es-va-acabar-la-guerra": {
+"sent": "L'any que es va, que bona gel.",
+"sem": 0.609,
+"prob": 0.166,
+"nota": 0.388,
+"id": "e6f12efb105c"
+},
+"lloros/biel/saluda": {
+"sent": "Sóc en Biel, a la feu-vos bé a la cadira.",
+"sem": 0.966,
+"prob": 0.54,
+"nota": 0.753,
+"id": "4247d149345f"
+},
+"lloros/biel/num-43": {
+"sent": "43",
+"sem": 1.0,
+"prob": 0.36,
+"nota": 0.68,
+"id": "e39e0592329a"
+},
+"lloros/biel/dita-parella-de-dosos": {
+"sent": "Parella de dos os.",
+"sem": 1.0,
+"prob": 0.676,
+"nota": 0.838,
+"id": "8be8ed2fead3"
+},
+"lloros/biel/dita-les-ulleres-de-la-paula": {
+"sent": "Les ulleres de la Paula.",
+"sem": 1.0,
+"prob": 0.877,
+"nota": 0.939,
+"id": "32938fe94cde"
+},
+"lloros/biel/frase-bona": {
+"sent": "És ben bona.",
+"sem": 1.0,
+"prob": 0.781,
+"nota": 0.891,
+"id": "57847c81fd2f"
+}
+}

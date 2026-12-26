@@ -1,0 +1,37 @@
+Segona escolta de la sala: 76 frases. El que no surt aqui esta marcat com a BE (48).
+
+VERSIONS TRIADES (9):
+cor/de-polvos-a-la-nena: 2
+cor/el-meu-cotxe: 2
+cor/el-teu-cap: 3
+cor/marrano: 2
+cor/notxe-buena: 1
+cor/sant-esteve: 2
+cor/tarugo: 3
+cor/todo-el-mundo-al-suelo: 2
+cor/tres-quatre: 2
+
+BONA VEU PERO MAL PRONUNCIADES (7), cal arreglar-les, no treure-les:
+public/mogui
+public/pagui2
+cor/d-un-jutjat
+cor/paga-nano
+cor/que-begui-a-galet
+cor/que-begui
+cor/que-beguin
+
+NO S'ENTEN (1):
+public/remenanena
+
+SONA A ROBOT (11):
+lloros/remei/dita-arriba-y-abajo
+lloros/remei/dita-butano
+lloros/remei/dita-el-naranjito
+lloros/remei/dita-setenta-i-otxo
+lloros/remei/dita-sincuenta-al-pato
+cor/que-es-tapi
+cor/sics-seven
+cor/te-ve-tres
+cor/tocava-la-trompeta
+cor/trempa-trempa
+cor/80-mil

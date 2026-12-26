@@ -1,0 +1,16 @@
+SALA: 9 frases, 0 be, 0 sense marcar
+
+VERSIONS TRIADES (9):
+lloros/cisco/dita-l-aneguet-coix: 1  (L'aneguet coix!)
+lloros/cisco/dita-l-any-que-es-va-acabar-la-guerra: 1  (L'any que es va acabar la guerra!)
+lloros/montse/dita-l-any-que-es-va-acabar-la-guerra: 2  (L'any que es va acabar la guerra!)
+lloros/cisco/dita-la-gran-enganyifa: cap  (La gran enganyifa!)
+lloros/cisco/dita-la-guerra-civil: cap  (La guerra civil!)
+lloros/montse/dita-la-guerra-civil: cap  (La guerra civil!)
+lloros/cisco/dita-la-nostra-guerra: 2  (La nostra guerra!)
+lloros/montse/dita-la-nostra-guerra: cap  (La nostra guerra!)
+lloros/neus/saluda: 2  (Soc la Neus. Guixes a punt!)
+
+NO S'ENTEN (0):
+
+SONA A ROBOT (0):

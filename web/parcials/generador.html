@@ -1,0 +1,13 @@
+  <form class="full" id="formCartilles">
+    <fieldset class="camp"><legend>Com van ordenats els números?</legend><div id="tipusCartilla">{{tipus}}</div></fieldset>
+    <fieldset class="camp"><legend>Format</legend><div id="formatCartilla" class="opcions"></div></fieldset>
+    <div class="camp fila dalt">
+      <label>Quantes cartilles <input type="number" id="nCartilles" min="1" max="100" step="1" value="20" inputmode="numeric" required></label>
+      <fieldset class="camp"><legend>Per full A4</legend><div class="tries" id="perFullCartilla"></div></fieldset>
+    </div>
+    <fieldset class="camp"><legend>Estil</legend><div id="estilCartilla" class="opcions"></div></fieldset>
+    <div class="camp"><p id="titolMostra">Així sortirà el primer full</p><div id="mostraCartilla"></div></div>
+    <p id="fullsCartilles" role="status"></p>
+    <button class="boto principal" id="btnImprimeix">Imprimeix</button>
+    <p>Mida A4 i escala 100 %. Al diàleg de la impressora també es poden desar en PDF. Cada vegada surten cartilles noves.</p>
+  </form>

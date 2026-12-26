@@ -1,0 +1,886 @@
+{
+ "nota": "'veu'/'respostaVeu' = grafia que llegeix el TTS quan difereix de la pantalla. '@iu' i '@fiufiu' son efectes, no text. 'fonts': on s'ha llegit la parella cantada + resposta (si no hi ha resposta, la cantada); si la font nomes dona la resposta, val per al numero cantat. 'sense-font': no s'ha trobat. 'app': frase d'ofici, sempre activa. 'mil': 'mil vuit!', 'trenta mil!'. 'delicades': frases que es poden treure una a una a la pantalla d'inici; es filtren per text allà on surtin (cantada, resposta, terminacions, public). 'idioma'/'respostaIdioma': 'es' = es genera amb una veu espanyola a partir del text de pantalla.",
+ "fonts": [
+  {"id": "records", "nom": "Records de Terrassa: diàlegs del quinto", "curt": "Records: diàlegs", "url": "https://recordsdeterrassa.wordpress.com/2010/01/02/dialegs-del-quinto/", "zona": "Terrassa", "any": 2010},
+  {"id": "records1", "nom": "Records de Terrassa: el joc del quinto (1a part)", "curt": "Records: 1a part", "url": "https://recordsdeterrassa.wordpress.com/2009/12/31/el-joc-del-quinto/", "zona": "Terrassa", "any": 2009},
+  {"id": "records3", "nom": "Records de Terrassa: el joc del quinto (3a part)", "curt": "Records: 3a part", "url": "https://recordsdeterrassa.wordpress.com/2010/01/13/el-joc-del-quinto-3%c2%aa-part/", "zona": "Terrassa", "any": 2010},
+  {"id": "recordsamics", "nom": "Records de Terrassa: el quinto al Cor dels Amics", "curt": "Records: Cor dels Amics", "url": "https://recordsdeterrassa.wordpress.com/2014/01/04/el-joc-del-quinto-al-cor-dels-amics/", "zona": "Terrassa", "any": 2014},
+  {"id": "comentaris", "nom": "Records de Terrassa: comentaris de lectors", "curt": "Records: comentaris", "url": "https://recordsdeterrassa.wordpress.com/2010/01/02/dialegs-del-quinto/#comments", "zona": "Terrassa", "any": 2010, "comentari": true},
+  {"id": "torre", "nom": "La Torre del Palau", "curt": "La Torre del Palau", "url": "https://naciodigital.cat/latorredelpalau/societat/les-rimes-i-cants-del-quinto-de-terrassa.html", "zona": "Terrassa", "any": 2017},
+  {"id": "diari22", "nom": "Diari de Terrassa (2022)", "curt": "Diari de Terrassa 2022", "url": "https://www.diarideterrassa.com/terrassa/2022/12/24/quinto-terrassa-llocs-on-jugar-cants-rimes/", "zona": "Terrassa", "any": 2022},
+  {"id": "diari", "nom": "Diari de Terrassa (2024)", "curt": "Diari de Terrassa 2024", "url": "https://www.diarideterrassa.com/terrassa/2024/12/27/cants-rimes-quinto-terrassa/", "zona": "Terrassa", "any": 2024},
+  {"id": "diariconsells", "nom": "Diari de Terrassa: 6 consells per fer de lloro", "curt": "Diari de Terrassa: consells", "url": "https://www.diarideterrassa.com/terrassa/2024/12/26/6-consells-per-fer-de-lloro-al-quinto/", "zona": "Terrassa", "any": 2024},
+  {"id": "monterrassa", "nom": "MónTerrassa: on jugar al quinto", "curt": "MónTerrassa: on jugar", "url": "https://monterrassa.cat/societat/on-jugar-al-quinto-a-terrassa-durant-les-festes-de-nadal-432556/", "zona": "Terrassa"},
+  {"id": "monterrassa2", "nom": "MónTerrassa: jugar al quinto per primer cop", "curt": "MónTerrassa: primer cop", "url": "https://monterrassa.cat/cultura/jugar-quinto-primer-cop-vida-picar-primera-partida-439282/", "zona": "Terrassa"},
+  {"id": "vallesos", "nom": "Revista Vallesos, núm. 26", "curt": "Vallesos", "url": "https://vallesos.cat/26/patrimoni/f6c0c6b6", "zona": "Vallès", "any": 2023},
+  {"id": "immaterial", "nom": "Inventari del Patrimoni Immaterial del Vallès", "curt": "Inventari Immaterial", "url": "https://www.immaterialvalles.cat/inventari/21/57", "zona": "Vallès"},
+  {"id": "totsantcugat", "nom": "TOT Sant Cugat", "curt": "TOT Sant Cugat", "url": "https://www.totsantcugat.cat/actualitat/els-numeros-bojos-del-quinto_125687102.html", "zona": "Vallès"},
+  {"id": "cugatenc", "nom": "elCugatenc", "curt": "elCugatenc", "url": "https://elcugatenc.cat/noticia/71707/el-quinto-una-tradicio-bandarra", "zona": "Vallès"},
+  {"id": "grau", "nom": "Jan Grau, «Els números del Quinto»", "curt": "Jan Grau", "url": "https://www.festes.org/ca/mediateca/413", "zona": "Altres zones", "any": 2002},
+  {"id": "festes", "nom": "festes.org", "curt": "festes.org", "url": "https://festes.org/ca/articles/view.php?id=1250", "zona": "Altres zones"},
+  {"id": "viquipedia", "nom": "Viquipèdia", "curt": "Viquipèdia", "url": "https://ca.wikipedia.org/wiki/Quinto_(joc)", "zona": "Altres zones"},
+  {"id": "foll", "nom": "Diari Foll (Vilanova i la Geltrú)", "curt": "Diari Foll", "url": "https://www.foll.eu/2022/12/quintos-de-nadal-vilanova-i-la-geltru.html", "zona": "Altres zones", "any": 2022, "activa": false},
+  {"id": "babel", "nom": "Forum Babel (del llibre de Ramon Solsona)", "curt": "Forum Babel", "url": "https://projetbabel.org/forum/viewtopic.php?t=5820", "zona": "Altres zones", "any": 2006, "activa": false},
+  {"id": "bettyboop", "nom": "Bloc amb swing (Girona)", "curt": "Bloc amb swing", "url": "https://web.archive.org/web/20180203130130/http://blog.bettyboop.cat/?p=3425", "zona": "Altres zones", "any": 2013, "activa": false},
+  {"id": "app", "nom": "Frases d'ofici de l'app", "zona": "app"}
+ ],
+ "numeros": {
+  "1": {
+   "nom": "u",
+   "variants": [
+    {"cantada": "El més petit!", "diuNumero": false, "resposta": "El Reial Madrid!", "fonts": [ "torre", "diari22", "diari", "viquipedia", "foll" ]},
+    {"cantada": "El més petit de tots!", "diuNumero": false, "resposta": "Tocava la trompeta!", "fonts": [ "torre", "viquipedia", "foll" ]},
+    {"cantada": "El primer!", "diuNumero": false, "resposta": "El Barça!", "fonts": [ "records", "torre" ]},
+    {"cantada": "Pepitu!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Un que fa por!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "El pepet!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "És tot sol!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "El primer!", "diuNumero": false, "resposta": "Remena bé!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "El més menut!", "diuNumero": false, "resposta": "El teu canut!", "fonts": [ "records", "records3", "viquipedia", "foll" ]}
+   ]
+  },
+  "2": {
+   "nom": "dos",
+   "variants": [
+    {"cantada": "Un, dos!", "diuNumero": true, "resposta": "Tres, quatre!", "fonts": [ "records", "records1", "torre", "diari22", "diari", "diariconsells", "monterrassa", "grau", "festes", "viquipedia", "foll" ]},
+    {"cantada": "El segon!", "diuNumero": false, "resposta": "Ves per on!", "fonts": [ "records", "torre" ]},
+    {"cantada": "L'ànec!", "diuNumero": false, "resposta": "Cuà, cuà!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "Un aneguet!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "Els carrils de la Ronda!", "diuNumero": false, "resposta": null, "fonts": [ "foll" ]},
+    {"cantada": "Un d'agenollat!", "diuNumero": false, "resposta": null, "fonts": [ "babel" ]}
+   ]
+  },
+  "3": {
+   "nom": "tres",
+   "variants": [
+    {"cantada": "El tercer!", "diuNumero": false, "resposta": "Cirerer!", "fonts": [ "records", "torre", "diari22", "diari", "monterrassa", "viquipedia", "foll" ]},
+    {"cantada": "El tercer!", "diuNumero": false, "resposta": "Picaré!", "fonts": [ "torre" ]},
+    {"cantada": "Un tricicle!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "Orella de gat!", "diuNumero": false, "resposta": "Miau!", "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "Orella de gat!", "diuNumero": false, "resposta": null, "fonts": [ "monterrassa" ]}
+   ]
+  },
+  "4": {
+   "nom": "quatre",
+   "variants": [
+    {"cantada": "Un de quatre!", "diuNumero": true, "resposta": null, "fonts": [ "torre" ]},
+    {"cantada": "La cadireta!", "diuNumero": false, "resposta": "I seu!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "Quadrat!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "La cadireta!", "diuNumero": false, "resposta": null, "fonts": [ "records", "viquipedia", "foll", "babel" ]}
+   ]
+  },
+  "5": {
+   "nom": "cinc",
+   "variants": [
+    {"cantada": "Er cinco!", "diuNumero": true, "resposta": "Montilla!", "idioma": "es", "fonts": [ "torre" ]},
+    {"cantada": "Er cinco!", "diuNumero": true, "resposta": null, "idioma": "es", "fonts": [ "records", "records3", "torre", "diari22", "diari", "monterrassa" ]},
+    {"cantada": "La cerveseta!", "diuNumero": false, "resposta": "El quinto!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "Petit músic!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "L'esquellerinc!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "6": {
+   "nom": "sis",
+   "variants": [
+    {"cantada": "El sis!", "diuNumero": true, "resposta": "Cu!", "fonts": [ "torre", "viquipedia", "foll" ]},
+    {"cantada": "El sis!", "diuNumero": true, "resposta": "Alci's, vostè!", "fonts": [ "torre", "viquipedia" ]},
+    {"cantada": "El dia de Reis!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "bettyboop" ]},
+    {"cantada": "Mitja dotzena!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll", "bettyboop" ]},
+    {"cantada": "El sis!", "diuNumero": true, "resposta": "Có!", "fonts": [ "records" ]},
+    {"cantada": "El siscu!", "diuNumero": false, "resposta": null, "fonts": [ "monterrassa" ]},
+    {"cantada": "Les copes del Barça!", "diuNumero": false, "resposta": null, "fonts": [ "records" ]}
+   ]
+  },
+  "7": {
+   "nom": "set",
+   "variants": [
+    {"cantada": "El set!", "diuNumero": true, "resposta": "Alça't tu!", "fonts": [ "records3", "recordsamics", "torre", "diari22", "diari", "viquipedia", "foll" ]},
+    {"cantada": "Un que té set!", "diuNumero": true, "resposta": "Que begui!", "fonts": [ "records", "torre" ]},
+    {"cantada": "Petit i traïdor!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "El de la bona sort!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "Un que té set!", "diuNumero": true, "resposta": "Que begui a galet!", "fonts": [ "recordsamics" ]}
+   ]
+  },
+  "8": {
+   "nom": "vuit",
+   "variants": [
+    {"cantada": "Un que és buit!", "diuNumero": false, "resposta": "El teu cap!", "fonts": [ "records", "records1", "torre", "diari22", "diari", "monterrassa", "immaterial", "grau", "festes", "viquipedia", "foll", "babel" ]},
+    {"cantada": "Un que és buit!", "diuNumero": false, "resposta": "El teu llit!", "fonts": [ "records", "torre", "immaterial", "grau", "festes", "viquipedia", "babel" ]},
+    {"cantada": "Un de mamellut!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "9": {
+   "nom": "nou",
+   "variants": [
+    {"cantada": "Un que és nou!", "diuNumero": true, "resposta": "El meu cotxe!", "fonts": [ "records", "records3", "torre", "diari22", "diari", "monterrassa", "viquipedia", "foll" ]},
+    {"cantada": "Un que és nou!", "diuNumero": true, "resposta": "Toca'm un ou!", "fonts": [ "torre", "monterrassa" ]},
+    {"cantada": "Davanter centre!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "Un de nou!", "diuNumero": true, "resposta": "Per estrenar!", "fonts": [ "records", "grau" ]}
+   ]
+  },
+  "10": {
+   "nom": "deu",
+   "variants": [
+    {"cantada": "Pelat el més petit!", "diuNumero": false, "resposta": null, "veu": "Pelat, el més petit!", "fonts": [ "torre", "viquipedia", "foll" ]},
+    {"cantada": "Pelat deu!", "diuNumero": true, "resposta": "El que t'aguanta!", "fonts": [ "torre" ]},
+    {"cantada": "Messi!", "diuNumero": false, "resposta": null, "fonts": [ "monterrassa" ]},
+    {"cantada": "Pelat el nen!", "diuNumero": false, "resposta": null, "veu": "Pelat, el nen!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "Un que es deu!", "diuNumero": true, "resposta": "Paga, nano!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "El més petit dels pelats!", "diuNumero": false, "resposta": null, "fonts": [ "records", "records1", "monterrassa" ]},
+    {"cantada": "Pelat el més jove!", "diuNumero": false, "resposta": null, "fonts": [ "records" ]},
+    {"cantada": "El primer dels pelats!", "diuNumero": false, "resposta": "Jo!", "fonts": [ "comentaris" ]}
+   ]
+  },
+  "11": {
+   "nom": "onze",
+   "variants": [
+    {"cantada": "Parelleta de iuns!", "diuNumero": false, "resposta": "A treballar dilluns!", "fonts": [ "torre", "diari22", "diari" ]},
+    {"cantada": "Les cames d'en Muntanyola!", "diuNumero": false, "resposta": null, "fonts": [ "records", "records1", "monterrassa", "festes" ]},
+    {"cantada": "Les torres bessones!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "La Diada!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll", "babel" ]},
+    {"cantada": "Les cametes del Fermí!", "diuNumero": false, "resposta": "I la mare que el va parir!", "fonts": [ "records", "viquipedia" ]}
+   ]
+  },
+  "12": {
+   "nom": "dotze",
+   "variants": [
+    {"cantada": "Una dotzena!", "diuNumero": false, "resposta": "De pals a l'esquena!", "fonts": [ "torre", "diari22", "diari", "monterrassa", "viquipedia", "foll" ]},
+    {"cantada": "Una dotzena!", "diuNumero": false, "resposta": "De polvos a la nena!", "respostaIdioma": "es", "fonts": [ "torre", "diari22", "diari", "festes", "viquipedia" ]},
+    {"cantada": "Els mesos!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes", "viquipedia" ]},
+    {"cantada": "Els apòstols!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes", "bettyboop" ]},
+    {"cantada": "Una dotzena!", "diuNumero": false, "resposta": "D'ous per la nena!", "fonts": [ "viquipedia" ]},
+    {"cantada": "Una dotzena!", "diuNumero": false, "resposta": "D'ous a l'esquena!", "fonts": [ "records" ]},
+    {"cantada": "Una dotzena!", "diuNumero": false, "resposta": "De polvets a la nena!", "fonts": [ "records", "records1", "monterrassa" ]}
+   ]
+  },
+  "13": {
+   "nom": "tretze",
+   "variants": [
+    {"cantada": "Tare-rare-retze!", "diuNumero": true, "resposta": "Tarugo!", "veu": "Tare, rare, retze!", "respostaIdioma": "es", "fonts": [ "torre", "diari22", "diari", "viquipedia", "foll" ]},
+    {"cantada": "La mala sort!", "diuNumero": false, "resposta": "La teva!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "Santa Llúcia!", "diuNumero": false, "resposta": null, "fonts": [ "immaterial" ]},
+    {"cantada": "Una dotzena de frares!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "El malastruc!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "El gato negro!", "diuNumero": false, "resposta": null, "idioma": "es", "fonts": [ "records" ]}
+   ]
+  },
+  "14": {
+   "nom": "catorze",
+   "variants": [
+    {"cantada": "Caaatorze!", "diuNumero": true, "resposta": "Agafa'l!", "veu": "Catorze!", "fonts": [ "records1", "torre", "diari22", "diari", "monterrassa", "grau", "festes" ]},
+    {"cantada": "Nyam, nyam!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "Ca, ca, ca, catorze!", "diuNumero": true, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "Agafa un cagarro i…", "diuNumero": false, "resposta": "Esmorza!", "veu": "Agafa un cagarro i", "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "Caaatorze!", "diuNumero": true, "resposta": "Agafa un cagarro i esmorza!", "veu": "Catorze!", "fonts": [ "records", "grau" ]},
+    {"cantada": "Ca, ca, ca, catorze!", "diuNumero": true, "resposta": "Agafa'l!", "fonts": [ "records" ]}
+   ]
+  },
+  "15": {
+   "nom": "quinze",
+   "variants": [
+    {"cantada": "Quinze!", "diuNumero": true, "resposta": "La niña bonita!", "respostaVeu": "La ninya bonita!", "respostaIdioma": "es", "fonts": [ "records", "diari22", "diari", "grau" ]},
+    {"cantada": "La niña bonita!", "diuNumero": false, "resposta": "Guapa!", "veu": "La ninya bonita!", "idioma": "es", "fonts": [ "grau", "festes" ]},
+    {"cantada": "La pubilla!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "La nena maca!", "diuNumero": false, "resposta": null, "fonts": [ "records", "viquipedia", "foll", "babel" ]},
+    {"cantada": "Quin-ze!", "diuNumero": true, "resposta": "Fiu, fiu!", "veu": "Quinze!", "respostaVeu": "@fiufiu", "fonts": [ "torre", "viquipedia" ]},
+    {"cantada": "La niña bonita!", "diuNumero": false, "resposta": null, "idioma": "es", "veu": "La ninya bonita!", "fonts": [ "torre" ]},
+    {"cantada": "La niña bonita!", "diuNumero": false, "resposta": "Fiu, fiu!", "respostaVeu": "@fiufiu", "idioma": "es", "veu": "La ninya bonita!", "fonts": [ "records" ]},
+    {"cantada": "La nena rebel!", "diuNumero": false, "resposta": null, "fonts": [ "cugatenc" ]}
+   ]
+  },
+  "16": {
+   "nom": "setze",
+   "variants": [
+    {"cantada": "Setze!", "diuNumero": true, "resposta": "Moca't!", "fonts": [ "records", "torre", "diari22", "diari", "monterrassa2", "grau", "festes", "viquipedia", "foll" ]},
+    {"cantada": "Setze jutges!", "diuNumero": true, "resposta": "D'un jutjat!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "L'edat del pavo!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]}
+   ]
+  },
+  "17": {
+   "nom": "disset",
+   "variants": [
+    {"cantada": "Diiisset!", "diuNumero": true, "resposta": "Què disse?", "veu": "Disset!", "fonts": [ "records", "torre", "diari22", "diari", "viquipedia" ]},
+    {"cantada": "Sant Antoni!", "diuNumero": false, "resposta": null, "fonts": [ "records", "viquipedia", "foll" ]},
+    {"cantada": "El que sempre surt!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "El clau i el martell!", "diuNumero": false, "resposta": null, "fonts": [ "babel" ]}
+   ]
+  },
+  "18": {
+   "nom": "divuit",
+   "variants": [
+    {"cantada": "Diiivuit!", "diuNumero": true, "resposta": "Què díhuuus?", "veu": "Divuit!", "respostaVeu": "Què díuuus?", "fonts": [ "torre", "diari" ]},
+    {"cantada": "La majoria d'edat!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes", "viquipedia", "foll", "babel" ]},
+    {"cantada": "La meva edat!", "diuNumero": false, "resposta": null, "fonts": [ "records", "viquipedia" ]},
+    {"cantada": "Els meus anys!", "diuNumero": false, "resposta": "Mentider!", "fonts": [ "records", "grau", "festes" ]}
+   ]
+  },
+  "19": {
+   "nom": "dinou",
+   "variants": [
+    {"cantada": "Dinou!", "diuNumero": true, "resposta": "Toca'm un ou!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Sant Josep!", "diuNumero": false, "resposta": "I la mare de Déu de Togores!", "fonts": [ "viquipedia" ]},
+    {"cantada": "Sant Josep!", "diuNumero": false, "resposta": null, "fonts": [ "records", "records3", "babel" ]}
+   ]
+  },
+  "20": {
+   "nom": "vint",
+   "variants": [
+    {"cantada": "Pelat en vint!", "diuNumero": true, "resposta": "Pelada la tinc!", "veu": "Pelat, en vint!", "fonts": [ "torre" ]},
+    {"cantada": "Pelat la nena!", "diuNumero": false, "resposta": null, "veu": "Pelat, la nena!", "fonts": [ "diari", "viquipedia", "foll" ]},
+    {"cantada": "Pelat vine amb mi!", "diuNumero": false, "resposta": null, "veu": "Pelat, vine amb mi!", "fonts": [ "viquipedia" ]},
+    {"cantada": "Pelat vint!", "diuNumero": true, "resposta": "Aquest no el tinc!", "fonts": [ "recordsamics" ]}
+   ]
+  },
+  "21": {
+   "nom": "vint-i-u",
+   "variants": [
+    {"cantada": "Vint-i-iiiú!", "diuNumero": true, "resposta": "Iuuuu!", "veu": "Vint-i-u!", "respostaVeu": "@iu", "fonts": [ "records", "torre", "diari22", "diari" ]},
+    {"cantada": "L'aneguet coix!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "El més elegant!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "22": {
+   "nom": "vint-i-dos",
+   "variants": [
+    {"cantada": "Parella de dosos!", "diuNumero": false, "resposta": "Bruts i fastigosos!", "fonts": [ "records", "torre", "diari22", "diari", "viquipedia", "foll" ]},
+    {"cantada": "Parella d'ànecs!", "diuNumero": false, "resposta": "Cuac, cuac!", "fonts": [ "records", "records1", "monterrassa", "grau", "festes" ]},
+    {"cantada": "Parella de dosos!", "diuNumero": false, "resposta": "Cuac, cuac!", "fonts": [ "diari22", "diari" ]}
+   ]
+  },
+  "23": {
+   "nom": "vint-i-tres",
+   "variants": [
+    {"cantada": "Vint-i-tres!", "diuNumero": true, "resposta": "Todo el mundo al suelo!", "respostaIdioma": "es", "fonts": [ "torre" ]},
+    {"cantada": "Vint-i-tres!", "diuNumero": true, "resposta": "La revetlla!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "Sant Jordi!", "diuNumero": false, "resposta": null, "fonts": [ "records", "viquipedia", "foll" ]}
+   ]
+  },
+  "24": {
+   "nom": "vint-i-quatre",
+   "variants": [
+    {"cantada": "Vint-i-quatre!", "diuNumero": true, "resposta": "Noshebuena!", "respostaVeu": "Notxe buena!", "respostaIdioma": "es", "fonts": [ "torre" ]},
+    {"cantada": "La vigília!", "diuNumero": false, "resposta": "De Nadal!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "Sant Joan!", "diuNumero": false, "resposta": null, "fonts": [ "records", "records3", "viquipedia", "foll" ]},
+    {"cantada": "Dues dotzenes!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll", "babel" ]}
+   ]
+  },
+  "25": {
+   "nom": "vint-i-cinc",
+   "variants": [
+    {"cantada": "Vint-i-cinc!", "diuNumero": true, "resposta": "Naaadaaal!", "respostaVeu": "Nadal!", "fonts": [ "records", "torre", "diari22", "diari", "diariconsells", "monterrassa", "monterrassa2", "vallesos", "grau", "festes", "viquipedia", "foll" ]}
+   ]
+  },
+  "26": {
+   "nom": "vint-i-sis",
+   "variants": [
+    {"cantada": "Vint-i-sis!", "diuNumero": true, "resposta": "Sant Esteve!", "fonts": [ "records", "torre", "diari" ]},
+    {"cantada": "El dia dels canelons!", "diuNumero": false, "resposta": null, "fonts": [ "monterrassa" ]}
+   ]
+  },
+  "27": {
+   "nom": "vint-i-set",
+   "variants": [
+    {"cantada": "Vint-i-set!", "diuNumero": true, "resposta": "Vicentet!", "fonts": [ "torre" ]},
+    {"cantada": "Vint amb set!", "diuNumero": true, "resposta": "Que beguin!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "La verge de Montserrat!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "Montserrat!", "diuNumero": false, "resposta": null, "fonts": [ "records" ]},
+    {"cantada": "El Vicentet!", "diuNumero": false, "resposta": null, "fonts": [ "records3", "babel" ]}
+   ]
+  },
+  "28": {
+   "nom": "vint-i-vuit",
+   "variants": [
+    {"cantada": "Vint-i-vuit!", "diuNumero": true, "resposta": "Sants Innocents!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "La llufa!", "diuNumero": false, "resposta": "Quina pudor!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "Vint-i-vuit!", "diuNumero": true, "resposta": "Els Innocents!", "fonts": [ "records" ]}
+   ]
+  },
+  "29": {
+   "nom": "vint-i-nou",
+   "variants": [
+    {"cantada": "El darrer tramvia!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Vint-i-nou!", "diuNumero": true, "resposta": "Toca'm un ou!", "fonts": [ "torre", "festes" ]},
+    {"cantada": "El tramvia!", "diuNumero": false, "resposta": null, "fonts": [ "records", "viquipedia", "foll", "babel" ]},
+    {"cantada": "Sant Pere!", "diuNumero": false, "resposta": null, "fonts": [ "cugatenc", "bettyboop" ]}
+   ]
+  },
+  "30": {
+   "nom": "trenta",
+   "variants": [
+    {"cantada": "Pelat trenta!", "diuNumero": true, "resposta": null, "fonts": [ "records", "torre", "diari", "grau", "festes", "viquipedia" ]}
+   ]
+  },
+  "31": {
+   "nom": "trenta-u",
+   "variants": [
+    {"cantada": "Cap d'any!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes", "babel" ]},
+    {"cantada": "Sant Silvestre!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll", "babel", "bettyboop" ]},
+    {"cantada": "L'últim dia de l'any!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]}
+   ]
+  },
+  "32": {
+   "nom": "trenta-dos",
+   "variants": [
+    {"cantada": "L'Estatut!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "33": {
+   "nom": "trenta-tres",
+   "variants": [
+    {"cantada": "Parella de tresos!", "diuNumero": false, "resposta": "L'edat de Crist!", "fonts": [ "diari22", "diari" ]},
+    {"cantada": "Trenta-tres!", "diuNumero": true, "resposta": "Els collons dels pagesos!", "fonts": [ "diari22", "diari" ]},
+    {"cantada": "Els anys de Crist!", "diuNumero": false, "resposta": null, "fonts": [ "records", "grau", "festes", "babel", "bettyboop" ]},
+    {"cantada": "Trenta-tres!", "diuNumero": true, "resposta": "I una gamba!", "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "La nostra!", "diuNumero": false, "resposta": null, "fonts": [ "festes" ]},
+    {"cantada": "Parella de tresos!", "diuNumero": false, "resposta": "Els collons dels pagesos!", "fonts": [ "records", "torre", "diari22", "diari", "monterrassa", "festes", "viquipedia", "foll" ]},
+    {"cantada": "Parella de tresos!", "diuNumero": false, "resposta": "El teu i el meu!", "fonts": [ "comentaris" ]}
+   ]
+  },
+  "34": {
+   "nom": "trenta-quatre",
+   "variants": [
+    {"cantada": "Les esquerres!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "35": {
+   "nom": "trenta-cinc",
+   "variants": [
+    {"cantada": "Trenta quinto!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "36": {
+   "nom": "trenta-sis",
+   "variants": [
+    {"cantada": "Trenta-sis!", "diuNumero": true, "resposta": "Bum!", "fonts": [ "torre" ]},
+    {"cantada": "La nostra guerra!", "diuNumero": false, "resposta": "Malament!", "fonts": [ "grau" ]},
+    {"cantada": "Tres dotzenes!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll", "bettyboop" ]},
+    {"cantada": "L'any que el meu avi va fer la mili!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "La guerra civil!", "diuNumero": false, "resposta": null, "fonts": [ "records" ]}
+   ]
+  },
+  "37": {
+   "nom": "trenta-set",
+   "variants": [
+    {"cantada": "Trenta amb set!", "diuNumero": true, "resposta": "Que beguin!", "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "38": {
+   "nom": "trenta-vuit",
+   "variants": [
+    {"cantada": "El tres de vuit!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "39": {
+   "nom": "trenta-nou",
+   "variants": [
+    {"cantada": "La dictadura!", "diuNumero": false, "resposta": "Malament!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "L'any que es va acabar la guerra!", "diuNumero": false, "resposta": "Encara no s'ha acabat!", "fonts": [ "viquipedia", "foll" ]}
+   ]
+  },
+  "40": {
+   "nom": "quaranta",
+   "variants": [
+    {"cantada": "Pelat quaranta!", "diuNumero": true, "resposta": "El Déu que t'aguanta!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Pelat quaranta!", "diuNumero": true, "resposta": "La fava et canta!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Els quaranta lladres!", "diuNumero": true, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "41": {
+   "nom": "quaranta-u",
+   "variants": [
+    {"cantada": "Quarts d'una!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "42": {
+   "nom": "quaranta-dos",
+   "variants": [
+    {"cantada": "Quarts de dues!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Quaranta-dos!", "diuNumero": true, "resposta": "Bum!", "fonts": [ "comentaris" ]}
+   ]
+  },
+  "43": {
+   "nom": "quaranta-tres",
+   "variants": [
+    {"cantada": "Quaranta-tres!", "diuNumero": true, "resposta": "El licor!", "fonts": [ "torre" ]},
+    {"cantada": "Quaranta-tres!", "diuNumero": true, "resposta": "Amb Cacaolat!", "fonts": [ "torre" ]},
+    {"cantada": "Quarts de tres!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "El licor!", "diuNumero": false, "resposta": "Quaranta-tres!", "fonts": [ "records" ]}
+   ]
+  },
+  "44": {
+   "nom": "quaranta-quatre",
+   "variants": [
+    {"cantada": "Parella de quatres!", "diuNumero": false, "resposta": "Cuac, cuac!", "fonts": [ "torre" ]},
+    {"cantada": "Les cadires!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes", "bettyboop" ]},
+    {"cantada": "Dues cadiretes!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "Les cadiretes!", "diuNumero": false, "resposta": null, "fonts": [ "records", "viquipedia", "foll" ]}
+   ]
+  },
+  "45": {
+   "nom": "quaranta-cinc",
+   "variants": [
+    {"cantada": "El del mig!", "diuNumero": false, "resposta": null, "fonts": [ "torre" ]},
+    {"cantada": "Quaranta quinto!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Mitja part!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll", "babel", "bettyboop" ]},
+    {"cantada": "Tres quarts d'hora!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "46": {
+   "nom": "quaranta-sis",
+   "variants": [
+    {"cantada": "Quarts de sis!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Temps afegit!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]}
+   ]
+  },
+  "47": {
+   "nom": "quaranta-set",
+   "variants": [
+    {"cantada": "Quarts de set!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "El país de les prunes!", "diuNumero": false, "resposta": null, "fonts": [ "bettyboop" ]}
+   ]
+  },
+  "48": {
+   "nom": "quaranta-vuit",
+   "variants": [
+    {"cantada": "Quarts de vuit!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "El carro gros!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Quatre dotzenes!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll", "bettyboop" ]}
+   ]
+  },
+  "49": {
+   "nom": "quaranta-nou",
+   "variants": [
+    {"cantada": "El quatre de nou!", "diuNumero": false, "resposta": "Amb folre i manilles!", "fonts": [ "festes" ]},
+    {"cantada": "Quarts de nou!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "50": {
+   "nom": "cinquanta",
+   "variants": [
+    {"cantada": "Pelat cinquanta!", "diuNumero": true, "resposta": "El Déu que t'aguanta!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Pelat cinquanta!", "diuNumero": true, "resposta": "La fava et canta!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Pelat el del mig!", "diuNumero": false, "resposta": null, "veu": "Pelat, el del mig!", "fonts": [ "viquipedia", "foll" ]}
+   ]
+  },
+  "51": {
+   "nom": "cinquanta-u",
+   "variants": [
+    {"cantada": "Cinquanta dur!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Pastís!", "diuNumero": false, "resposta": null, "fonts": [ "babel" ]}
+   ]
+  },
+  "52": {
+   "nom": "cinquanta-dos",
+   "variants": [
+    {"cantada": "Cinquanta gos!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Ladan!", "diuNumero": false, "resposta": null, "fonts": [ "totsantcugat" ]}
+   ]
+  },
+  "53": {
+   "nom": "cinquanta-tres",
+   "variants": [
+    {"cantada": "Cinc per tres!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "54": {
+   "nom": "cinquanta-quatre",
+   "variants": [
+    {"cantada": "Sincuenta al pato!", "diuNumero": false, "resposta": null, "idioma": "es", "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "55": {
+   "nom": "cinquanta-cinc",
+   "variants": [
+    {"cantada": "Parella de cincs!", "diuNumero": false, "resposta": "Els teus cataplins!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Que toqui la banda!", "diuNumero": false, "resposta": "Els músics!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "La mili!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Parella de músics!", "diuNumero": false, "resposta": null, "fonts": [ "records", "viquipedia", "foll", "bettyboop" ]}
+   ]
+  },
+  "56": {
+   "nom": "cinquanta-sis",
+   "variants": [
+    {"cantada": "La tele!", "diuNumero": false, "resposta": null, "fonts": [ "grau" ]}
+   ]
+  },
+  "57": {
+   "nom": "cinquanta-set",
+   "variants": [
+    {"cantada": "Cinc amb set!", "diuNumero": true, "resposta": "Que beguin!", "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "58": {
+   "nom": "cinquanta-vuit",
+   "variants": [
+    {"cantada": "Cinc de vuit!", "diuNumero": false, "resposta": "Sense folre!", "fonts": [ "festes" ]},
+    {"cantada": "La catedral!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Anem a Sabadell per la C-58!", "diuNumero": true, "resposta": null, "veu": "Anem a Sabadell, per la ce cinquanta-vuit!", "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "59": {
+   "nom": "cinquanta-nou",
+   "variants": [
+    {"cantada": "Cinc de nou!", "diuNumero": false, "resposta": "Amb folre i manilles!", "fonts": [ "festes" ]}
+   ]
+  },
+  "60": {
+   "nom": "seixanta",
+   "variants": [
+    {"cantada": "Pelat seixanta!", "diuNumero": true, "resposta": "El Déu que t'aguanta!", "fonts": [ "diari" ]},
+    {"cantada": "Pelat seixanta!", "diuNumero": true, "resposta": "La fava et canta!", "fonts": [ "records3", "diari" ]},
+    {"cantada": "El viatger cansat!", "diuNumero": false, "resposta": "S'assenta!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "El cansat!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "Pelat a can seixanta!", "diuNumero": true, "resposta": null, "veu": "Pelat, a can seixanta!", "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "Pelat cansat!", "diuNumero": false, "resposta": null, "fonts": [ "recordsamics" ]}
+   ]
+  },
+  "61": {
+   "nom": "seixanta-u",
+   "variants": [
+    {"cantada": "Un d'assegut!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "62": {
+   "nom": "seixanta-dos",
+   "variants": [
+    {"cantada": "La chaise longue!", "diuNumero": false, "resposta": null, "veu": "La txes long!", "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "63": {
+   "nom": "seixanta-tres",
+   "variants": [
+    {"cantada": "S'assenten tres!", "diuNumero": false, "resposta": null, "fonts": [ "grau" ]}
+   ]
+  },
+  "64": {
+   "nom": "seixanta-quatre",
+   "variants": [
+    {"cantada": "Quasi jubilat!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]}
+   ]
+  },
+  "65": {
+   "nom": "seixanta-cinc",
+   "variants": [
+    {"cantada": "Seixanta quinto!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Les set i cinc!", "diuNumero": false, "resposta": "Has fet tard!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "La jubilació!", "diuNumero": false, "resposta": null, "fonts": [ "records", "viquipedia", "foll" ]}
+   ]
+  },
+  "66": {
+   "nom": "seixanta-sis",
+   "variants": [
+    {"cantada": "Parella de sisos!", "diuNumero": false, "resposta": "De Mossos!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Parella de sisos!", "diuNumero": false, "resposta": "De grisos!", "fonts": [ "records3", "torre", "diari" ]},
+    {"cantada": "L'alcaldessa!", "diuNumero": false, "resposta": null, "fonts": [ "foll" ]}
+   ]
+  },
+  "67": {
+   "nom": "seixanta-set",
+   "variants": [
+    {"cantada": "Sis amb set!", "diuNumero": true, "resposta": "Que beguin!", "fonts": [ "grau", "festes" ]},
+    {"cantada": "Em jubilaré!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "En Siset!", "diuNumero": false, "resposta": null, "fonts": [ "bettyboop" ]}
+   ]
+  },
+  "68": {
+   "nom": "seixanta-vuit",
+   "variants": [
+    {"cantada": "El maig francès!", "diuNumero": false, "resposta": null, "fonts": [ "festes" ]}
+   ]
+  },
+  "69": {
+   "nom": "seixanta-nou",
+   "variants": [
+    {"cantada": "Cap amunt, cap avall!", "diuNumero": false, "resposta": null, "fonts": [ "torre", "monterrassa" ]},
+    {"cantada": "El més porc de tots!", "diuNumero": false, "resposta": null, "fonts": [ "monterrassa", "viquipedia", "foll" ]},
+    {"cantada": "Tomba i tomba!", "diuNumero": false, "resposta": null, "fonts": [ "monterrassa", "grau", "festes", "viquipedia", "foll", "babel" ]},
+    {"cantada": "Per amunt i per avall!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "Seixanta-nou!", "diuNumero": true, "resposta": "Marrano!", "respostaIdioma": "es", "fonts": [ "records", "torre", "diari", "grau", "festes" ]},
+    {"cantada": "Seixanta-nou!", "diuNumero": true, "resposta": "Brut!", "fonts": [ "torre" ]},
+    {"cantada": "Seixanta-nou!", "diuNumero": true, "resposta": "Llepa, llepa!", "fonts": [ "torre" ]},
+    {"cantada": "Arriba y abajo!", "diuNumero": false, "resposta": null, "idioma": "es", "fonts": [ "records", "vallesos" ]},
+    {"cantada": "El més brut!", "diuNumero": false, "resposta": null, "fonts": [ "records3" ]}
+   ]
+  },
+  "70": {
+   "nom": "setanta",
+   "variants": [
+    {"cantada": "Pelat setanta!", "diuNumero": true, "resposta": "El Déu que t'aguanta!", "fonts": [ "diari" ]},
+    {"cantada": "Pelat setanta!", "diuNumero": true, "resposta": "La fava et canta!", "fonts": [ "diari" ]},
+    {"cantada": "Pelat la tieta!", "diuNumero": false, "resposta": null, "veu": "Pelat, la tieta!", "fonts": [ "records", "totsantcugat", "viquipedia", "foll", "bettyboop" ]}
+   ]
+  },
+  "71": {
+   "nom": "setanta-u",
+   "variants": [
+    {"cantada": "Se tanca un!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "El set, u!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "El martell i el clau!", "diuNumero": false, "resposta": null, "fonts": [ "babel" ]}
+   ]
+  },
+  "72": {
+   "nom": "setanta-dos",
+   "variants": [
+    {"cantada": "Se tanquen dos!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Sis dotzenes!", "diuNumero": false, "resposta": null, "fonts": [ "bettyboop" ]}
+   ]
+  },
+  "73": {
+   "nom": "setanta-tres",
+   "variants": [
+    {"cantada": "L'any de la bomba!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "74": {
+   "nom": "setanta-quatre",
+   "variants": [
+    {"cantada": "Se tanquen quatre!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "L'any de la picor!", "diuNumero": false, "resposta": null, "fonts": [ "bettyboop" ]}
+   ]
+  },
+  "75": {
+   "nom": "setanta-cinc",
+   "variants": [
+    {"cantada": "Setanta quinto!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Setanta-cinc!", "diuNumero": true, "resposta": "Nadal, Nadal, Nadal!", "fonts": [ "viquipedia" ]},
+    {"cantada": "Quan la va dinyar!", "diuNumero": false, "resposta": "Ja era hora!", "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "76": {
+   "nom": "setanta-sis",
+   "variants": [
+    {"cantada": "Se tanca el pis!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Tots sou molt sexis!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "77": {
+   "nom": "setanta-set",
+   "variants": [
+    {"cantada": "Parella de sets!", "diuNumero": false, "resposta": "Els teus calçotets!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Les banderes d'Itàlia!", "diuNumero": false, "resposta": null, "fonts": [ "records", "vallesos", "grau", "festes", "viquipedia", "bettyboop" ]},
+    {"cantada": "Les dues picasses!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "Parella d'estripats!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll" ]}
+   ]
+  },
+  "78": {
+   "nom": "setanta-vuit",
+   "variants": [
+    {"cantada": "Setenta y ocho!", "diuNumero": true, "resposta": "Tócame el chocho!", "veu": "Setenta i otxo!", "respostaVeu": "Tócame el txotxo!", "idioma": "es", "respostaIdioma": "es", "fonts": [ "grau", "festes" ]},
+    {"cantada": "La gran enganyifa!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "79": {
+   "nom": "setanta-nou",
+   "variants": [
+    {"cantada": "Setanta-nou!", "diuNumero": true, "resposta": "Toca'm un ou!", "fonts": [ "torre", "grau", "festes" ]}
+   ]
+  },
+  "80": {
+   "nom": "vuitanta",
+   "variants": [
+    {"cantada": "Pelat l'àvia!", "diuNumero": false, "resposta": null, "veu": "Pelat, l'àvia!", "fonts": [ "torre", "viquipedia", "foll" ]},
+    {"cantada": "Pelat la iaia!", "diuNumero": false, "resposta": "Ie, ie!", "veu": "Pelat, la iaia!", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Pelat la iaia!", "diuNumero": false, "resposta": null, "veu": "Pelat, la iaia!", "fonts": [ "records", "records1", "monterrassa", "monterrassa2", "totsantcugat", "grau", "festes", "viquipedia", "foll", "babel" ]}
+   ]
+  },
+  "81": {
+   "nom": "vuitanta-u",
+   "variants": [
+    {"cantada": "Buida't tu!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "El gras i el sec!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "82": {
+   "nom": "vuitanta-dos",
+   "variants": [
+    {"cantada": "Vuitanta-dos!", "diuNumero": true, "resposta": "El Naranjito!", "respostaIdioma": "es", "fonts": [ "torre", "diari" ]},
+    {"cantada": "Els Mundials!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Mundial d'Espanya!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]},
+    {"cantada": "El Naranjito!", "diuNumero": false, "resposta": null, "idioma": "es", "fonts": [ "records", "viquipedia", "foll" ]}
+   ]
+  },
+  "83": {
+   "nom": "vuitanta-tres",
+   "variants": [
+    {"cantada": "Vuitanta res!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "84": {
+   "nom": "vuitanta-quatre",
+   "variants": [
+    {"cantada": "Vuitanta rata!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "El de l'Orwell!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "85": {
+   "nom": "vuitanta-cinc",
+   "variants": [
+    {"cantada": "Vuitanta quinto!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "86": {
+   "nom": "vuitanta-sis",
+   "variants": [
+    {"cantada": "Buida el pis!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Noranta-vuit! I si no el trobes, dona-li la volta!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia" ]}
+   ]
+  },
+  "87": {
+   "nom": "vuitanta-set",
+   "variants": [
+    {"cantada": "Vuit amb set!", "diuNumero": true, "resposta": "Que beguin!", "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "88": {
+   "nom": "vuitanta-vuit",
+   "variants": [
+    {"cantada": "Parellassa de vuits!", "diuNumero": false, "resposta": "Les mamelles de la Paula!", "fonts": [ "torre" ]},
+    {"cantada": "Les dues carbasses!", "diuNumero": false, "resposta": null, "fonts": [ "records", "records1", "monterrassa", "viquipedia" ]},
+    {"cantada": "Les mamelles de la Paula!", "diuNumero": false, "resposta": null, "fonts": [ "records", "records1", "monterrassa", "grau", "festes", "viquipedia", "babel" ]},
+    {"cantada": "Vuitanta-vuit!", "diuNumero": true, "resposta": "Les mamelles de la Paula!", "fonts": [ "diari22" ]},
+    {"cantada": "Les ulleres de la Paula!", "diuNumero": false, "resposta": null, "fonts": [ "cugatenc" ]}
+   ]
+  },
+  "89": {
+   "nom": "vuitanta-nou",
+   "variants": [
+    {"cantada": "El penúltim!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Butano!", "diuNumero": false, "resposta": null, "idioma": "es", "fonts": [ "grau", "festes" ]},
+    {"cantada": "La padrina!", "diuNumero": false, "resposta": null, "fonts": [ "viquipedia", "foll", "babel" ]},
+    {"cantada": "Buit de nou!", "diuNumero": false, "resposta": "Omple'l!", "fonts": [ "grau", "festes" ]}
+   ]
+  },
+  "90": {
+   "nom": "noranta",
+   "variants": [
+    {"cantada": "Pelat l'avi!", "diuNumero": false, "resposta": null, "veu": "Pelat, l'avi!", "fonts": [ "records", "records1", "torre", "monterrassa", "monterrassa2", "grau", "festes", "viquipedia", "foll", "babel" ]},
+    {"cantada": "Pelat el més vell!", "diuNumero": false, "resposta": null, "veu": "Pelat, el més vell!", "fonts": [ "torre" ]},
+    {"cantada": "El més gros!", "diuNumero": false, "resposta": null, "fonts": [ "grau", "festes" ]},
+    {"cantada": "Ventilador espatllat!", "diuNumero": false, "resposta": "No-venta!", "respostaVeu": "No venta!", "fonts": [ "grau", "festes", "viquipedia" ]},
+    {"cantada": "Pelat l'últim!", "diuNumero": false, "resposta": null, "veu": "Pelat, l'últim!", "fonts": [ "viquipedia", "foll" ]},
+    {"cantada": "El darrer dels pelats!", "diuNumero": false, "resposta": null, "fonts": [ "records" ]},
+    {"cantada": "Pelat el ventilador espatllat!", "diuNumero": false, "resposta": null, "fonts": [ "recordsamics" ]}
+   ]
+  }
+ },
+ "terminacions": {
+  "1": [
+   {"text": "Iuuuu!", "veu": "@iu", "fonts": [ "records", "torre", "diari", "diari22", "viquipedia" ]}
+  ],
+  "2": [
+   {"text": "Que n'ets, de gos!", "fonts": [ "torre" ]},
+   {"text": "Toca el dos!", "fonts": [ "torre", "viquipedia" ]}
+  ],
+  "3": [
+   {"text": "Ets un pes!", "fonts": [ "torre", "viquipedia" ]},
+   {"text": "Tu me las ves!", "idioma": "es", "fonts": [ "torre" ]}
+  ],
+  "4": [
+   {"text": "Volem xocolata!", "fonts": [ "torre" ]},
+   {"text": "Volem un cubata!", "fonts": [ "torre" ]}
+  ],
+  "5": [
+   {"text": "Ves que vinc!", "fonts": [ "torre" ]},
+   {"text": "Aquesta la tinc!", "fonts": [ "torre" ]},
+   {"text": "Que maca la tinc!", "fonts": [ "torre" ]}
+  ],
+  "7": [
+   {"text": "Canvia el casset!", "fonts": [ "torre" ]},
+   {"text": "Tira't un pet!", "fonts": [ "torre" ]}
+  ],
+  "9": [
+   {"text": "Toca'm un ou!", "fonts": [ "torre", "comentaris" ]}
+  ],
+  "0": [
+   {"text": "El Déu que t'aguanta!", "fonts": [ "diari" ]},
+   {"text": "La fava et canta!", "fonts": [ "diari" ]}
+  ]
+ },
+ "lloro": {
+  "comenca": {"text": "Atenció, que comencem! I va per tots!", "fonts": [ "app" ]},
+  "remeno": {"text": "I remeno!", "fonts": [ "app", "records", "grau" ]},
+  "picat": {"text": "Han picat! Que ningú es mogui!", "fonts": [ "app" ]},
+  "bona": {"text": "És ben bona!", "fonts": [ "app", "records", "records1", "records3", "diari", "grau", "viquipedia" ]},
+  "falsa": {"text": "No és bona! Seguim!", "fonts": [ "app" ]},
+  "quinto": {"text": "Quinto pagat! Seguim, per la plena!", "fonts": [ "app" ]},
+  "nosurt": {"text": "Aquest no ha sortit!", "fonts": [ "app" ]},
+  "fi": {"text": "S'han acabat els números!", "fonts": [ "app" ]},
+  "primera": {"text": "La primera ja ha sortit, i és!", "fonts": [ "app", "viquipedia" ]},
+  "peticio": {"text": "I remeno, a petició!", "fonts": [ "app", "viquipedia" ]},
+  "novol": {"text": "La bola no vol sortir!", "fonts": [ "viquipedia" ]},
+  "tremola": {"text": "I la carta tremola!", "fonts": [ "viquipedia" ]},
+  "busco": {"text": "I jo que la busco!", "fonts": [ "viquipedia" ]},
+  "germagran": {"text": "El germà gran!", "fonts": [ "viquipedia" ]},
+  "germapetit": {"text": "El germà petit!", "fonts": [ "viquipedia" ]},
+  "cosi": {"text": "I un cosí!", "fonts": [ "viquipedia" ]},
+  "quintobo": {"text": "És ben bo!", "fonts": [ "app", "viquipedia" ]}
+ },
+ "public": {
+  "pagui": {"text": "Que se li pagui!", "fonts": [ "diari", "vallesos", "viquipedia" ]},
+  "afaiteu": {"text": "Afaiteu-lo!", "fonts": [ "immaterial" ]},
+  "remena": {"text": "Remena!", "fonts": [ "records", "records1", "diari", "vallesos", "immaterial", "grau", "viquipedia" ]},
+  "tirame": {"text": "Tira-me-la!", "fonts": [ "records", "diari" ]},
+  "digame": {"text": "Diga-me-la!", "fonts": [ "diari" ]},
+  "pela": {"text": "Pela, pela!", "fonts": [ "records", "records1", "torre", "diari", "monterrassa2", "viquipedia" ]},
+  "petits": {"text": "I els petits?", "fonts": [ "torre", "immaterial" ]},
+  "dormir": {"text": "Petits, a dormir!", "fonts": [ "torre" ]},
+  "llit": {"text": "Parelles al llit!", "fonts": [ "torre" ]},
+  "canvi": {"text": "Canvi de lloro!", "fonts": [ "records", "records1", "diari", "diariconsells", "vallesos", "grau", "viquipedia" ]},
+  "adormo": {"text": "Que m'adormo!", "fonts": [ "grau" ]},
+  "canya": {"text": "Fot-li canya!", "fonts": [ "grau" ]},
+  "mogui": {"text": "No et moguis!", "fonts": [ "records" ]},
+  "pico": {"text": "Pico!", "fonts": [ "immaterial" ]},
+  "busca": {"text": "Busca-me-la!", "fonts": [ "viquipedia" ]},
+  "unapetita": {"text": "Una de petita!", "fonts": [ "viquipedia" ]},
+  "pagui2": {"text": "Que li paguin!", "fonts": [ "records", "records3" ]},
+  "maneja": {"text": "Maneja!", "fonts": [ "records" ]},
+  "mesgent": {"text": "Som més!", "fonts": [ "app" ]},
+  "tornahi": {"text": "Torna-hi a comptar!", "fonts": [ "app" ]}
+ },
+ "delicades": [
+  {"text": "Un de mamellut!", "grup": "picants", "activa": true},
+  {"text": "El teu llit!", "grup": "picants", "activa": true},
+  {"text": "Toca'm un ou!", "grup": "picants", "activa": true},
+  {"text": "De polvos a la nena!", "grup": "picants", "activa": false},
+  {"text": "Pelat la nena!", "grup": "picants", "activa": true},
+  {"text": "Pelada la tinc!", "grup": "picants", "activa": true},
+  {"text": "Els collons dels pagesos!", "grup": "picants", "activa": true},
+  {"text": "La fava et canta!", "grup": "picants", "activa": true},
+  {"text": "Els teus cataplins!", "grup": "picants", "activa": true},
+  {"text": "Llepa, llepa!", "grup": "picants", "activa": true},
+  {"text": "Tots sou molt sexis!", "grup": "picants", "activa": true},
+  {"text": "Tócame el chocho!", "grup": "picants", "activa": true},
+  {"text": "Les mamelles de la Paula!", "grup": "picants", "activa": true},
+  {"text": "Tu me las ves!", "grup": "picants", "activa": true},
+  {"text": "Que maca la tinc!", "grup": "picants", "activa": true},
+  {"text": "Tira't un pet!", "grup": "picants", "activa": true},
+  {"text": "Parelles al llit!", "grup": "picants", "activa": true},
+  {"text": "El teu cap!", "grup": "insults", "activa": true},
+  {"text": "Tarugo!", "grup": "insults", "activa": true},
+  {"text": "Mentider!", "grup": "insults", "activa": true},
+  {"text": "Bruts i fastigosos!", "grup": "insults", "activa": true},
+  {"text": "Marrano!", "grup": "insults", "activa": true},
+  {"text": "El més porc de tots!", "grup": "insults", "activa": true},
+  {"text": "Brut!", "grup": "insults", "activa": true},
+  {"text": "Que n'ets, de gos!", "grup": "insults", "activa": true},
+  {"text": "Volem un cubata!", "grup": "drogues", "activa": true},
+  {"text": "La cerveseta!", "grup": "drogues", "activa": true},
+  {"text": "El licor!", "grup": "drogues", "activa": true},
+  {"text": "De polvets a la nena!", "grup": "picants", "activa": true},
+  {"text": "Agafa un cagarro i esmorza!", "grup": "picants", "activa": true},
+  {"text": "El teu canut!", "grup": "picants", "activa": true},
+  {"text": "Agafa un cagarro i…", "grup": "picants", "activa": true},
+  {"text": "Cap amunt, cap avall!", "grup": "picants", "activa": true},
+  {"text": "Tomba i tomba!", "grup": "picants", "activa": true},
+  {"text": "Per amunt i per avall!", "grup": "picants", "activa": true},
+  {"text": "Arriba y abajo!", "grup": "picants", "activa": true},
+  {"text": "El més brut!", "grup": "insults", "activa": true},
+  {"text": "I la mare que el va parir!", "grup": "insults", "activa": true}
+ ],
+ "mil": {"tretes": ["cor/mil-4", "cor/mil-1", "cor/80-mil"], 
+  "fonts": [
+   "torre",
+   "viquipedia"
+  ]
+ }
+}

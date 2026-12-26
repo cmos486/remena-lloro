@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisió: les veus dels lloros</title>
+<style>
+body{font:1rem/1.4 system-ui,sans-serif;background:#f7ecd2;color:#221a14;max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:0 0 .3em}h2{font-size:1.3rem;margin:1.6em 0 .2em}section{border-top:2px solid #cdb581;padding:12px 0}h3{font-size:1.15rem;margin:0 0 .5em}
+.op{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;padding:8px;border-radius:8px}.op.sona{background:#ffe08a}
+.frases{display:flex;gap:6px;flex-wrap:wrap}.frases button{font-weight:400;min-height:36px;padding:0 .7em}.frases button.ara{background:#12463a;color:#fff}
+button{font:inherit;font-weight:650;min-height:44px;padding:0 1em;border:2px solid #12463a;border-radius:8px;background:#fffaf0;color:#12463a;cursor:pointer}
+.toca,.barra button{background:#12463a;color:#fff}button[aria-pressed=true]{background:#8e1f10;border-color:#8e1f10;color:#fff}
+:focus-visible{outline:3px solid #c4301c;outline-offset:2px}
+.barra{position:sticky;top:0;background:#f7ecd2;padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:1}
+textarea{width:100%;box-sizing:border-box;height:14em;font:.9rem monospace}
+@media(max-width:640px){.op{grid-template-columns:1fr auto}.frases{grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<h1>Les veus dels lloros</h1>
+<p>Cada opció diu les mateixes frases. L'ordre és barrejat i no diu quina és quina. Trieu la millor de cada personatge, o «Cap». Es desa sol. L'altra pàgina: <a href="index.html">la sala</a>.</p>
+<div class="barra"><button id="para">Atura</button><button id="copia">Copia el resultat</button><span id="n" role="status"></span></div>
+<main id="l"></main>
+<h2>Resultat</h2><textarea id="t" readonly aria-label="Resultat"></textarea>
+<script>
+const D = /*DADES*/[], CLAU = 'remena.veus./*VERSIO*/', $ = s => document.querySelector(s), a = new Audio();
+const M = JSON.parse(localStorage.getItem(CLAU) || '{}'), TITOL = {
+  veu: ['1. Quina veu per a cadascun?', 'Fixeu-vos en si sona natural. El Cisco, la Montse i la Remei no hi són: es queden com estan.'],
+  castella: ['2. Les frases en castellà', "Quina de les dues preferiu quan el lloro diu una frase en castellà? A la Neus, en Ramon i en Biel, la veu pròpia és la d'ara: si en trieu una altra a dalt, es farà amb aquella."],
+};
+const resultat = () => ['veu', 'castella'].map(p => `${p === 'veu' ? 'VEUS' : 'CASTELLA'}\n` + D.filter(d => d.part === p).map(d => {
+  const m = M[p + d.id], o = d.opcions.find(o => o.v === m);
+  return `${d.id}: ` + (o ? `${o.v}  ${JSON.stringify(o.recepta)}` : m === 'cap' ? 'cap' : 'sense triar');
+}).join('\n')).join('\n\n') + '\n';
+const pinta = () => {
+  localStorage.setItem(CLAU, JSON.stringify(M));
+  document.querySelectorAll('[data-tria]').forEach(b => b.setAttribute('aria-pressed', M[b.dataset.qui] === b.dataset.tria));
+  $('#n').textContent = `${Object.keys(M).length} de ${D.length} triats`; $('#t').value = resultat();
+};
+let cua = [], torn = 0;
+const para = () => { torn++; cua = []; a.pause(); document.querySelectorAll('.sona,.ara').forEach(e => e.classList.remove('sona', 'ara')); };
+const seg = () => {
+  document.querySelectorAll('.sona,.ara').forEach(e => e.classList.remove('sona', 'ara'));
+  const x = cua.shift(); if (!x) return;
+  x.b.classList.add('ara'); x.b.closest('.op').classList.add('sona'); a.src = `veus/${x.f}.mp3`; a.play();
+};
+a.onended = () => { const t = torn; setTimeout(() => t === torn && seg(), 500); };
+const toca = L => { para(); cua = L; seg(); };
+const boto = (text, fes, cls = '') => { const b = document.createElement('button'); b.textContent = text; b.className = cls; b.onclick = fes; return b; };
+let part;
+for (const d of D) {
+  if (d.part !== part) { part = d.part; const h = document.createElement('h2'), p = document.createElement('p'); [h.textContent, p.textContent] = TITOL[part]; $('#l').append(h, p); }
+  const s = document.createElement('section'), h = document.createElement('h3'), files = []; h.textContent = d.nom; s.append(h);
+  const cap = document.createElement('p');
+  s.append(cap);
+  const tria = (text, v) => { const b = boto(text, () => { const k = d.part + d.id; if (M[k] === v) delete M[k]; else M[k] = v; pinta(); }); b.dataset.qui = d.part + d.id; b.dataset.tria = v; return b; };
+  d.opcions.forEach((o, i) => {
+    const e = document.createElement('div'), fr = document.createElement('div'); e.className = 'op'; fr.className = 'frases';
+    const L = o.fitxers.map(x => ({ f: x.f, b: null }));
+    o.fitxers.forEach((x, j) => { L[j].b = boto(x.text, () => toca([L[j]])); fr.append(L[j].b); }); files.push(L);
+    e.append(boto(`Opció ${i + 1}`, () => toca([...L]), 'toca'), fr, tria('És la millor', o.v)); s.append(e);
+  });
+  cap.append(boto('Escolta totes les opcions seguides', () => toca(files.flat()), 'toca'));
+  s.append(tria(d.part === 'veu' ? "Cap: treu aquest personatge" : 'Cap: treu les frases en castellà', 'cap')); $('#l').append(s);
+}
+$('#para').onclick = para;
+$('#copia').onclick = async () => { $('#t').select(); try { await navigator.clipboard.writeText($('#t').value); } catch { document.execCommand('copy'); } $('#n').textContent = 'Copiat'; };
+pinta();
+</script></body></html>

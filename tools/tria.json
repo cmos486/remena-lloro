@@ -1,0 +1,3322 @@
+{
+"cor/20-mil": {
+"esc": 1.25,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "Vint mil.",
+"to": 1.0,
+"veu": "O"
+},
+"cor/30-mil": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.08,
+"motor": "cant",
+"pat": 1,
+"text": "Trenta mil.",
+"to": 1.1,
+"veu": "O"
+},
+"cor/40-mil": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"cm",
+1.04
+]
+],
+"fs": 0.96,
+"motor": "cant",
+"pat": 1,
+"text": "Quaranta mil!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/50-mil": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"elia",
+1.03
+],
+[
+"matxa",
+"cm",
+1.04
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 0,
+"text": "Cinquanta mil!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/60-mil": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 2,
+"text": "Seixanta mil.",
+"to": 0.88,
+"veu": "P"
+},
+"cor/70-mil": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Setanta mil.",
+"to": 0.9,
+"veu": "O"
+},
+"cor/a-treballar-dilluns": {
+"esc": 1.25,
+"gent": 2,
+"motor": "cant",
+"pat": 2,
+"text": "A treballar dilluns!",
+"to": 1.0,
+"veu": "P"
+},
+"cor/agafa-l": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Agafa'l.",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/agafa-un-cagarro-i-esmorza": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Agafa un cagarro i esmorza.",
+"to": 1.0,
+"veu": "O"
+},
+"cor/alca-t-tu": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"elia",
+1.03
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 0,
+"text": "Alça't, tu.",
+"to": 1.0,
+"veu": "O"
+},
+"cor/alci-s-voste": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.96,
+"motor": "cant",
+"pat": 1,
+"text": "Alci's, vostè.",
+"to": 1.0,
+"veu": "O"
+},
+"cor/amb-cacaolat": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.96,
+"motor": "cant",
+"pat": 1,
+"text": "Amb Cacaolat!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/amb-folre-i-manilles": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"f13",
+1.0
+]
+],
+"fs": 0.94,
+"motor": "cant",
+"pat": 1,
+"text": "Amb folre i manilles.",
+"to": 1.05,
+"veu": "O"
+},
+"cor/aquest-no-el-tinc": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Aquest no el tinc!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/aquesta-la-tinc": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 1,
+"text": "Aquesta la tinc!",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/brut": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 2,
+"portadora": "I la sala diu, ",
+"text": "Brut!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/bruts-i-fastigosos": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"elia",
+1.03
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.05,
+"motor": "cant",
+"pat": 0,
+"text": "Bruts i fastigosos!",
+"to": 1.08,
+"veu": "O"
+},
+"cor/bum": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"elia",
+1.03
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.05,
+"motor": "cant",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Bum!",
+"to": 1.08,
+"veu": "O"
+},
+"cor/canvia-el-casset": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"f13",
+1.0
+]
+],
+"fs": 1.05,
+"motor": "cant",
+"pat": 0,
+"text": "Canvia el casset!",
+"to": 1.08,
+"veu": "O"
+},
+"cor/cirerer": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Cirerer.",
+"to": 0.94,
+"veu": "emma"
+},
+"cor/co": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 1,
+"portadora": "I la sala diu, ",
+"text": "Có!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/cu": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.94,
+"motor": "cant",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Cu.",
+"to": 1.05,
+"veu": "O"
+},
+"cor/cua-cua": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Quà, quà!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/cuac-cuac": {
+"esc": 1.25,
+"gent": 2,
+"motor": "cant",
+"pat": 2,
+"text": "Quac, quac!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/d-ous-a-l-esquena": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 1.06,
+"motor": "cant",
+"pat": 1,
+"text": "D'ous a l'esquena!",
+"to": 0.95,
+"veu": "O"
+},
+"cor/d-ous-per-la-nena": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"f13",
+1.0
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.94,
+"motor": "cant",
+"pat": 0,
+"text": "D'ous per la nena!",
+"to": 1.05,
+"veu": "O"
+},
+"cor/d-un-jutjat": {
+"darrere": ", home!",
+"esc": 1.2,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"elia",
+1.03
+]
+],
+"motor": "matxa",
+"pat": 0,
+"text": "D'un jutjat!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/de-grisos": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "De grisos!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/de-mossos": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"elia",
+1.03
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 0,
+"text": "De Mossos!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/de-nadal": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "De Nadal!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/de-pals-a-l-esquena": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"elia",
+1.03
+],
+[
+"matxa",
+"f13",
+1.0
+]
+],
+"fs": 1.08,
+"motor": "cant",
+"pat": 0,
+"text": "De pals a l'esquena!",
+"to": 1.1,
+"veu": "O"
+},
+"cor/de-polvets-a-la-nena": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"elia",
+1.03
+],
+[
+"matxa",
+"emma",
+0.97
+]
+],
+"fs": 1.06,
+"motor": "cant",
+"pat": 0,
+"text": "De polvets a la nena.",
+"to": 0.95,
+"veu": "O"
+},
+"cor/de-polvos-a-la-nena": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 0.94,
+"motor": "cant",
+"pat": 0,
+"text": "De polvos a la nena!",
+"to": 1.05,
+"veu": "O"
+},
+"cor/el-barca": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.92,
+"motor": "cant",
+"pat": 1,
+"text": "El Barça!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/el-deu-que-t-aguanta": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 1,
+"text": "El Déu que t'aguanta!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/el-licor": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 2,
+"text": "El licor.",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/el-meu-cotxe": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 0.92,
+"motor": "cant",
+"pat": 1,
+"text": "El meu cotxe!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/el-naranjito": {
+"esc": 1.2,
+"gent": 2,
+"motor": "es",
+"pat": 1,
+"text": "¡El Naranjito!",
+"to": 1.0,
+"veu": "sharvard-d"
+},
+"cor/el-que-t-aguanta": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 2,
+"text": "El que t'aguanta.",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/el-quinto": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 1,
+"text": "El quinto!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/el-reial-madrid": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 1,
+"text": "El Reial Madrid!",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/el-teu-canut": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 1,
+"text": "El teu canut!",
+"to": 0.94,
+"veu": "emma"
+},
+"cor/el-teu-cap": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 1.06,
+"motor": "cant",
+"pat": 0,
+"text": "El teu cap.",
+"to": 0.95,
+"veu": "O"
+},
+"cor/el-teu-i-el-meu": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 0.92,
+"motor": "cant",
+"pat": 1,
+"text": "El teu i el meu!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/el-teu-llit": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 2,
+"text": "El teu llit.",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/els-collons-dels-pagesos": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 1,
+"text": "Els collons dels pagesos!",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/els-innocents": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Els Innocents!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/els-musics": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 2,
+"text": "Els músics!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/els-teus-calcotets": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"text": "Els teus calçotets!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/els-teus-cataplins": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 1.06,
+"motor": "cant",
+"pat": 1,
+"text": "Els teus cataplins!",
+"to": 0.95,
+"veu": "O"
+},
+"cor/encara-no-s-ha-acabat": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 0.95,
+"motor": "cant",
+"pat": 1,
+"text": "Encara no s'ha acabat!",
+"to": 0.92,
+"veu": "O"
+},
+"cor/esmorza": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"elia",
+1.03
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 0.94,
+"motor": "cant",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Esmorza!",
+"to": 1.05,
+"veu": "O"
+},
+"cor/ets-un-pes": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"f13",
+1.0
+]
+],
+"fs": 0.92,
+"motor": "cant",
+"pat": 0,
+"text": "Ets un pès!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/guapa": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"elia",
+1.03
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Guapa!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/has-fet-tard": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 2,
+"text": "Has fet tard.",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/i-la-mare-de-deu-de-togores": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"text": "I la mare de Déu de Togores!",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/i-la-mare-que-el-va-parir": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 0.95,
+"motor": "cant",
+"pat": 0,
+"text": "I la mare que el va parir.",
+"to": 0.92,
+"veu": "O"
+},
+"cor/i-seu": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.05,
+"motor": "cant",
+"pat": 0,
+"text": "I seu!",
+"to": 1.08,
+"veu": "O"
+},
+"cor/i-una-gamba": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"cm",
+1.04
+]
+],
+"fs": 1.06,
+"motor": "cant",
+"pat": 0,
+"text": "I una gamba.",
+"to": 0.95,
+"veu": "O"
+},
+"cor/ie-ie": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "Ié, ié!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/ja-era-hora": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"emma",
+0.97
+]
+],
+"fs": 0.92,
+"motor": "cant",
+"pat": 1,
+"text": "Ja era hora!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/jo": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Jo.",
+"to": 0.9,
+"veu": "O"
+},
+"cor/l-edat-de-crist": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "L'edat de Crist!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/la-fava-et-canta": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "La fava et canta!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/la-ninya-bonita": {
+"esc": 1.2,
+"gent": 2,
+"motor": "es",
+"pat": 2,
+"text": "La niña bonita!",
+"to": 1.0,
+"veu": "sharvard-h"
+},
+"cor/la-revetlla": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.96,
+"motor": "cant",
+"pat": 1,
+"text": "La revetlla!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/la-teva": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 1.05,
+"motor": "cant",
+"pat": 1,
+"text": "La teva.",
+"to": 1.08,
+"veu": "O"
+},
+"cor/les-mamelles-de-la-paula": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 1,
+"text": "Les mamelles de la Paula!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/llepa-llepa": {
+"esc": 1.25,
+"gent": 2,
+"motor": "cant",
+"pat": 2,
+"text": "Llepa, llepa!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/malament": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Malament!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/marrano": {
+"esc": 1.25,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"elia",
+1.03
+]
+],
+"fs": 0.95,
+"motor": "cant",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Marrano!",
+"to": 0.92,
+"veu": "O"
+},
+"cor/mentider": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"grau",
+1.0
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.96,
+"motor": "cant",
+"pat": 1,
+"portadora": "I la sala diu, ",
+"text": "Mentider!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/miau": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 2,
+"portadora": "I la sala diu, ",
+"text": "Miau!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/mil-2": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.92,
+"motor": "cant",
+"pat": 0,
+"text": "Mil dos.",
+"to": 0.9,
+"veu": "O"
+},
+"cor/mil-3": {
+"esc": 1.25,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Mil tres!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/mil-5": {
+"esc": 1.25,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "Mil cinc!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/mil-6": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"f13",
+1.0
+]
+],
+"fs": 0.95,
+"motor": "cant",
+"pat": 1,
+"text": "Mil sis!",
+"to": 0.92,
+"veu": "O"
+},
+"cor/mil-7": {
+"esc": 1.25,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "Mil set.",
+"to": 0.9,
+"veu": "O"
+},
+"cor/mil-8": {
+"esc": 1.0,
+"gent": 2,
+"motor": "cant",
+"pat": 2,
+"text": "Mil vúit!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/mil-9": {
+"esc": 1.25,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Mil nou.",
+"to": 1.0,
+"veu": "O"
+},
+"cor/moca-t": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 2,
+"portadora": "I la sala diu, ",
+"text": "Mócat!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/montilla": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Montilla!",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/nadal": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"portadora": "I la sala diu, ",
+"text": "Nadal!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/nadal-nadal-nadal": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"grau",
+1.0
+],
+[
+"matxa",
+"f13",
+1.0
+]
+],
+"fs": 1.06,
+"motor": "cant",
+"pat": 1,
+"text": "Nadal, Nadal, Nadal!",
+"to": 0.95,
+"veu": "O"
+},
+"cor/no-venta": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.96,
+"motor": "cant",
+"pat": 1,
+"text": "No venta!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/notxe-buena": {
+"esc": 1.15,
+"fons": [
+[
+"es",
+"davefx",
+0.94
+]
+],
+"motor": "es",
+"portadora": "Y la sala dice, ",
+"text": "¡Nochebuena!",
+"to": 1.0,
+"veu": "sharvard-h"
+},
+"cor/omple-l": {
+"esc": 1.2,
+"gent": 0,
+"motor": "matxa",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Omple'l!",
+"to": 0.94,
+"veu": "emma"
+},
+"cor/paga-nano": {
+"darrere": ", home!",
+"esc": 1.2,
+"fons": [
+[
+"matxa",
+"f13",
+1.0
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"motor": "matxa",
+"pat": 1,
+"text": "Paga, nano!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/pelada-la-tinc": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"elia",
+1.03
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 0,
+"text": "Pelada la tinc!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/per-estrenar": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"cm",
+1.04
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 1,
+"text": "Per estrenar.",
+"to": 1.0,
+"veu": "O"
+},
+"cor/picare": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"elia",
+1.03
+],
+[
+"matxa",
+"cm",
+1.04
+]
+],
+"fs": 0.95,
+"motor": "cant",
+"pat": 1,
+"portadora": "I la sala diu, ",
+"text": "Picaré!",
+"to": 0.92,
+"veu": "O"
+},
+"cor/quaranta-tres": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"emma",
+0.97
+]
+],
+"fs": 1.05,
+"motor": "cant",
+"pat": 0,
+"text": "Quaranta-tres!",
+"to": 1.08,
+"veu": "O"
+},
+"cor/que-begui": {
+"amt": 0.2,
+"esc": 1.32,
+"fonemes": "kə bˈɛɣɡi.",
+"fons": [
+[
+"matxa",
+"f13",
+1.0
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.0,
+"k": 1.1,
+"motor": "cant",
+"pat": 0,
+"text": "Que begui!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/que-begui-a-galet": {
+"esc": 1.15,
+"fonemes": "kə bˈɛɡi ə ɡəlˈɛt.",
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"elia",
+1.03
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 0,
+"text": "Que begui a galet!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/que-beguin": {
+"darrere": ", home!",
+"esc": 1.2,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+]
+],
+"motor": "matxa",
+"pat": 1,
+"text": "Que beguin!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/que-disse": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Què disse?",
+"to": 1.0,
+"veu": "O"
+},
+"cor/que-diuuus": {
+"esc": 1.35,
+"gent": 2,
+"motor": "matxa",
+"pat": 2,
+"text": "Què díuuus?",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/que-maca-la-tinc": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.96,
+"motor": "cant",
+"pat": 1,
+"text": "Que maca la tinc!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/que-n-ets-de-gos": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "Que n'ets, de gos!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/quina-pudor": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"f13",
+1.0
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 0,
+"text": "Quina pudor!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/remena-be": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.06,
+"motor": "cant",
+"pat": 0,
+"text": "Remena bé.",
+"to": 0.95,
+"veu": "O"
+},
+"cor/s-assenta": {
+"esc": 1.08,
+"fons": [
+[
+"matxa",
+"elia",
+1.03
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.05,
+"motor": "cant",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "S'assenta!",
+"to": 1.08,
+"veu": "O"
+},
+"cor/sant-esteve": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"grau",
+1.0
+],
+[
+"matxa",
+"f13",
+1.0
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 1,
+"text": "Sant Esteve.",
+"to": 1.0,
+"veu": "O"
+},
+"cor/sants-innocents": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Sants Innocents!",
+"to": 0.9,
+"veu": "O"
+},
+"cor/sense-folre": {
+"esc": 1.25,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "Sense folre!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/tarugo": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.95,
+"motor": "cant",
+"pat": 1,
+"portadora": "I la sala diu, ",
+"text": "Tarugo!",
+"to": 0.92,
+"veu": "O"
+},
+"cor/tira-t-un-pet": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 0,
+"text": "Tira't un pet.",
+"to": 1.0,
+"veu": "O"
+},
+"cor/toca-el-dos": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"text": "Toca el dos!",
+"to": 1.06,
+"veu": "emma"
+},
+"cor/toca-m-un-ou": {
+"esc": 1.1,
+"gent": 2,
+"motor": "matxa",
+"pat": 1,
+"text": "Toca'm un ou!",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/tocame-el-txotxo": {
+"esc": 1.2,
+"gent": 2,
+"motor": "es",
+"pat": 2,
+"text": "Tócame el chocho!",
+"to": 1.0,
+"veu": "sharvard-h"
+},
+"cor/tocava-la-trompeta": {
+"esc": 1.2,
+"fons": [
+[
+"matxa",
+"f13",
+1.0
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.0,
+"motor": "cant",
+"pat": 1,
+"text": "Tocava la trompeta!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/todo-el-mundo-al-suelo": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 0.94,
+"motor": "cant",
+"pat": 0,
+"text": "Todo el mundo al suelo!",
+"to": 1.05,
+"veu": "O"
+},
+"cor/tres-quatre": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"pere",
+0.97
+],
+[
+"matxa",
+"m15",
+0.96
+]
+],
+"fs": 1.05,
+"motor": "cant",
+"pat": 0,
+"text": "Tres, quatre!",
+"to": 1.08,
+"veu": "O"
+},
+"cor/tu-me-las-ves": {
+"esc": 1.2,
+"gent": 2,
+"motor": "es",
+"pat": 1,
+"text": "Tu me las ves!",
+"to": 1.0,
+"veu": "sharvard-d"
+},
+"cor/ves-per-on": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 1,
+"text": "Ves per on!",
+"to": 1.0,
+"veu": "O"
+},
+"cor/ves-que-vinc": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"text": "Ves que vinc.",
+"to": 1.0,
+"veu": "emma"
+},
+"cor/vicentet": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"portadora": "I la sala diu, ",
+"text": "Vicentet!",
+"to": 0.94,
+"veu": "emma"
+},
+"cor/volem-un-cubata": {
+"esc": 1.15,
+"fons": [
+[
+"matxa",
+"emma",
+0.97
+],
+[
+"matxa",
+"grau",
+1.0
+]
+],
+"fs": 0.94,
+"motor": "cant",
+"pat": 0,
+"text": "Volem un cubata!",
+"to": 1.05,
+"veu": "O"
+},
+"cor/volem-xocolata": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 2,
+"text": "Volem xocolata.",
+"to": 0.9,
+"veu": "O"
+},
+"lloros/cisco/dita-l-aneguet-coix": {
+"fonemes": "lənəɡˈɛt kˈoʃ.",
+"lent": 1.0,
+"motor": "original",
+"text": "L'aneguet coix!",
+"veu": "P"
+},
+"lloros/cisco/dita-l-any-que-es-va-acabar-la-guerra": {
+"fonemes": "lˈaɲ k əz βˈa əkəbˈa lə ɡˈɛrə.",
+"lent": 1.0,
+"motor": "original",
+"text": "L'any que es va acabar la guerra!",
+"veu": "P"
+},
+"lloros/cisco/dita-la-nostra-guerra": {
+"fonemes": "lə nˈɔstɾə ɡˈɛrə.",
+"lent": 1.12,
+"motor": "original",
+"text": "La nostra guerra!",
+"veu": "P"
+},
+"lloros/montse/dita-l-any-que-es-va-acabar-la-guerra": {
+"fonemes": "lˈaɲ k əz βˈa əkəbˈa lə ɡˈɛrə.",
+"lent": 1.12,
+"motor": "original",
+"text": "L'any que es va acabar la guerra!",
+"veu": "O"
+},
+"lloros/neus/dita-agafa-un-cagarro-i": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Agafa un, cagarro i.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-butano": {
+"eco": 0.03,
+"esc": 1.1,
+"motor": "es",
+"text": "Butano!",
+"to": 1.0,
+"veu": "sharvard-d"
+},
+"lloros/neus/dita-ca-ca-ca-catorze": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Ca, ca, ca, catorze.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-cap-d-any": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Cap d'any.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-catorze": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Catorze.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-cinc-amb-set": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Cinc amb set.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-cinc-de-vuit": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Cinc de vuit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-cinquanta-dur": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Cinquanta dur.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-cinquanta-gos": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Cinquanta gos.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-dinou": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Dinou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-divuit": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Divuit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-dues-cadiretes": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Dues cadiretes.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-dues-dotzenes": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Dues dotzenes!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-el-cansat": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "El cansat.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-el-del-mig": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "El del mig.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-el-pepet": {
+"eco": 0.03,
+"esc": 1.1500000000000001,
+"motor": "matxa",
+"text": "El pepet.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-el-quatre-de-nou": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "El quatre de nou!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-el-set-u": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "El set, u.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-el-sis": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "El sis.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-el-siscu": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "El siscu.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-el-tercer": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "El tercer.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-em-jubilare": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Em jubilaré!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-er-cinco": {
+"eco": 0.03,
+"esc": 1.25,
+"motor": "es",
+"text": "Er cinco!",
+"to": 1.0,
+"veu": "sharvard-d"
+},
+"lloros/neus/dita-es-tot-sol": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "És tot sol.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-l-anec": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "L'ànec.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-l-aneguet-coix": {
+"eco": 0.03,
+"esc": 1.1500000000000001,
+"motor": "matxa",
+"text": "L'aneguet coix.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-l-edat-del-pavo": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "L'edat del pavo!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-l-esquellerinc": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "L'esquellerinc.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-la-llufa": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "La llufa.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-la-nena-maca": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "La nena maca!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-la-nena-rebel": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "La nena rebel.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-la-tele": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "la tele.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-la-txes-long": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "La txes long.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-messi": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Messi.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-mitja-dotzena": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Mitja dotzena.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-mitja-part": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Mitja part.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-noranta-vuit-i-si-no-el-trobes-dona-li-la-volta": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Noranta-vuit! I si no el trobes, dona-li la volta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-nyam-nyam": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Nyam, nyam.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-orella-de-gat": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Orella de gat!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-parella-d-anecs": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Parella d'ànecs.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-parella-de-cincs": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Parella de cincs.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-parella-de-quatres": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Parella de quatres.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-parella-de-sets": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Parella de sets.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-parella-de-sisos": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Parella de sisos!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-a-can-seixanta": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Pelat, a can seixanta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-cansat": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Pelat cansat.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-cinquanta": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Pelat cinquanta!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-deu": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Pelat deu!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-el-mes-jove": {
+"eco": 0.03,
+"esc": 1.1500000000000001,
+"motor": "matxa",
+"text": "Pelat el més jove.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-el-mes-petit": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Pelat, el més petit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-el-mes-vell": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Pelat, el més vell.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-el-nen": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Pelat, el nen.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-l-avi": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Pelat, l'avi.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-l-avia": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Pelat, l'àvia.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-l-ultim": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Pelat, l'últim.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-la-nena": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Pelat, la nena!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-la-tieta": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Pelat, la tieta!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-quaranta": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Pelat quaranta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-seixanta": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Pelat seixanta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-setanta": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Pelat setanta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-trenta": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Pelat trenta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-vine-amb-mi": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Pelat, vine amb mi.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-pelat-vint": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Pelat vint.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-petit-i-traidor": {
+"eco": 0.03,
+"esc": 1.1500000000000001,
+"motor": "matxa",
+"text": "Petit i traïdor.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-quarts-d-una": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Quarts d'una.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-quarts-de-dues": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Quarts de dues!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-quarts-de-nou": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Quarts de nou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-quarts-de-sis": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Quarts de sis.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-sant-pere": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Sant Pere!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-santa-llucia": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Santa Llúcia.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-se-tanquen-quatre": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Se tanquen quatre.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-setanta-cinc": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Setanta-cinc.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-setanta-nou": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Setanta nou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-setanta-quinto": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Setanta quinto.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-setze": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Setze!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-sis-amb-set": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Sis amb set!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-tomba-i-tomba": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Tomba i tomba.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-trenta-amb-set": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Trenta amb set.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-trenta-tres": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Trenta-tres!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-tres-dotzenes": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Tres dotzenes.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-un-aneguet": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Un aneguet.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-un-d-agenollat": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Un d'agenollat.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-un-de-mamellut": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Un de mamellut.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-un-de-nou": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "un de nou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-un-de-quatre": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Un de quatre.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-un-dos": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Un, dos.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-un-que-es-buit": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Un que és buit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-un-que-es-nou": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Un que és nou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-una-dotzena": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Una dotzena.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-ventilador-espatllat": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Ventilador espatllat.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-vint-i-cinc": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vint-i-cinc.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-vint-i-sis": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vint-i-sis.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-vint-i-tres": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vint-i-tres.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-vint-i-u": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vint-i-u!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-vint-i-vuit": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vint-i-vuit!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-vuitanta-dos": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vuitanta-dos!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-vuitanta-quinto": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vuitanta quinto.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/dita-vuitanta-res": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vuitanta res.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/frase-picat": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Han picat! Que ningú es mogui!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/frase-quintobo": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "És ben bo.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/frase-remeno": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "I remeno.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-29": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vint-i-nou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-32": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Trenta-dos.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-33": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Trenta-tres.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-35": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Trenta-cinc!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-36": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Trenta-sis.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-38": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Trenta-vuit!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-39": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Trenta-nou!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-51": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Cinquanta-u.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-71": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Setanta u.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-72": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Setanta dos.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-78": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Setanta-vuit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-79": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Setanta nou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-81": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Vuitanta-u.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-82": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vuitanta-dos!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-88": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vuitanta-vuit!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/llarg-89": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vuitanta-nou!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-03": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Tres.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-04": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Quatre.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-05": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Cinc.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-06": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Sis.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-07": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Set.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-08": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "vuit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-12": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Dotze.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-13": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Tretze.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-14": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Catorze.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-19": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Dinou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-21": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vint-i-u!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-28": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vint-i-vuit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-29": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vint-i-nou!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-30": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Trenta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-31": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Trenta-u.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-32": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Trenta-dos.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-38": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Trenta-vuit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-41": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Quaranta-u!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-51": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Cinquanta-u.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-56": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Cinquanta-sis!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-71": {
+"eco": 0.03,
+"esc": 1.1500000000000001,
+"motor": "matxa",
+"text": "Setanta-u.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-72": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Setanta-dos!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-77": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Setanta-set.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-78": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Setanta-vuit!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-79": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Setanta-nou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-81": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vuitanta-u.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-82": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vuitanta-dos!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-84": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Vuitanta-quatre!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-85": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vuitanta-cinc.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-86": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vuitanta-sis.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-88": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vuitanta-vuit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-89": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Vuitanta-nou.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/num-90": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Noranta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/pelat-10": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Pelat, deu.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/pelat-20": {
+"eco": 0.03,
+"esc": 1.1500000000000001,
+"motor": "matxa",
+"text": "Pelat, vint.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/pelat-40": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Pelat, quaranta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/pelat-50": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Pelat, cinquanta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/pelat-60": {
+"eco": 0,
+"esc": 1.5,
+"motor": "matxa",
+"text": "Pelat, seixanta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/pelat-70": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Pelat, setanta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/pelat-80": {
+"eco": 0.03,
+"esc": 1.375,
+"motor": "matxa",
+"text": "Pelat, vuitanta.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/petit-03": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Tres, petit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/petit-04": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Quatre, petit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/petit-05": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Cinc, petit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/petit-06": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Sis, petit.",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/petit-09": {
+"eco": 0.03,
+"esc": 1.4000000000000001,
+"motor": "matxa",
+"text": "Nou, petit!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/neus/saluda": {
+"eco": 0.06,
+"esc": 1.25,
+"motor": "matxa",
+"text": "Soc la Neus. Guixes a punt!",
+"to": 1.0,
+"veu": "elia"
+},
+"lloros/ramon/dita-butano": {
+"eco": 0.03,
+"esc": 1.35,
+"motor": "es",
+"text": "Butano!",
+"to": 1.0,
+"veu": "davefx"
+},
+"lloros/ramon/dita-er-cinco": {
+"eco": 0.03,
+"esc": 1.1,
+"motor": "es",
+"text": "Er cinco!",
+"to": 1.0,
+"veu": "davefx"
+},
+"public/adormo": {
+"esc": 1.0,
+"gent": 0,
+"motor": "cant",
+"pat": 1,
+"text": "Que m'adormo.",
+"to": 1.0,
+"veu": "O"
+},
+"public/afaiteu": {
+"esc": 1.08,
+"gent": 2,
+"motor": "cant",
+"pat": 2,
+"text": "Afaiteu-lo!",
+"to": 1.0,
+"veu": "O"
+},
+"public/busca": {
+"esc": 1.2,
+"gent": 0,
+"motor": "matxa",
+"pat": 2,
+"text": "Busca-me-la!",
+"to": 1.06,
+"veu": "emma"
+},
+"public/canvi": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"text": "Canvi de lloro!",
+"to": 0.94,
+"veu": "emma"
+},
+"public/canya": {
+"esc": 1.25,
+"gent": 0,
+"motor": "cant",
+"pat": 2,
+"text": "Fótli canya!",
+"to": 0.9,
+"veu": "O"
+},
+"public/digame": {
+"esc": 1.2,
+"gent": 0,
+"motor": "matxa",
+"pat": 1,
+"text": "Diga-me-la!",
+"to": 1.06,
+"veu": "emma"
+},
+"public/dormir": {
+"esc": 1.08,
+"fs": 1.08,
+"motor": "cant",
+"pat": 0,
+"text": "Petits, a dormir!",
+"to": 1.1,
+"veu": "O"
+},
+"public/llit": {
+"esc": 1.2,
+"gent": 0,
+"motor": "matxa",
+"pat": 2,
+"text": "Parelles, al llit.",
+"to": 1.0,
+"veu": "emma"
+},
+"public/maneja": {
+"esc": 1.15,
+"fs": 0.95,
+"motor": "cant",
+"pat": 0,
+"text": "Maneja, maneja!",
+"to": 0.92,
+"veu": "O"
+},
+"public/mesgent": {
+"esc": 1.15,
+"fs": 1.05,
+"motor": "cant",
+"pat": 0,
+"text": "Som més!",
+"to": 1.08,
+"veu": "O"
+},
+"public/mogui": {
+"esc": 1.15,
+"fonemes": "nˈot mˈɔɡis.",
+"fons": [],
+"fs": 1.0,
+"motor": "cant",
+"pat": 1,
+"text": "No et moguis!",
+"to": 1.0,
+"veu": "O"
+},
+"public/pagui": {
+"esc": 1.2,
+"gent": 2,
+"motor": "matxa",
+"pat": 0,
+"text": "Que se li pagui!",
+"to": 1.0,
+"veu": "emma"
+},
+"public/pagui2": {
+"darrere": ", home!",
+"esc": 1.2,
+"fons": [
+[
+"matxa",
+"cm",
+1.04
+]
+],
+"motor": "matxa",
+"pat": 0,
+"text": "Que li paguin!",
+"to": 1.0,
+"veu": "emma"
+},
+"public/pela": {
+"esc": 1.25,
+"gent": 0,
+"motor": "cant",
+"pat": 2,
+"text": "Pela, pela.",
+"to": 0.9,
+"veu": "O"
+},
+"public/petits": {
+"esc": 1.35,
+"gent": 0,
+"motor": "matxa",
+"pat": 0,
+"text": "I els petits?",
+"to": 1.06,
+"veu": "emma"
+},
+"public/pico": {
+"esc": 1.25,
+"gent": 0,
+"motor": "cant",
+"pat": 1,
+"portadora": "I la sala diu, ",
+"text": "Pico!",
+"to": 0.9,
+"veu": "O"
+},
+"public/remena": {
+"esc": 1.2,
+"gent": 0,
+"motor": "matxa",
+"pat": 2,
+"portadora": "I la sala diu, ",
+"text": "Remena.",
+"to": 0.94,
+"veu": "emma"
+},
+"public/tirame": {
+"esc": 1.15,
+"fs": 1.05,
+"motor": "cant",
+"pat": 0,
+"text": "Tira-me-la.",
+"to": 1.08,
+"veu": "O"
+},
+"public/tornahi": {
+"esc": 1.15,
+"fs": 0.96,
+"motor": "cant",
+"pat": 1,
+"text": "Torna-hi a comptar.",
+"to": 1.0,
+"veu": "O"
+},
+"public/unapetita": {
+"esc": 1.08,
+"gent": 0,
+"motor": "cant",
+"pat": 0,
+"text": "Una de petita.",
+"to": 1.12,
+"veu": "P"
+}
+}
