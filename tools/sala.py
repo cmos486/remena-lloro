@@ -12,7 +12,11 @@ TOTHOM = {'public/pagui', 'public/pagui2', 'public/afaiteu', 'public/canvi'}    
 # Lidera la veu cantada de la Montse (cant/O), la que a l'usuari li sona natural. (to, formants): vuit persones que son la mateixa.
 GENT = [(1.0, 1.0), (.92, .95), (1.08, 1.05), (.95, 1.06), (1.05, .94), (.9, .92), (1.1, 1.08), (1.0, .96)]
 ES = ['sharvard-d', 'sharvard-h']
-FONS = {'ca': [['matxa', 'pere', .97], ['matxa', 'elia', 1.03], ['matxa', 'cm', 1.04], ['matxa', 'emma', .97], ['matxa', 'grau', 1.0], ['matxa', 'f13', 1.0], ['matxa', 'm15', .96]],
+# Cada audio, d'un sol motor: les llicencies de Piper (CC BY-SA) i de Matxa (no comercial) no es poden complir alhora. Qui lidera es Piper;
+# al darrere, un home i una dona de Piper amb el to canviat perque no siguin sempre els mateixos. 'P': quan lidera l'home.
+_pau, _ona = (lambda to: ['piper', 'pau-x_low', to]), (lambda to: ['piper', 'ona-x_low', to])
+FONS = {'ca': [[_pau(a), _ona(b)] for a, b in ((1.0, 1.0), (.93, 1.06), (1.07, .94), (.96, .92), (1.04, 1.1), (.9, 1.0), (1.1, 1.04))],
+        'P': [[_ona(a), ['piper', 'ona-medium', b]] for a, b in ((1.0, .92), (.93, 1.06), (1.07, .95), (.95, 1.0), (1.05, .9), (.9, 1.04), (1.1, .97))],
         'es': [['es', 'davefx', .94], ['es', 'sharvard-d', 1.05], ['es', 'sharvard-h', 1.04]]}
 FONS_DB = -17.5            # cadascuna de les dues; juntes, uns -14.5 dB
 BO, SEM = .60, .75         # per sota d'aixo no s'enten: es prova la versio seguent
@@ -70,7 +74,7 @@ def abans_de_la_pausa(x):
 def diu(motor, veu, r, esc):
     """la frase dita per una veu, abans de qualsevol efecte"""
     p, t = r.get('portadora'), r['text']
-    if motor == 'cant' and r.get('fonemes'): return tts(motor, veu, f"[[ {r['fonemes']} ]]", esc)
+    if motor in ('cant', 'piper') and r.get('fonemes'): return tts(motor, veu, f"[[ {r['fonemes']} ]]", esc)
     if r.get('darrere'):                  # una paraula de mes al final, que es retalla per la pausa
         x = abans_de_la_pausa(tts(motor, veu, t.rstrip('!.') + r['darrere'], esc))
         if x is not None: return x
@@ -129,7 +133,7 @@ def candidats(k, f, n, cantada=False):
     es = f['es'] and not cantada; T = CASTELLA_CANTAT.get(k, [f['text'].strip('¡')]) if f['es'] and cantada else GRAFIES.get(k, [f['text']])
     T = T + [T[0].rstrip('!') + '.'] if T[0][-1] == '!' and T[0][0] != '¡' else T
     sola = ' ' not in f['text'].strip('¡!') and '-' not in f['text']; P = PORTADORA['es' if es else 'ca']; out = []
-    grup = FONS['es' if es else 'ca']; parelles = [[a, b] for i, a in enumerate(grup) for b in grup[i + 1:]]
+    parelles = [[a, b] for i, a in enumerate(FONS['es']) for b in FONS['es'][i + 1:]] if es else FONS['ca']
     for j, esc in enumerate((1.15, 1.08, 1.25)):
         for i, t in enumerate(T):
             to, fs = GENT[(n + (j > 1)) % len(GENT)]

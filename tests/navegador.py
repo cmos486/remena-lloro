@@ -353,14 +353,15 @@ def propi(p):
 
 def revisio(p):
     """La pagina d'escoltar: hi ha nomes el pendent, es marca, es tria versio, es recorda i surt al resultat."""
+    if not os.path.exists(R + '/review/index.html') or not os.path.exists(R + '/review/pendents.json'): return 'res per escoltar: review/ no va al repo'
     a = App(p, 5, carpeta='.'); base = a.url.split('?')[0] + 'review/'; os.makedirs(OUT, exist_ok=True)
     a.pg.goto(base); n = a.pg.locator('li').count(); D = a.js('D'); P = json.load(open(R + '/review/pendents.json')); assert sorted(d['k'] for d in D) == sorted(k for k, _ in P)
     so = [v for d in D for v in d['v']]; assert len(set(so)) == len(so) and all(os.path.exists(f'{R}/review/{v}') for v in so)
     b = lambda k, v: a.pg.click(f'li[data-k="{k}"] [data-v="{v}"]'); assert a.pg.locator('[aria-pressed=true]').count() == 0
-    una, tria = [d['k'] for d in D if len(d['v']) == 1][:2], [d['k'] for d in D if len(d['v']) > 1][:2]; espera = []
+    una, espera = [d['k'] for d in D][:2], []
     if D: a.pg.click('li:nth-child(1) .toca')
-    for k, v, t in zip(una, ('no', 'robot'), ("NO S'ENTEN (1):\n{}", 'SONA A ROBOT (1):\n{}')): b(k, v); espera.append(t.format(k))
-    for k, v in zip(tria, ('2', 'cap')): b(k, v); espera.append(f'{k}: {v} ')
+    for k, v, t in zip(una, ('no', 'refer'), ("NO S'ENTEN (1):\n{}", 'TORNAR A FER (1):\n{}')): b(k, v); espera.append(t.format(k))
+    if D: a.pg.click('#resta'); espera.append(f'{n - 2} be, 0 sense marcar')
     a.pg.reload(); t = a.pg.input_value('#t'); assert all(x in t for x in espera), (t, espera)
     a.pg.evaluate('scrollTo(0, 0)'); a.pg.screenshot(path=OUT + '/revisio-sala.png')
     for w in (390, 1366): a.pg.set_viewport_size(dict(width=w, height=844)); a.pg.screenshot(path=f'{OUT}/{w}-revisio-sala.png'); assert a.js('document.body.scrollWidth <= innerWidth')

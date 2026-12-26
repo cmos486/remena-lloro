@@ -68,14 +68,17 @@ def informe(F, M):
     with open(DIR + '/informe.md', 'w') as f:
         f.write(f'# Informe d\'audios, de pitjor a millor\n\n{cap}\n\n| nota | sem | prob | audio | text | Whisper sent |\n|---|---|---|---|---|---|\n')
         for k in L: m = M[k]; f.write(f"| {m['nota']:.2f} | {m['sem']:.2f} | {m['prob']:.2f} | {k} | {F[k]['esperat'][-1]} | {m['sent'].replace('|', ' ')} |\n")
+    pagina(F); print(cap)
+
+
+def pagina(F):
     # review/pendents.json: [[clau, [ruta de cada versio, des de review/]], ...], els que falta escoltar
     P = [x for x in llegeix(DIR + '/pendents.json', []) if x[0] in F]; T = {'p': 'Crits solts', 'c': 'Respostes', **{x['id']: x['nom'] for x in G.LLOROS}}
-    D = [dict(k=k, text=F[k]['esperat'][-1], seccio='Trieu-ne la millor' if len(v) > 1 else T.get(k[0]) or T[k.split('/')[1]], v=v) for k, v in P]
+    D = [dict(k=k, text=F[k]['esperat'][-1], seccio=T.get(k[0]) or T[k.split('/')[1]], v=v) for k, v in P]
     D.sort(key=lambda d: (len(d['v']) < 2, d['seccio'], d['text']))
     versio = hashlib.sha1(''.join(hashlib.sha1(open(f'{DIR}/{v}', 'rb').read()).hexdigest() for d in D for v in d['v']).encode()).hexdigest()[:8]      # audios nous: marques noves
     t = open(G.ROOT + '/tools/review.html').read().replace('/*VERSIO*/', versio)
     open(DIR + '/index.html', 'w').write(t.replace('/*DADES*/[]', json.dumps(D, ensure_ascii=False).replace('<', '\\u003c')))
-    print(cap)
 
 
 if __name__ == '__main__':
